@@ -72,6 +72,19 @@ conferir(/de-ia/.test(falas) && /de-entregador/.test(falas) && /aviso-loja/.test
 conferir(/id="painel-motoboys"[\s\S]*?<div class="radio">/.test(html) && !/IA de entregas[^<]*[A-Z][a-z]+ \(/.test(radio),
   "conversa dentro da aba Motoboys e a IA sem nome próprio");
 
+// 3b3) Honestidade: a página diz que o app ainda não existe e que os números são exemplos
+conferir(/class="rodape-aviso"[^>]*>[\s\S]*?ainda não está disponível[\s\S]*?exemplos ilustrativos/.test(html),
+  "rodapé avisa que o app não está disponível e que os números são exemplos");
+const faq = (html.match(/<section id="faq">[\s\S]*?<\/section>/) || [""])[0];
+const perguntas = [...faq.matchAll(/<summary>([\s\S]*?)<\/summary>/g)].map((m) => m[1].replace(/<[^>]+>/g, ""));
+conferir(/lucro/i.test(perguntas[0] || "") && perguntas.some((q) => /já funciona/.test(q)),
+  "dúvidas abrem pelo lucro e respondem se o app já funciona", perguntas[0]);
+conferir(!/áudio ou foto\?/.test(faq) && !/Na primeira versão, a atendente trabalha/.test(faq),
+  "dúvidas sem promessas de recurso pronto");
+const opcoes = [...((html.match(/<select id="campo-prioridade"[\s\S]*?<\/select>/) || [""])[0]).matchAll(/<option>([^<]+)<\/option>/g)].map((m) => m[1]);
+conferir(opcoes.length === 4, "formulário pergunta qual das 4 partes resolver primeiro", opcoes.join(" | "));
+conferir(/prioridade/.test(ler("js/lista.js")) && !/encomendas/.test(ler("js/lista.js")), "lista.js valida e envia o campo prioridade");
+
 // 3c) Diferencial: as contas do exemplo fecham (preço − taxa − custo = lucro) e o iFood fatura mais e lucra menos
 const dif = (html.match(/<section id="diferencial">[\s\S]*?<\/section>/) || [""])[0];
 const reais = (t) => Math.round(parseFloat(t.replace(/\./g, "").replace(",", ".")) * 100);

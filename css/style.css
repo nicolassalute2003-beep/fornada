@@ -1950,6 +1950,12 @@ footer p {
   font-weight: 600;
 }
 
+/* Aviso de honestidade: o app não existe ainda e os números são exemplos */
+.rodape-aviso {
+  max-width: 60ch;
+  margin-inline: auto !important;
+}
+
 /* Links de texto: cor de destaque + sublinhado (a cor sozinha não basta para quem não enxerga cores) */
 footer a {
   color: var(--caramelo-escuro);

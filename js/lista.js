@@ -63,7 +63,7 @@
       whatsapp: !dados.whatsapp.trim() ? "Escreva seu WhatsApp com DDD."
         : !whatsValido(dados.whatsapp) ? "Confira o número: DDD + celular, ex.: (15) 99999-9999." : "",
       cidade: dados.cidade.trim().length < 2 ? "Escreva sua cidade." : "",
-      encomendas: !dados.encomendas ? "Escolha quantas encomendas você recebe por semana." : "",
+      prioridade: !dados.prioridade ? "Escolha o que você mais quer resolver primeiro." : "",
       consentimento: !dados.consentimento ? "Marque esta caixa para podermos guardar seu contato." : ""
     };
     let primeiro = null;
@@ -115,7 +115,7 @@
           nome: dados.nome.trim(),
           whatsapp: dados.whatsapp.trim(),
           cidade: dados.cidade.trim(),
-          encomendas_por_semana: dados.encomendas,
+          resolver_primeiro: dados.prioridade,
           consentimento_lgpd: "sim",
           origem: "landing " + CONFIG.produto
         })
