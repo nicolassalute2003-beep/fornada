@@ -22,8 +22,8 @@ function conferir(passou, descricao, detalhe) {
 const classes = [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/));
 const contar = (nome) => classes.filter((c) => c === nome).length;
 
-// 1) As 9 seções obrigatórias
-for (const id of ["hero", "antes-depois", "agente", "como-funciona", "precos", "faq", "cta-final", "lista-espera"]) {
+// 1) As seções obrigatórias
+for (const id of ["hero", "atendimento", "antes-depois", "agente", "como-funciona", "faq", "cta-final", "lista-espera"]) {
   conferir(new RegExp('id="' + id + '"').test(html), 'seção id="' + id + '"');
 }
 
@@ -56,9 +56,19 @@ const locais = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1])
 const faltando = locais.filter((s) => !fs.existsSync(path.join(raiz, s)));
 conferir(faltando.length === 0, "todos os scripts locais existem", faltando.join(", "));
 
-// 8) Nenhum preço escrito direto no HTML (preços só em js/config.js)
-const precosNoHtml = html.match(/R\$\s*\d[\d.,]*/g) || [];
-conferir(precosNoHtml.length === 0, "nenhum preço escrito direto no HTML", precosNoHtml.join(", "));
+// 8) Sem preço, plano ou mensalidade da Fornada. "R$" só dentro de blocos marcados com data-exemplo
+//    (números ilustrativos, como a prévia do painel financeiro).
+const foraDosExemplos = html.replace(/<(figure|div)[^>]*\bdata-exemplo\b[\s\S]*?<\/\1>/g, "");
+const valoresFora = foraDosExemplos.match(/R\$\s*\d[\d.,]*/g) || [];
+conferir(valoresFora.length === 0, 'valores em "R$" só dentro de blocos data-exemplo', valoresFora.join(", "));
+const termosDePreco = (html.match(/\/m[êe]s|Fundador|<h2>Planos|id="precos"/gi) || []);
+conferir(termosDePreco.length === 0, "nenhum preço, plano ou oferta Fundador na página", termosDePreco.join(", "));
+const blocosExemplo = html.match(/<(figure|div)[^>]*\bdata-exemplo\b[\s\S]*?<\/\1>/g) || [];
+conferir(blocosExemplo.length > 0 && blocosExemplo.every((b) => /Exemplo ilustrativo/.test(b)),
+  'todo bloco data-exemplo tem a etiqueta "Exemplo ilustrativo"');
+conferir(/Em desenvolvimento/.test(html), 'selo "Em desenvolvimento" na página');
+conferir(/data-config="oferta"/.test(html) && /oferta:\s*"[^"]+"/.test(ler("js/config.js")),
+  "oferta da lista vem do config (data-config=\"oferta\")");
 
 // 9) Nomes proibidos na página (HTML e textos dos scripts), sempre como palavra inteira:
 //    "realizar" não conta para "Real". Ezgent e Téo valem com qualquer maiúscula/minúscula.
@@ -108,7 +118,7 @@ conferir(blocosFonte.length > 0 && blocosFonte.every((b) => /font-display:\s*swa
 // Topo: um único título principal e um único botão de ação (sem botões competindo).
 const totalH1 = (html.match(/<h1[\s>]/g) || []).length;
 conferir(totalH1 === 1, "exatamente um <h1>", totalH1 + " encontrados");
-const topo = (html.match(/<div class="hero-texto">([\s\S]*?)<\/div>\s*<div id="demo"/) || [])[1] || "";
+const topo = (html.match(/<div class="hero-texto">([\s\S]*?)<\/div>\s*(?:<!--[\s\S]*?-->\s*)?<figure class="painel-lucro"/) || [])[1] || "";
 const botoesTopo = (topo.match(/class="botao[\s"]/g) || []).length;
 conferir(botoesTopo === 1, "um único botão principal no topo", botoesTopo + " encontrados");
 conferir(/<meta name="description" content="[^"]{50,}"/.test(html), "meta description com texto");

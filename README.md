@@ -12,7 +12,8 @@ Este repositório é a **fase 1**: uma landing page estática com uma **demo de 
 ## O que tem na página
 
 - Hero com o chat da demo: você faz o papel da cliente de uma doceria fictícia e fecha uma encomenda com botões de resposta rápida (sabor, kg, docinhos, data com checagem de vaga e horário de retirada). A conversa termina num cartão de "pedido anotado" com total e sinal no PIX.
-- Antes × depois, os diferenciais da atendente, "como funciona" com celular fixo que troca de tela conforme a rolagem, planos, dúvidas, convite final e formulário da lista de espera.
+- Topo com o lucro real como destaque e uma prévia do painel financeiro (lucro de uma venda no iFood, no PIX e no balcão, com números de exemplo).
+- Antes × depois, os diferenciais da atendente, "como funciona", dúvidas, convite final e formulário da lista de espera. A página não mostra preço nem plano: só a oferta da lista ("usa antes de todo mundo e ganha o primeiro mês grátis").
 - Animações de entrada ao rolar, todas desligadas quando o sistema está com "reduzir movimento".
 
 ## Acessibilidade e qualidade
@@ -38,8 +39,8 @@ index.html            a página
 css/style.css         visual (variáveis de design no :root), animações e regras de "reduzir movimento"
 fonts/                fonte Fraunces (títulos) e sua licença
 img/                  favicon, ícone do iPhone e imagem de compartilhamento
-js/config.js          nome do produto, contato, preços, vagas de Fundadora e endereço da lista de espera
-js/precos.js          preenche a página com o config: planos, oferta, nome do produto, contato e ano
+js/config.js          nome do produto, contato, oferta da lista de espera e endereço do formulário
+js/preencher.js       preenche a página com o config: nome do produto, oferta, contato e ano
 js/scroll.js          entradas ao rolar e celular sticky (IntersectionObserver)
 js/cardapio.js        cardápio e regras da doceria fictícia da demo
 js/motor.js           motor de encomendas: funções puras (total, sinal, agenda, resumo, conversa)

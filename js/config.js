@@ -1,4 +1,5 @@
-// Configurações da landing: nome, contato, preços e lista de espera. Mude aqui, e só aqui.
+// Configurações da landing: nome, contato, oferta e lista de espera. Mude aqui, e só aqui.
+// A página não mostra preço nem plano (decisão do Nicolas, 03/12/2026): só a oferta da lista de espera.
 // Nos textos, {produto} vira o nome do produto.
 // Atenção: o <title> e as metas de compartilhamento (og:) do index.html não passam por JavaScript;
 // se trocar o nome, troque lá também (o scripts/check-site.mjs avisa se ficarem diferentes).
@@ -14,22 +15,8 @@ const CONFIG = {
   // Endereço que recebe a lista de espera (ex.: "https://formspree.io/f/abcdwxyz").
   // Vazio = formulário pronto, mas sem envio: a página avisa que o envio ainda não está ligado.
   listaEsperaEndpoint: "",
-  testeGratisDias: 7,
-  fundadora: { vagas: 30, preco: 99 },
-  planos: [
-    {
-      nome: "Confeiteira", preco: 49, descricao: "Para quem produz em casa e atende sozinha.",
-      itens: ["Atendente no WhatsApp", "Cardápio por kg e por cento", "Sinal de 50% por PIX",
-        "Lembrete de retirada", "Passa a conversa para você"]
-    },
-    {
-      nome: "Doceria", preco: 129, descricao: "Para docerias com loja e equipe pequena.", destaque: true,
-      itens: ["Tudo do plano Confeiteira", "Painel de produção do dia", "Limite de bolos por dia",
-        "Conversa passada para quem estiver na loja", "{produto} Lucro (em breve)"]
-    },
-    {
-      nome: "Padaria", preco: null, descricao: "Várias lojas e encomendas de fim de ano. Em breve.",
-      itens: ["Várias lojas de retirada", "Campanhas de Natal e Páscoa", "Produção central"]
-    }
-  ]
+
+  // Oferta para quem entra na lista. Aparece perto do botão do topo, no convite final e no formulário
+  // (todo elemento com data-config="oferta").
+  oferta: "Quem entrar na lista usa antes de todo mundo e ganha o primeiro mês grátis."
 };

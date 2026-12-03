@@ -239,12 +239,10 @@ select:focus-visible {
 
 /* Preços e horários com números de largura igual ("tabular"): os valores ficam alinhados
    e não "dançam" quando mudam. */
-.preco,
 .hora,
 .painel-lista,
 .painel-vagas,
-.cta-oferta,
-.aviso-planos,
+.canais,
 .demo-opcao {
   font-variant-numeric: tabular-nums;
 }
@@ -345,6 +343,7 @@ main:focus {
 }
 
 .ponto {
+  flex-shrink: 0; /* a bolinha não encolhe quando o selo quebra em duas linhas */
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -440,94 +439,117 @@ main:focus {
 }
 
 /* ==========================================================================
-   Planos
+   Prévia do painel financeiro (topo): lucro de uma venda em 3 canais
    ========================================================================== */
-.planos {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--esp-5);
-  align-items: stretch;
-  margin-top: var(--esp-6);
-}
-
-.plano {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+.painel-lucro {
+  max-width: 420px;
+  margin: var(--esp-7) auto 0;
+  padding: var(--esp-5);
   background: var(--branco);
   border: 1px solid var(--borda);
   border-radius: var(--raio-g);
-  padding: var(--esp-6) var(--esp-5);
-  box-shadow: var(--sombra-1);
-}
-
-.plano h3 {
-  margin: 0;
-  font-size: var(--fs-lg);
-}
-
-.plano .preco {
-  font-family: var(--fonte-titulo);
-  font-size: 2.6rem;
-  font-weight: 700;
-  line-height: 1.1;
-  margin: var(--esp-3) 0 var(--esp-2);
-}
-
-.plano .preco span {
-  font-family: var(--fonte-texto);
-  font-size: var(--fs-base);
-  font-weight: 600;
-  color: var(--texto-suave);
-}
-
-.plano .descricao {
-  margin: 0 0 var(--esp-4);
-  color: var(--texto-suave);
-}
-
-.plano ul {
-  padding-left: var(--esp-5);
-  margin: 0 0 var(--esp-5);
-  flex-grow: 1;
-}
-
-.plano li {
-  margin-bottom: var(--esp-1);
-}
-
-.plano li::marker {
-  content: "✓  ";
-  color: var(--chocolate);
-  font-weight: 700;
-}
-
-.plano.destaque {
-  border: 2px solid var(--chocolate);
   box-shadow: var(--sombra-2);
+  text-align: left;
 }
 
-.selo-plano {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--chocolate);
-  color: var(--branco);
+.painel-lucro-topo {
+  display: flex;
+  flex-wrap: wrap; /* sem espaço, a etiqueta desce para a própria linha */
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--esp-2) var(--esp-3);
+  margin-bottom: var(--esp-5);
+}
+
+#painel-lucro-titulo {
+  flex: 1 1 190px;
+  margin: 0;
+  line-height: 1.35;
+}
+
+#painel-lucro-titulo strong {
+  display: block;
+  font-size: var(--fs-md);
+}
+
+#painel-lucro-titulo span {
+  font-size: var(--fs-xs);
+  color: var(--texto-suave);
+}
+
+/* Etiqueta obrigatória: os números são exemplo, não dados reais */
+.etiqueta-exemplo {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: var(--raio-pilula);
+  background: var(--pessego);
+  color: var(--pessego-texto);
   font-size: var(--fs-xs);
   font-weight: 700;
-  padding: 4px 14px;
-  border-radius: 999px;
   white-space: nowrap;
 }
 
-.aviso-planos {
+.canais {
+  display: grid;
+  gap: var(--esp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada canal em duas linhas: nome, barra e valor em cima; a conta embaixo.
+   grid-template-areas dá nome às áreas da grade para posicionar cada pedaço. */
+.canais li {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  grid-template-areas:
+    "nome barra valor"
+    "conta conta conta";
+  align-items: center;
+  column-gap: var(--esp-3);
+  row-gap: 2px;
+}
+
+.canal-nome {
+  grid-area: nome;
+  font-weight: 700;
+}
+
+.canal-barra {
+  grid-area: barra;
+  height: 12px;
+  border-radius: var(--raio-pilula);
+  background: #F1E6DA;
+  overflow: hidden;
+}
+
+/* A largura da barra vem da variável --lucro, escrita em cada <li> (lucro ÷ preço de venda) */
+.canal-barra span {
+  display: block;
+  width: var(--lucro);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--chocolate);
+}
+
+.canal-valor {
+  grid-area: valor;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.canal-conta {
+  grid-area: conta;
+  font-size: var(--fs-xs);
+  color: var(--texto-suave);
+}
+
+.painel-lucro figcaption {
   margin-top: var(--esp-5);
-  background: var(--pessego);
-  color: var(--pessego-texto);
-  border-radius: var(--raio-m);
-  padding: var(--esp-4) var(--esp-5);
-  text-align: center;
+  padding-top: var(--esp-3);
+  border-top: 1px solid var(--borda);
+  font-size: var(--fs-xs);
+  color: var(--texto-suave);
 }
 
 /* ==========================================================================
@@ -952,7 +974,7 @@ section {
 @media (min-width: 901px) {
   #hero {
     display: grid;
-    grid-template-columns: 1fr 380px;
+    grid-template-columns: 1fr 400px;
     gap: var(--esp-7);
     align-items: center;
     text-align: left;
@@ -988,8 +1010,9 @@ section {
   scroll-margin-top: 96px;
 }
 
+/* No computador, a prévia do painel fica na coluna da direita do topo, sem margem extra */
 @media (min-width: 901px) {
-  .demo {
+  .painel-lucro {
     margin: 0;
   }
 }
@@ -1494,15 +1517,6 @@ footer a {
 /* ==========================================================================
    Ajustes para telas pequenas (celular)
    ========================================================================== */
-@media (max-width: 860px) {
-  .planos {
-    grid-template-columns: 1fr;
-    max-width: 440px;
-    margin-inline: auto;
-    gap: var(--esp-6);
-  }
-}
-
 @media (max-width: 600px) {
   /* Ao pular para um campo ou link, o navegador deixa essa folga embaixo: a barra fixa não cobre nada */
   html {

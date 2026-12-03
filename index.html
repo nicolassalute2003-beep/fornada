@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Fornada · Atendente de IA no WhatsApp para docerias e confeitarias</title>
-  <meta name="description" content="Atendente com IA que anota as encomendas da sua doceria no WhatsApp, confere a agenda de produção e cobra o sinal por PIX. Teste a demo e entre na lista de espera.">
+  <title>Fornada · Lucro real e gestão completa para padarias e docerias</title>
+  <meta name="description" content="App em desenvolvimento para padarias e docerias: lucro real de cada venda no iFood, no PIX e no balcão, encomendas e estoque, atendimento no WhatsApp e motoboys. Entre na lista de espera.">
   <meta name="theme-color" content="#3B2416">
   <link rel="canonical" href="https://nicolassalute2003-beep.github.io/fornada/">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -14,8 +14,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Fornada">
-  <meta property="og:title" content="Fornada · Encomendas de festa sem caderno e sem WhatsApp lotado">
-  <meta property="og:description" content="Atendente com IA para docerias e confeitarias: anota o pedido, confere a agenda e cobra o sinal por PIX. Lista de espera aberta.">
+  <meta property="og:title" content="Fornada · Saiba quanto sua padaria lucra de verdade em cada venda">
+  <meta property="og:description" content="Financeiro, administrativo, atendimento no WhatsApp e motoboys num app só. Em desenvolvimento: entre na lista de espera.">
   <meta property="og:url" content="https://nicolassalute2003-beep.github.io/fornada/">
   <meta property="og:image" content="https://nicolassalute2003-beep.github.io/fornada/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -36,7 +36,6 @@
     </a>
     <nav>
       <a href="#como-funciona">Como funciona</a>
-      <a href="#precos">Preços</a>
       <a href="#faq">Dúvidas</a>
       <a href="#lista-espera" class="botao-topo">Lista de espera</a>
     </nav>
@@ -45,16 +44,53 @@
   <main id="conteudo" tabindex="-1">
     <section id="hero">
       <div class="hero-texto">
-        <p class="selo-hero"><span class="ponto" aria-hidden="true"></span> Em breve para docerias e confeitarias</p>
-        <h1>Seu WhatsApp responde as clientes e anota as encomendas sozinho</h1>
-        <p class="hero-sub">Cardápio, preço, data e sinal no PIX, enquanto você confeita.</p>
+        <p class="selo-hero"><span class="ponto" aria-hidden="true"></span> Em desenvolvimento: entre na lista para usar primeiro</p>
+        <h1>Saiba quanto sua padaria lucra de verdade em cada venda</h1>
+        <p class="hero-sub">Financeiro, administrativo, atendimento no WhatsApp e motoboys num app só,
+          feito para padarias e docerias.</p>
         <!-- Um único botão principal no topo: a pessoa nunca fica em dúvida sobre onde tocar -->
         <div class="hero-botoes">
           <a href="#lista-espera" class="botao">Quero entrar na lista</a>
         </div>
-        <p class="hero-nota">Grátis e sem compromisso. Avisamos no WhatsApp quando abrir.</p>
+        <p class="hero-nota" data-config="oferta">Quem entrar na lista usa antes de todo mundo e ganha o primeiro mês grátis.</p>
       </div>
 
+      <!-- Prévia do painel financeiro: HTML e CSS puros, aparece sem JavaScript.
+           data-exemplo marca o bloco com números ilustrativos (o check-site só aceita "R$" dentro dele). -->
+      <figure class="painel-lucro" data-exemplo aria-labelledby="painel-lucro-titulo">
+        <div class="painel-lucro-topo">
+          <p id="painel-lucro-titulo"><strong>Lucro real por canal</strong>
+            <span>Bolo de pote vendido a R$&nbsp;18,00</span></p>
+          <span class="etiqueta-exemplo">Exemplo ilustrativo</span>
+        </div>
+        <ul class="canais">
+          <li style="--lucro: 34%">
+            <span class="canal-nome">iFood</span>
+            <span class="canal-barra" aria-hidden="true"><span></span></span>
+            <span class="canal-valor">R$&nbsp;6,12</span>
+            <span class="canal-conta">taxa de 26% (R$&nbsp;4,68) e custo de R$&nbsp;7,20</span>
+          </li>
+          <li style="--lucro: 60%">
+            <span class="canal-nome">PIX</span>
+            <span class="canal-barra" aria-hidden="true"><span></span></span>
+            <span class="canal-valor">R$&nbsp;10,80</span>
+            <span class="canal-conta">sem taxa e custo de R$&nbsp;7,20</span>
+          </li>
+          <li style="--lucro: 58%">
+            <span class="canal-nome">Balcão</span>
+            <span class="canal-barra" aria-hidden="true"><span></span></span>
+            <span class="canal-valor">R$&nbsp;10,44</span>
+            <span class="canal-conta">maquininha de 2% (R$&nbsp;0,36) e custo de R$&nbsp;7,20</span>
+          </li>
+        </ul>
+        <figcaption>O custo vem da ficha técnica do produto. A mesma venda rende R$&nbsp;4,68 a menos no iFood do que no PIX.</figcaption>
+      </figure>
+    </section>
+
+    <section id="atendimento">
+      <h2>Atendimento no WhatsApp</h2>
+      <p class="intro">Uma das 4 partes do app: a atendente responde as clientes e anota as encomendas.
+        Teste com uma doceria fictícia.</p>
       <div id="demo" class="demo">
         <div class="demo-topo">
           <span class="demo-avatar" aria-hidden="true">🧁</span>
@@ -209,12 +245,6 @@
       </div>
     </section>
 
-    <section id="precos">
-      <h2>Planos</h2>
-      <p class="intro">Preços de lançamento. Por enquanto ninguém é cobrado: quem entra na lista de espera
-        recebe o convite para testar primeiro.</p>
-    </section>
-
     <section id="faq">
       <h2>Dúvidas frequentes</h2>
       <details>
@@ -230,15 +260,14 @@
       </details>
       <details>
         <summary>Preciso trocar de número?</summary>
-        <p>Não é a ideia. O plano é atender no número que suas clientes já conhecem, e você continua vendo todas as
+        <p>Não é a ideia. A intenção é atender no número que suas clientes já conhecem, e você continua vendo todas as
           conversas. Os detalhes da configuração serão combinados com cada doceria antes de ativar, e nada muda
           sem você aprovar.</p>
       </details>
       <details>
-        <summary>Quanto custa? Dá para cancelar?</summary>
-        <p>Os valores estão nos planos acima. Todos terão <span data-config="testeGratisDias"></span> dias grátis,
-          sem cartão de crédito e sem fidelidade: você cancela quando quiser. Enquanto a <span data-config="produto">Fornada</span> está na lista de
-          espera, ninguém paga nada.</p>
+        <summary>Quanto vai custar?</summary>
+        <p>O valor ainda não foi definido: o app está em desenvolvimento e, por enquanto, ninguém paga nada.
+          <span data-config="oferta">Quem entrar na lista usa antes de todo mundo e ganha o primeiro mês grátis.</span></p>
       </details>
       <details>
         <summary>O que acontece com os dados das minhas clientes?</summary>
@@ -248,25 +277,24 @@
           recebe, para avisar do lançamento.</p>
       </details>
       <details>
-        <summary>E o lucro das vendas no iFood?</summary>
-        <p>É o <span data-config="produto">Fornada</span> Lucro, que chega depois da atendente (em breve). Ele cruza o relatório do iFood com suas vendas por PIX,
-          maquininha e dinheiro e com a ficha técnica, e mostra quanto sobra de cada venda. No Plano Entrega com
-          pagamento online, as taxas do iFood passam de 26% por pedido; o Lucro mostra o preço mínimo para ganhar
-          lá o mesmo que na venda direta.</p>
+        <summary>Como o app vai calcular o lucro de cada venda?</summary>
+        <p>Ele vai juntar o relatório do iFood com as vendas por PIX, maquininha e dinheiro, descontar a taxa de cada
+          canal (no iFood pode chegar a cerca de 26% do pedido) e o custo de produção, que vem da ficha técnica de
+          cada produto. Assim você vê quanto sobra de verdade em cada venda e em qual canal ganha mais.</p>
       </details>
     </section>
 
     <section id="cta-final">
-      <h2>Chega de encomenda perdida</h2>
-      <p>Entre na lista de espera, teste antes de todo mundo e ajude a decidir o que vem primeiro.</p>
-      <p class="cta-oferta"></p>
-      <a href="#lista-espera" class="botao">Quero testar primeiro</a>
+      <h2>Pare de vender sem saber quanto sobra</h2>
+      <p>O app está em desenvolvimento. Entre na lista e ajude a decidir o que vem primeiro.</p>
+      <p class="cta-oferta" data-config="oferta">Quem entrar na lista usa antes de todo mundo e ganha o primeiro mês grátis.</p>
+      <a href="#lista-espera" class="botao">Quero entrar na lista</a>
     </section>
 
     <section id="lista-espera">
       <h2>Lista de espera</h2>
-      <p class="intro">Deixe seu contato e avisamos quando a <span data-config="produto">Fornada</span> abrir os testes. As primeiras docerias
-        entram como Fundadoras, com preço fixo.</p>
+      <p class="intro">Deixe seu contato e avisamos quando a <span data-config="produto">Fornada</span> abrir.
+        <strong data-config="oferta">Quem entrar na lista usa antes de todo mundo e ganha o primeiro mês grátis.</strong></p>
       <form class="lista-form" novalidate>
         <p class="form-pendente" hidden>As inscrições abrem em poucos dias. Você já pode testar a demo lá em cima.</p>
         <div class="campo">
@@ -332,7 +360,7 @@
   </footer>
 
   <script src="js/config.js"></script>
-  <script src="js/precos.js"></script>
+  <script src="js/preencher.js"></script>
   <script src="js/scroll.js"></script>
   <script src="js/cardapio.js"></script>
   <script src="js/motor.js"></script>
