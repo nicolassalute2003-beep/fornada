@@ -91,6 +91,13 @@ conferir(duplicados.length === 0, "nenhum arquivo duplicado (*.bak, *-backup*, *
 // 11) SEO e compartilhamento: idioma, descrição, favicon e prévia (Open Graph)
 conferir(/<html lang="pt-BR">/.test(html), 'idioma <html lang="pt-BR">');
 
+// Fontes: no máximo 2 arquivos, todos com font-display: swap (texto aparece antes da fonte carregar).
+const arquivosFonte = fs.readdirSync(path.join(raiz, "fonts")).filter((n) => n.endsWith(".woff2"));
+conferir(arquivosFonte.length <= 2, "no máximo 2 arquivos de fonte", arquivosFonte.length + " .woff2");
+const blocosFonte = css.match(/@font-face\s*\{[^}]*\}/g) || [];
+conferir(blocosFonte.length > 0 && blocosFonte.every((b) => /font-display:\s*swap/.test(b)),
+  "toda @font-face com font-display: swap");
+
 // Topo: um único título principal e um único botão de ação (sem botões competindo).
 const totalH1 = (html.match(/<h1[\s>]/g) || []).length;
 conferir(totalH1 === 1, "exatamente um <h1>", totalH1 + " encontrados");
