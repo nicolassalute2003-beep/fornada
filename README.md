@@ -13,7 +13,8 @@ Este repositório é a **fase 1**: uma landing page estática com uma **demo de 
 
 - Hero com o chat da demo: você faz o papel da cliente de uma doceria fictícia e fecha uma encomenda com botões de resposta rápida (sabor, kg, docinhos, data com checagem de vaga e horário de retirada). A conversa termina num cartão de "pedido anotado" com total e sinal no PIX.
 - Topo com o lucro real como destaque e uma prévia do painel financeiro (lucro de uma venda no iFood, no PIX e no balcão, com números de exemplo).
-- Antes × depois, os diferenciais da atendente, "como funciona", dúvidas, convite final e formulário da lista de espera. A página não mostra preço nem plano: só a oferta da lista ("usa antes de todo mundo e ganha o primeiro mês grátis").
+- Painel do app com 4 abas (Financeiro, Encomendas e estoque, Atendimento com a demo da conversa, Motoboys), que funcionam por toque e pelo teclado (setas, Home, End).
+- Antes × depois, os diferenciais da atendente, dúvidas, convite final e formulário da lista de espera. A página não mostra preço nem plano: só a oferta da lista ("usa antes de todo mundo e ganha o primeiro mês grátis").
 - Animações de entrada ao rolar, todas desligadas quando o sistema está com "reduzir movimento".
 
 ## Acessibilidade e qualidade
@@ -41,7 +42,8 @@ fonts/                fonte Fraunces (títulos) e sua licença
 img/                  favicon, ícone do iPhone e imagem de compartilhamento
 js/config.js          nome do produto, contato, oferta da lista de espera e endereço do formulário
 js/preencher.js       preenche a página com o config: nome do produto, oferta, contato e ano
-js/scroll.js          entradas ao rolar e celular sticky (IntersectionObserver)
+js/scroll.js          entradas ao rolar e barra fixa do celular (IntersectionObserver)
+js/painel.js          abas do painel do app (clique, setas, Home e End)
 js/cardapio.js        cardápio e regras da doceria fictícia da demo
 js/motor.js           motor de encomendas: funções puras (total, sinal, agenda, resumo, conversa)
 js/demo.js            interface do chat da demo

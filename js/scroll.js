@@ -1,7 +1,6 @@
 // Animações ligadas à rolagem da página.
 // 1) Entradas: blocos aparecem subindo quando chegam na tela.
-// 2) "Como funciona": o passo que está no meio da tela acende e o celular troca para a tela dele.
-// 3) Barra fixa do celular: aparece só quando o botão do topo e o formulário não estão na tela.
+// 2) Barra fixa do celular: aparece só quando o botão do topo e o formulário não estão na tela.
 // Se a pessoa ligou "reduzir movimento" no sistema, nada disso anima: tudo aparece parado.
 
 (function () {
@@ -40,44 +39,7 @@
     });
   }
 
-  // ---------- 2) "Como funciona": passo ativo = tela ativa ----------
-  const passos = document.querySelectorAll("#como-funciona .passo");
-  const telas = document.querySelectorAll("#como-funciona .tela");
-
-  function ativar(indice) {
-    passos.forEach(function (passo, i) { passo.classList.toggle("ativo", i === indice); });
-    telas.forEach(function (tela, i) { tela.classList.toggle("ativa", i === indice); });
-  }
-
-  if (temObservador && passos.length === telas.length) {
-    // Uma "linha de leitura" atravessa a tela: o passo ativo é o último cujo topo já passou dela.
-    // No computador a linha fica no meio da tela. No celular fica a 70% da altura, logo abaixo do
-    // aparelho fixo, onde o texto do passo aparece.
-    const celular = window.matchMedia("(max-width: 800px)");
-    let observadorPassos = null;
-
-    function escolherPasso() {
-      const linha = window.innerHeight * (celular.matches ? 0.7 : 0.5);
-      let ativo = 0;
-      passos.forEach(function (passo, i) {
-        if (passo.getBoundingClientRect().top <= linha) ativo = i;
-      });
-      ativar(ativo);
-    }
-
-    // O observador só avisa quando algum passo cruza a faixa da linha; aí recalculamos o ativo.
-    function observarPassos() {
-      if (observadorPassos) observadorPassos.disconnect();
-      const margem = celular.matches ? "-69% 0px -30% 0px" : "-49% 0px -50% 0px";
-      observadorPassos = new IntersectionObserver(escolherPasso, { rootMargin: margem, threshold: 0 });
-      passos.forEach(function (passo) { observadorPassos.observe(passo); });
-    }
-
-    observarPassos();
-    celular.addEventListener("change", observarPassos); // girou o aparelho ou mudou a janela
-  }
-
-  // ---------- 3) Barra fixa do celular ----------
+  // ---------- 2) Barra fixa do celular ----------
   // A barra some enquanto o botão do topo, o formulário ou o rodapé estão na tela:
   // nunca aparecem dois botões iguais ao mesmo tempo e ela não cobre o formulário.
   const barra = document.querySelector(".barra-acao");

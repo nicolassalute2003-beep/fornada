@@ -23,23 +23,33 @@ const classes = [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split
 const contar = (nome) => classes.filter((c) => c === nome).length;
 
 // 1) As seções obrigatórias
-for (const id of ["hero", "atendimento", "antes-depois", "agente", "como-funciona", "faq", "cta-final", "lista-espera"]) {
+for (const id of ["hero", "painel", "antes-depois", "agente", "faq", "cta-final", "lista-espera"]) {
   conferir(new RegExp('id="' + id + '"').test(html), 'seção id="' + id + '"');
 }
 
-// 2) Celular sticky dentro de #como-funciona
-//    Regra de CSS cujo seletor começa por #como-funciona e que tem position: sticky,
-//    e o .celular precisa estar dentro da seção no HTML.
-const regras = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ seletor: m[1].trim(), corpo: m[2] }));
-const regraSticky = regras.find((r) => /#como-funciona\b/.test(r.seletor) && /position\s*:\s*sticky/.test(r.corpo));
-const secaoComo = (html.match(/<section id="como-funciona"[\s\S]*?<\/section>/) || [""])[0];
-const seletorSticky = regraSticky ? regraSticky.seletor.split(/\s+/).pop() : "";
-conferir(Boolean(regraSticky) && secaoComo.includes('class="' + seletorSticky.replace(".", "")),
-  "position: sticky dentro de #como-funciona", regraSticky ? regraSticky.seletor : "nenhuma regra encontrada");
+// 2) Painel com 4 abas acessíveis, nesta ordem, com o Financeiro aberto por padrão
+const abas = [...html.matchAll(/<button[^>]*role="tab"[^>]*>[\s\S]*?<\/button>/g)].map((m) => m[0]);
+const nomesAbas = abas.map((a) => a.replace(/<svg[\s\S]*?<\/svg>/, "").replace(/<[^>]+>/g, "").trim());
+conferir(nomesAbas.join(" | ") === "Financeiro | Encomendas e estoque | Atendimento | Motoboys",
+  "4 abas na ordem do briefing", nomesAbas.join(" | "));
+conferir(/role="tablist"/.test(html) && abas.length > 0 && /aria-selected="true"/.test(abas[0]) &&
+  abas.slice(1).every((a) => /aria-selected="false"/.test(a) && /tabindex="-1"/.test(a)),
+  "tablist com o Financeiro escolhido e as outras abas fora do Tab");
+const paineisOk = abas.every((a) => {
+  const alvo = (a.match(/aria-controls="([^"]+)"/) || [])[1];
+  return alvo && new RegExp('id="' + alvo + '"[^>]*role="tabpanel"|role="tabpanel"[^>]*id="' + alvo + '"').test(html);
+});
+conferir(paineisOk, "cada aba aponta para um tabpanel que existe");
+const js = ler("js/painel.js");
+conferir(/ArrowRight/.test(js) && /ArrowLeft/.test(js) && /Home/.test(js) && /End/.test(js), "abas trocam pelas setas, Home e End");
 
-// 3) Exatamente 5 passos e 5 telas
-conferir(contar("passo") === 5, "5 .passo em #como-funciona", contar("passo") + " encontrados");
-conferir(contar("tela") === 5, "5 .tela no celular", contar("tela") + " encontradas");
+// 3) Administrativo: exatamente os 6 itens decididos, e a ficha técnica ligada ao Financeiro
+const adm = (html.match(/<ul class="adm-grade">([\s\S]*?)<\/ul>/) || [])[1] || "";
+const itensAdm = [...adm.matchAll(/<strong>([^<]+)<\/strong>/g)].map((m) => m[1]).sort();
+const esperados = ["Contas a pagar", "Encomendas", "Estoque de insumos", "Ficha técnica dos produtos", "Fluxo de caixa", "Produção do dia"];
+conferir(JSON.stringify(itensAdm) === JSON.stringify(esperados), "administrativo com os 6 itens, nem mais nem menos", itensAdm.join(", "));
+conferir(/Ficha técnica[\s\S]*?Financeiro/.test(adm), "ficha técnica mostra a ligação com o Financeiro");
+conferir(!/como-funciona|class="(celular|tela|passo)\b/.test(html), "sem o celular fixo que troca de tela na rolagem");
 
 // 4) IntersectionObserver em js/scroll.js
 conferir(/new IntersectionObserver\(/.test(ler("js/scroll.js")), "IntersectionObserver em js/scroll.js");
@@ -58,12 +68,30 @@ conferir(faltando.length === 0, "todos os scripts locais existem", faltando.join
 
 // 8) Sem preço, plano ou mensalidade da Fornada. "R$" só dentro de blocos marcados com data-exemplo
 //    (números ilustrativos, como a prévia do painel financeiro).
-const foraDosExemplos = html.replace(/<(figure|div)[^>]*\bdata-exemplo\b[\s\S]*?<\/\1>/g, "");
-const valoresFora = foraDosExemplos.match(/R\$\s*\d[\d.,]*/g) || [];
+//    Acha cada bloco data-exemplo inteiro, contando aberturas e fechamentos da mesma tag
+//    (um <div> pode ter outros <div> dentro; parar no primeiro </div> cortaria o bloco).
+function blocosDataExemplo(texto) {
+  const blocos = [];
+  const inicio = /<(figure|div)\b[^>]*\bdata-exemplo\b[^>]*>/g;
+  let m;
+  while ((m = inicio.exec(texto))) {
+    const tag = m[1];
+    const marca = new RegExp("<(/?)" + tag + "\\b[^>]*>", "g");
+    marca.lastIndex = m.index + m[0].length;
+    let nivel = 1, t;
+    while (nivel > 0 && (t = marca.exec(texto))) nivel += t[1] ? -1 : 1;
+    const fim = t ? marca.lastIndex : texto.length;
+    blocos.push(texto.slice(m.index, fim));
+    inicio.lastIndex = fim;
+  }
+  return blocos;
+}
+const blocosExemplo = blocosDataExemplo(html);
+const foraDosExemplos = blocosExemplo.reduce((t, b) => t.replace(b, ""), html);
+const valoresFora = foraDosExemplos.match(/R\$(\s|&nbsp;)*\d[\d.,]*/g) || [];
 conferir(valoresFora.length === 0, 'valores em "R$" só dentro de blocos data-exemplo', valoresFora.join(", "));
-const termosDePreco = (html.match(/\/m[êe]s|Fundador|<h2>Planos|id="precos"/gi) || []);
+const termosDePreco = (html.match(/\/m[êe]s|Fundador|<h2>Planos|id="precos"|mensalidade/gi) || []);
 conferir(termosDePreco.length === 0, "nenhum preço, plano ou oferta Fundador na página", termosDePreco.join(", "));
-const blocosExemplo = html.match(/<(figure|div)[^>]*\bdata-exemplo\b[\s\S]*?<\/\1>/g) || [];
 conferir(blocosExemplo.length > 0 && blocosExemplo.every((b) => /Exemplo ilustrativo/.test(b)),
   'todo bloco data-exemplo tem a etiqueta "Exemplo ilustrativo"');
 conferir(/Em desenvolvimento/.test(html), 'selo "Em desenvolvimento" na página');

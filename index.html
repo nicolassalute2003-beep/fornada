@@ -35,7 +35,7 @@
       <span data-config="produto">Fornada</span>
     </a>
     <nav>
-      <a href="#como-funciona">Como funciona</a>
+      <a href="#painel">O app</a>
       <a href="#faq">Dúvidas</a>
       <a href="#lista-espera" class="botao-topo">Lista de espera</a>
     </nav>
@@ -87,13 +87,91 @@
       </figure>
     </section>
 
-    <section id="atendimento">
-      <h2>Atendimento no WhatsApp</h2>
-      <p class="intro">Uma das 4 partes do app: a atendente responde as clientes e anota as encomendas.
-        Teste com uma doceria fictícia.</p>
+    <section id="painel">
+      <h2>Veja o app por dentro</h2>
+      <p class="intro">As 4 partes da <span data-config="produto">Fornada</span>, num painel só. Toque nas abas.
+        Os números são de exemplo: o app está em desenvolvimento.</p>
+
+      <div class="painel-app">
+        <!-- Abas: escondidas sem JavaScript (aí os 4 painéis aparecem em sequência).
+             role="tablist"/"tab"/"tabpanel" dizem ao leitor de tela que isto é um conjunto de abas. -->
+        <div class="abas" role="tablist" aria-label="Partes do app" hidden>
+          <button type="button" class="aba" role="tab" id="aba-financeiro" aria-controls="painel-financeiro" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>
+            Financeiro</button>
+          <button type="button" class="aba" role="tab" id="aba-administrativo" aria-controls="painel-administrativo" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>
+            Encomendas e estoque</button>
+          <button type="button" class="aba" role="tab" id="aba-atendimento" aria-controls="painel-atendimento" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l-1.5 3.5L8 20a9 9 0 1 0-3-2z"/></svg>
+            Atendimento</button>
+          <button type="button" class="aba" role="tab" id="aba-motoboys" aria-controls="painel-motoboys" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h7l2-6h-4l-2 3H5.5M15 6h3l2 5"/></svg>
+            Motoboys</button>
+        </div>
+
+        <!-- 1) Financeiro: aberto por padrão -->
+        <div class="aba-painel" role="tabpanel" id="painel-financeiro" aria-labelledby="aba-financeiro" tabindex="0" data-exemplo>
+          <div class="aba-cabecalho">
+            <div>
+              <h3 class="aba-titulo">Financeiro</h3>
+              <p>Uma venda, do preço até o lucro que fica com você.</p>
+            </div>
+            <span class="etiqueta-exemplo">Exemplo ilustrativo</span>
+          </div>
+          <div class="fin-grade">
+            <dl class="decomposicao" aria-label="Bolo de pote vendido no iFood">
+              <div><dt>Preço de venda (iFood)</dt><dd>R$&nbsp;18,00</dd></div>
+              <div><dt>− Taxa do iFood (26%)</dt><dd>R$&nbsp;4,68</dd></div>
+              <div><dt>− Custo do produto (ficha técnica)</dt><dd>R$&nbsp;7,20</dd></div>
+              <div class="lucro"><dt>= Lucro real</dt><dd>R$&nbsp;6,12</dd></div>
+            </dl>
+            <table class="comparacao-canais">
+              <caption>O mesmo bolo de pote em cada canal</caption>
+              <thead>
+                <tr><th scope="col">Canal</th><th scope="col">Taxa</th><th scope="col">Lucro</th><th scope="col">Margem</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">iFood</th><td>R$&nbsp;4,68</td><td>R$&nbsp;6,12</td><td>34%</td></tr>
+                <tr><th scope="row">PIX</th><td>R$&nbsp;0,00</td><td>R$&nbsp;10,80</td><td>60%</td></tr>
+                <tr><th scope="row">Balcão (cartão)</th><td>R$&nbsp;0,36</td><td>R$&nbsp;10,44</td><td>58%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="nota-exemplo">Margem = lucro ÷ preço de venda. Taxas de exemplo: no iFood a taxa muda conforme o plano
+            de cada loja.</p>
+        </div>
+
+        <!-- 2) Administrativo: a lista final de 6 itens (decisão do Nicolas) -->
+        <div class="aba-painel" role="tabpanel" id="painel-administrativo" aria-labelledby="aba-administrativo" tabindex="0" data-exemplo>
+          <div class="aba-cabecalho">
+            <div>
+              <h3 class="aba-titulo">Encomendas e estoque</h3>
+              <p>O administrativo da padaria, da encomenda ao caixa.</p>
+            </div>
+            <span class="etiqueta-exemplo">Exemplo ilustrativo</span>
+          </div>
+          <ul class="adm-grade">
+            <li><strong>Encomendas</strong><span>Sáb, 14h · bolo de 2 kg · sinal pago</span></li>
+            <li><strong>Produção do dia</strong><span>Sai das encomendas: 3 bolos e 200 docinhos hoje</span></li>
+            <li><strong>Estoque de insumos</strong><span>A produção do dia baixa o estoque: leite condensado acaba na quinta</span></li>
+            <li class="ponte"><strong>Ficha técnica dos produtos</strong><span>Bolo de pote custa R$&nbsp;7,20 para fazer. É esse custo que o Financeiro usa no lucro real.</span></li>
+            <li><strong>Contas a pagar</strong><span>Embalagens · vence sexta · R$&nbsp;340,00</span></li>
+            <li><strong>Fluxo de caixa</strong><span>Entradas e saídas da semana: saldo previsto de R$&nbsp;2.180,00</span></li>
+          </ul>
+        </div>
+
+        <!-- 3) Atendimento: a demo de conversa (js/demo.js) -->
+        <div class="aba-painel" role="tabpanel" id="painel-atendimento" aria-labelledby="aba-atendimento" tabindex="0">
+          <div class="aba-cabecalho">
+            <div>
+              <h3 class="aba-titulo">Atendimento no WhatsApp</h3>
+              <p>A atendente responde as clientes e anota as encomendas. Teste com uma doceria fictícia.</p>
+            </div>
+          </div>
       <div id="demo" class="demo">
         <div class="demo-topo">
-          <span class="demo-avatar" aria-hidden="true">🧁</span>
+          <span class="demo-avatar" aria-hidden="true">DG</span>
           <div class="demo-nome">
             <strong>Doceria Dona Glacê</strong>
             <small>Doceria fictícia · demo da <span data-config="produto">Fornada</span></small>
@@ -102,8 +180,42 @@
         </div>
         <div class="demo-mensagens" role="log" aria-live="polite" aria-label="Conversa da demo"></div>
         <div class="demo-opcoes" aria-label="Respostas rápidas"></div>
-        <button type="button" class="demo-humano">🙋 Falar com uma pessoa</button>
+        <button type="button" class="demo-humano">Falar com uma pessoa</button>
         <noscript><p class="demo-aviso">Ative o JavaScript para testar a demo.</p></noscript>
+      </div>
+        </div>
+
+        <!-- 4) Motoboys: a IA própria dos entregadores (a conversa completa vem numa seção própria) -->
+        <div class="aba-painel" role="tabpanel" id="painel-motoboys" aria-labelledby="aba-motoboys" tabindex="0" data-exemplo>
+          <div class="aba-cabecalho">
+            <div>
+              <h3 class="aba-titulo">Motoboys</h3>
+              <p>Uma IA só para os entregadores: passa o pedido e o endereço, confirma a retirada e a entrega e avisa
+                cada passo.</p>
+            </div>
+            <span class="etiqueta-exemplo">Exemplo ilustrativo</span>
+          </div>
+          <ul class="entregas">
+            <li>
+              <p class="entrega-topo">Pedido 128 · bolo de 2 kg <span>Rua das Laranjeiras, 120</span></p>
+              <ol class="etapas" aria-label="Etapas da entrega">
+                <li class="feita">Pedido passado</li>
+                <li class="feita">Retirada confirmada</li>
+                <li class="feita">A caminho</li>
+                <li>Entregue</li>
+              </ol>
+            </li>
+            <li>
+              <p class="entrega-topo">Pedido 127 · 100 docinhos <span>Av. Brasil, 45</span></p>
+              <ol class="etapas" aria-label="Etapas da entrega">
+                <li class="feita">Pedido passado</li>
+                <li class="feita">Retirada confirmada</li>
+                <li class="feita">A caminho</li>
+                <li class="feita">Entregue</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -176,72 +288,6 @@
           <p>Você diz quantos bolos cabem por dia. Lotou? Ela oferece a próxima data livre.</p>
           <span class="selo">Na demo</span>
         </article>
-      </div>
-    </section>
-
-    <section id="como-funciona">
-      <h2>Como funciona</h2>
-      <p class="intro">Assim a atendente vai trabalhar na sua doceria, da primeira mensagem até a lista de produção.</p>
-      <div class="como-grade">
-        <div class="celular" aria-hidden="true">
-          <div class="tela ativa">
-            <div class="tela-topo"><span class="tela-avatar">🧁</span><span><strong data-doceria>Doceria Dona Glacê</strong><small>online</small></span></div>
-            <p class="tela-dia">Hoje</p>
-            <p class="bolha cliente">Oi! Vocês fazem bolo pra festa de sábado? 🎂<span class="hora">22:47 <span class="lida">✓✓</span></span></p>
-            <p class="bolha atendente">Oi! Fazemos sim 😊 Sou a atendente virtual da doceria. Qual sabor você quer?<span class="hora">22:47</span></p>
-          </div>
-          <div class="tela">
-            <div class="tela-topo"><span class="tela-avatar">🧁</span><span><strong data-doceria>Doceria Dona Glacê</strong><small>online</small></span></div>
-            <p class="bolha cliente">Brigadeiro com morango, 2 kg<span class="hora">22:48 <span class="lida">✓✓</span></span></p>
-            <p class="bolha atendente">Anotado! Quer docinhos também? Vendemos por cento.<span class="hora">22:48</span></p>
-            <p class="bolha cliente">Quero 1 cento de brigadeiro também<span class="hora">22:49 <span class="lida">✓✓</span></span></p>
-            <p class="bolha atendente">Anotado: bolo de 2 kg + 100 brigadeiros. Para qual dia?<span class="hora">22:49</span></p>
-          </div>
-          <div class="tela">
-            <div class="tela-topo"><span class="tela-avatar">🧁</span><span><strong data-doceria>Doceria Dona Glacê</strong><small>online</small></span></div>
-            <p class="bolha atendente">Sábado já está com a produção cheia 😕<span class="hora">22:50</span></p>
-            <p class="bolha atendente">Tenho vaga na sexta ou no outro sábado. Qual fica melhor?<span class="hora">22:50</span></p>
-            <p class="bolha cliente">Sexta, pode ser!<span class="hora">22:51 <span class="lida">✓✓</span></span></p>
-          </div>
-          <div class="tela">
-            <div class="tela-topo"><span class="tela-avatar">🧁</span><span><strong data-doceria>Doceria Dona Glacê</strong><small>online</small></span></div>
-            <p class="bolha atendente">Para garantir a data, o sinal é de 50% por PIX. Segue o código copia e cola.<span class="hora">22:51</span></p>
-            <p class="bolha cliente">Paguei!<span class="hora">22:53 <span class="lida">✓✓</span></span></p>
-            <p class="bolha atendente">O PIX caiu na conta ✅ Encomenda confirmada para sexta. Te lembro na véspera!<span class="hora">22:53</span></p>
-          </div>
-          <div class="tela">
-            <div class="tela-topo"><span class="tela-avatar">📋</span><span><strong>Painel de produção</strong><small data-doceria>Doceria Dona Glacê</small></span></div>
-            <p class="painel-dia">Sexta-feira</p>
-            <ul class="painel-lista">
-              <li><strong>Bolo 2 kg</strong> brigadeiro com morango · "Lara, 6 anos" · sinal pago</li>
-              <li><strong>100 brigadeiros</strong> · retirada 15h</li>
-              <li><strong>Bolo 3 kg</strong> ninho · retirada 14h · sinal pago</li>
-            </ul>
-            <p class="painel-vagas">Vagas na sexta: 2 de 6</p>
-          </div>
-        </div>
-        <ol class="passos">
-          <li class="passo ativo">
-            <h3>O cliente chama no WhatsApp</h3>
-            <p>A atendente responde na hora, até de madrugada ou com a cozinha a todo vapor, e se apresenta como atendente virtual da doceria.</p>
-          </li>
-          <li class="passo">
-            <h3>A atendente monta o pedido</h3>
-            <p>Sabor, peso em kg, docinhos por cento, dia e horário de retirada. Tudo com o preço do seu cardápio.</p>
-          </li>
-          <li class="passo">
-            <h3>Confere se tem vaga no dia</h3>
-            <p>Ela segue o limite de produção que você definiu. Dia lotado ou loja fechada? Ela oferece a próxima data livre.</p>
-          </li>
-          <li class="passo">
-            <h3>Cobra o sinal por PIX</h3>
-            <p>Calcula o total e o sinal de 50%. A data só fica garantida quando o PIX cai de verdade na conta.</p>
-          </li>
-          <li class="passo">
-            <h3>Manda o pedido para a produção</h3>
-            <p>O pedido entra no painel do dia, com tudo escrito. Na véspera, a cliente recebe o lembrete de retirada.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -362,6 +408,7 @@
   <script src="js/config.js"></script>
   <script src="js/preencher.js"></script>
   <script src="js/scroll.js"></script>
+  <script src="js/painel.js"></script>
   <script src="js/cardapio.js"></script>
   <script src="js/motor.js"></script>
   <script src="js/demo.js"></script>
