@@ -106,6 +106,24 @@ conferir(/new IntersectionObserver\(/.test(ler("js/scroll.js")), "IntersectionOb
 // 5) Bloco de "reduzir movimento" no CSS
 conferir(/@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/.test(css), "@media (prefers-reduced-motion: reduce) em css/style.css");
 
+// 5b) Toda animação e transição fica dentro de @media (prefers-reduced-motion: no-preference)
+//     Tira esses blocos (contando chaves, porque têm regras dentro) e o bloco "reduce"; não pode sobrar nada animado.
+function semBlocos(texto, inicio) {
+  let saida = texto, i;
+  while ((i = saida.search(inicio)) >= 0) {
+    let j = saida.indexOf("{", i) + 1, nivel = 1;
+    while (nivel > 0 && j < saida.length) { if (saida[j] === "{") nivel++; else if (saida[j] === "}") nivel--; j++; }
+    saida = saida.slice(0, i) + saida.slice(j);
+  }
+  return saida;
+}
+const cssForaMovimento = semBlocos(semBlocos(css.replace(/\/\*[\s\S]*?\*\//g, ""), /@media\s*\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)/), /@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/);
+const animadasFora = cssForaMovimento.match(/(animation|transition)\s*:[^;]+/g) || [];
+conferir(animadasFora.length === 0, "animações só dentro de prefers-reduced-motion: no-preference", animadasFora.join(" | "));
+const tagsScript = html.match(/<script\b[^>]*\bsrc=[^>]*>/g) || [];
+conferir(tagsScript.length > 0 && tagsScript.every((t) => /\bdefer\b/.test(t)), "todo <script src> com defer (não segura a primeira pintura)",
+  tagsScript.filter((t) => !/\bdefer\b/.test(t)).join(" "));
+
 // 6) Nenhum script externo (bibliotecas de outros sites)
 const externos = [...html.matchAll(/<script[^>]+src="((?:https?:)?\/\/[^"]+)"/g)].map((m) => m[1]);
 conferir(externos.length === 0, 'zero <script src="http...">', externos.join(", "));

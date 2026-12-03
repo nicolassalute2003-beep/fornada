@@ -1,19 +1,20 @@
-# Fornada — landing page com demo de encomendas
+# Fornada — landing page do app de gestão para padarias e docerias
 
 **Site:** https://nicolassalute2003-beep.github.io/fornada/
 
-A Fornada é um SaaS (em construção) para docerias e confeitarias:
+A Fornada é um app de gestão (em desenvolvimento) para padarias e docerias, com 4 partes:
 
-1. **Atendente de IA no WhatsApp para encomendas.** Mostra o cardápio, monta o pedido (sabor, peso em kg ou cento, data), confere a capacidade de produção do dia, calcula o total e o sinal de 50% por PIX, manda lembrete e passa a conversa para uma pessoa quando precisa. Inclui um painel de produção do dia.
-2. **Fornada Lucro.** Mostra o lucro e a margem de cada venda, cruzando o relatório do iFood, as vendas diretas (PIX, maquininha, dinheiro), as taxas e a ficha técnica.
+1. **Financeiro (o destaque):** o lucro real de cada venda e de cada produto, depois da taxa do iFood (cerca de 26%), do PIX, da maquininha e do custo de produção.
+2. **Administrativo:** encomendas, produção do dia, estoque de insumos, ficha técnica dos produtos (a base do custo no Financeiro), contas a pagar e fluxo de caixa.
+3. **Atendimento com IA no WhatsApp:** responde as clientes, monta a encomenda, confere a vaga do dia e cobra o sinal por PIX.
+4. **Motoboys:** uma IA própria para os entregadores, que passa o pedido e confirma retirada e entrega.
 
-Este repositório é a **fase 1**: uma landing page estática com uma **demo de encomenda** que funciona no navegador e uma **lista de espera**, para validar o interesse antes de construir o produto.
+Este repositório é a **landing page**: mostra o que o app vai fazer (com números marcados como exemplo), tem uma demo de conversa que funciona no navegador e uma **lista de espera**, para validar o interesse antes de construir o produto.
 
 ## O que tem na página
 
-- Hero com o chat da demo: você faz o papel da cliente de uma doceria fictícia e fecha uma encomenda com botões de resposta rápida (sabor, kg, docinhos, data com checagem de vaga e horário de retirada). A conversa termina num cartão de "pedido anotado" com total e sinal no PIX.
 - Topo com o lucro real como destaque e uma prévia do painel financeiro (lucro de uma venda no iFood, no PIX e no balcão, com números de exemplo).
-- Painel do app com 4 abas (Financeiro, Encomendas e estoque, Atendimento com a demo da conversa, Motoboys), que funcionam por toque e pelo teclado (setas, Home, End).
+- Painel do app com 4 abas (Financeiro, Encomendas e estoque, Atendimento, Motoboys), que funcionam por toque e pelo teclado (setas, Home, End). Na aba Atendimento, você faz o papel da cliente de uma doceria fictícia e fecha uma encomenda com botões de resposta rápida; na aba Motoboys, uma conversa de exemplo da IA com um entregador.
 - "Tudo em um só lugar": as 4 partes em cartões (o Financeiro é o maior), com o Administrativo detalhado nos 6 itens.
 - "Faturar não é lucrar": o mesmo bolo no iFood e no balcão, com faturamento e lucro lado a lado (números de exemplo).
 - Dúvidas, convite final e formulário da lista de espera. A página não mostra preço nem plano: só a oferta da lista ("usa antes de todo mundo e ganha o primeiro mês grátis").
@@ -24,14 +25,17 @@ Este repositório é a **fase 1**: uma landing page estática com uma **demo de 
 - Contraste AA (4,5:1 ou mais) em todos os textos; foco visível; navegação completa pelo teclado; link "Pular para o conteúdo".
 - Botões e links com área de toque de pelo menos 44 px e 8 px de espaço entre eles.
 - Formulário com erro escrito embaixo de cada campo, máscara de WhatsApp, checagem de DDD, campo-armadilha contra robôs (honeypot) e consentimento da LGPD.
-- Sem rolagem lateral a partir de 375 px de largura.
+- Sem rolagem lateral a partir de 320 px de largura.
+- Honestidade: selo "Em desenvolvimento", etiqueta "Exemplo ilustrativo" em todo número e aviso no rodapé. Sem depoimentos, clientes ou parcerias inventadas.
+- Lighthouse no celular: 99–100 em Desempenho e 100 em Acessibilidade, Boas práticas e SEO.
 - Meta description, Open Graph (imagem de compartilhamento em `img/og.png`), favicon e `lang="pt-BR"`.
 
-## O que mudou na revisão de design (dezembro de 2026)
+## O que mudou na reformulação "app completo" (dezembro de 2026)
 
-- **Bloqueantes:** contraste dos botões e textos, foco visível, pausa da faixa, celular fixo funcionando também no celular, erros por campo no formulário, consentimento LGPD, metas de compartilhamento e favicon.
-- **Melhorias:** escala única de espaçamento, tamanhos de fonte, raios e sombras (variáveis CSS); títulos com a fonte Fraunces guardada no próprio projeto (`fonts/`, licença OFL); logo e ícones em SVG; telas do "como funciona" com cara de WhatsApp (horário e tiques de lida); horário nas mensagens da demo; botão de trocar sabor e de recomeçar; nome do produto e contato centralizados no `js/config.js`.
-- **Detalhes:** rodapé com ano e aviso de privacidade; no computador, o segundo botão do topo leva a "Como funciona" (a demo já está ao lado); `.gitattributes` para as quebras de linha; limpeza de comentários e código sem uso.
+- A página deixou de vender só a atendente de WhatsApp e passou a mostrar o app inteiro, com o Financeiro (lucro real) como promessa principal.
+- Saíram os preços e planos (a página só mostra a oferta da lista), o "como funciona" com celular fixo e os cartões da atendente.
+- Entraram o painel com abas, a grade "Tudo em um só lugar", o comparativo "Faturar não é lucrar" e a conversa dos motoboys.
+- Desempenho: scripts com `defer` e o título do topo sem animação de entrada (aparece já na primeira pintura).
 
 ## Tecnologia
 
@@ -74,9 +78,9 @@ O contato do rodapé (`contato` no mesmo arquivo) só aparece se for preenchido.
 
 ## Próximos passos (fora desta fase)
 
-1. **Validar com 5 a 10 docerias com loja**: quantas encomendas recebem por semana, quantas dão problema por mês e quanto pagariam. Os preços atuais são hipóteses.
-2. **Fase 2 do produto**, só se a lista de espera passar de cerca de 20 interessadas: spec do agente real (WhatsApp + IA, com áudio, passagem para humano, foto de referência, PIX confirmado e limite diário).
-3. **Fornada Lucro**: depende de um relatório real exportado do Portal do Parceiro iFood (com os dados de clientes apagados). A escolha entre Python e JavaScript ainda está em aberto.
+1. **Validar com 5 a 10 padarias e docerias**: o que mais querem resolver primeiro (a lista de espera já pergunta) e quanto pagariam. O valor ainda não foi definido.
+2. **Financeiro primeiro**: depende de um relatório real exportado do Portal do Parceiro iFood (com os dados de clientes apagados) e de fichas técnicas de verdade.
+3. **Atendimento e motoboys** depois, só se a lista de espera mostrar interesse.
 
 ---
 

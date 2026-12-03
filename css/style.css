@@ -215,18 +215,6 @@ section {
 }
 
 /* Botão secundário: contorno, sem fundo */
-.botao-secundario {
-  background: transparent;
-  color: var(--chocolate);
-  border-color: var(--chocolate);
-}
-
-.botao-secundario:hover {
-  background: var(--chocolate);
-  border-color: var(--chocolate);
-  color: white;
-}
-
 /* Contorno visível para quem navega pelo teclado (Tab) */
 a:focus-visible,
 button:focus-visible,
@@ -1573,15 +1561,20 @@ section {
   height: 7px;
   border-radius: 50%;
   background: #B9A391;
-  animation: piscar 1s infinite ease-in-out;
 }
 
-.digitando span:nth-child(2) {
-  animation-delay: 0.15s;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .digitando span {
+    animation: piscar 1s infinite ease-in-out;
+  }
 
-.digitando span:nth-child(3) {
-  animation-delay: 0.3s;
+  .digitando span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .digitando span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
 }
 
 /* Só opacity e transform: o navegador anima sem recalcular a página (leve em celular barato) */
@@ -1602,7 +1595,12 @@ section {
   padding: var(--esp-3) var(--esp-4) var(--esp-2);
   box-shadow: var(--sombra-1);
   font-size: var(--fs-xs);
-  animation: chegar 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pedido-anotado {
+    animation: chegar 0.35s ease-out;
+  }
 }
 
 .pedido-titulo {
@@ -1900,17 +1898,14 @@ section {
   opacity: 0;
 }
 
-.revelar.visivel {
-  animation: subir 0.7s ease-out both;
-}
-
-/* Hero entra suave ao abrir a página */
-.hero-texto {
-  animation: subir 0.8s ease-out both;
-}
-
-/* Rolagem suave ao clicar no menu, só para quem não pediu menos movimento */
+/* O topo não anima: o título aparece já na primeira pintura (texto que começa invisível
+   não conta para o LCP e atrasava a página). Só anima, e só para quem não pediu menos movimento:
+   as entradas ao rolar e a rolagem suave do menu. */
 @media (prefers-reduced-motion: no-preference) {
+  .revelar.visivel {
+    animation: subir 0.7s ease-out both;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -2001,7 +1996,12 @@ footer a {
   background: var(--creme);
   border-top: 1px solid var(--borda);
   box-shadow: 0 -6px 20px rgba(59, 36, 22, 0.08);
-  transition: transform 0.25s ease-out; /* só transform: leve para celular barato */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .barra-acao {
+    transition: transform 0.25s ease-out; /* só transform: leve para celular barato */
+  }
 }
 
 .barra-acao .botao {

@@ -23,7 +23,11 @@
       });
     }, { threshold: 0.15 });
 
+    // Os scripts usam "defer" (rodam depois da primeira pintura). O que já está visível nessa hora
+    // não anima: sem isso, um título já na tela piscaria (aparece, some e volta animado).
+    const alturaTela = window.innerHeight;
     alvos.forEach(function (alvo) {
+      if (alvo.getBoundingClientRect().top < alturaTela) return;
       // Em grupos (cartões, canais lado a lado, dúvidas), cada item entra um pouquinho depois do anterior.
       const pai = alvo.parentElement;
       if (pai.matches(".modulos, .canais-lado, #faq")) {
