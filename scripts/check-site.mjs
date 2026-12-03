@@ -23,7 +23,7 @@ const classes = [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split
 const contar = (nome) => classes.filter((c) => c === nome).length;
 
 // 1) As 9 seções obrigatórias
-for (const id of ["hero", "atividade", "antes-depois", "agente", "como-funciona", "precos", "faq", "cta-final", "lista-espera"]) {
+for (const id of ["hero", "antes-depois", "agente", "como-funciona", "precos", "faq", "cta-final", "lista-espera"]) {
   conferir(new RegExp('id="' + id + '"').test(html), 'seção id="' + id + '"');
 }
 

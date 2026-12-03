@@ -63,12 +63,12 @@ test("data aberta e com vaga é aceita", () => {
 });
 
 test("resumo em texto tem itens, data, total e sinal", () => {
-  const pedido = { sabor: "brigadeiro-morango", kg: 2, centos: 1, data: "2026-12-11", foto: true };
+  const pedido = { sabor: "brigadeiro-morango", kg: 2, centos: 1, data: "2026-12-11", horario: "14h" };
   const resumo = Motor.resumoPedido(pedido, CARDAPIO);
   // \s aceita também o espaço não separável que vem depois de "R$"
   assert.match(resumo, /Bolo de 2 kg – Brigadeiro com morango: R\$\s196,00/);
   assert.match(resumo, /1 cento de brigadeiros: R\$\s150,00/);
-  assert.match(resumo, /Retirada: sex, 11\/12/);
+  assert.match(resumo, /Retirada: sex, 11\/12 às 14h/);
   assert.match(resumo, /Total: R\$\s346,00/);
   assert.match(resumo, /Sinal \(50%\) por PIX: R\$\s173,00/);
 });
@@ -82,7 +82,7 @@ test("formatação de dinheiro e datas", () => {
 
 test("conversa da demo chega a um pedido confirmado em no máximo 6 respostas", () => {
   let passo = Motor.iniciarConversa(contexto);
-  const respostas = ["brigadeiro-morango", "2", "1", "2026-12-11", "foto", "confirmar"];
+  const respostas = ["brigadeiro-morango", "2", "1", "2026-12-11", "14h", "confirmar"];
   respostas.forEach((resposta) => {
     // Cada resposta tem de ser um dos botões oferecidos naquele momento.
     assert.ok(passo.opcoes.some((o) => o.valor === resposta), "botão '" + resposta + "' deveria existir na etapa " + passo.estado.etapa);
@@ -104,7 +104,27 @@ test("na conversa, dia lotado oferece a próxima data como primeiro botão", () 
   assert.match(passo.mensagens.join(" "), /produção cheia/);
   assert.equal(passo.opcoes[0].valor, "2026-12-15");
   passo = Motor.proximoPasso(passo.estado, passo.opcoes[0].valor);
-  assert.equal(passo.estado.etapa, "foto");
+  assert.equal(passo.estado.etapa, "horario");
+});
+
+test("horário de retirada entra no pedido e o cartão de pedido anotado sai completo", () => {
+  let passo = Motor.iniciarConversa(contexto);
+  ["coco-chocolate", "3", "2", "2026-12-11"].forEach((r) => { passo = Motor.proximoPasso(passo.estado, r); });
+  assert.equal(passo.estado.etapa, "horario");
+  assert.deepEqual(passo.opcoes.map((o) => o.valor), ["10h", "14h", "17h"]);
+  passo = Motor.proximoPasso(passo.estado, "9h"); // fora das opções
+  assert.equal(passo.estado.etapa, "horario");
+  passo = Motor.proximoPasso(passo.estado, "17h");
+  assert.equal(passo.estado.etapa, "confirmar");
+  passo = Motor.proximoPasso(passo.estado, "confirmar");
+  const a = passo.estado.anotado;
+  // 3 × 96 = 288 + 2 × 150 = 300 -> total 588, sinal 294
+  assert.equal(a.bolo, "Bolo de 3 kg – Coco com chocolate");
+  assert.equal(a.docinhos, "2 centos de brigadeiros");
+  assert.equal(a.retirada, "sex, 11/12 às 17h");
+  assert.match(a.total, /R\$\s588,00/);
+  assert.match(a.sinal, /R\$\s294,00/);
+  assert.match(a.restante, /R\$\s294,00/);
 });
 
 test("na conversa, dia fechado é recusado e a próxima data livre é oferecida", () => {
@@ -119,7 +139,7 @@ test("na conversa, dia fechado é recusado e a próxima data livre é oferecida"
 
 test("trocar o sabor no resumo volta ao resumo sem perder o resto do pedido", () => {
   let passo = Motor.iniciarConversa(contexto);
-  ["brigadeiro-morango", "2", "1", "2026-12-11", "pular"].forEach((r) => { passo = Motor.proximoPasso(passo.estado, r); });
+  ["brigadeiro-morango", "2", "1", "2026-12-11", "10h"].forEach((r) => { passo = Motor.proximoPasso(passo.estado, r); });
   assert.equal(passo.estado.etapa, "confirmar");
   assert.ok(passo.opcoes.some((o) => o.valor === "trocar-sabor"));
   passo = Motor.proximoPasso(passo.estado, "trocar-sabor");
@@ -129,6 +149,7 @@ test("trocar o sabor no resumo volta ao resumo sem perder o resto do pedido", ()
   assert.equal(passo.estado.pedido.sabor, "ninho-avela");
   assert.equal(passo.estado.pedido.kg, 2);
   assert.equal(passo.estado.pedido.data, "2026-12-11");
+  assert.equal(passo.estado.pedido.horario, "10h");
   assert.match(passo.mensagens.join(" "), /Ninho com creme de avelã: R\$\s224,00/);
 });
 

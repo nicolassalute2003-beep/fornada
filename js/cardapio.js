@@ -26,6 +26,7 @@
     limiteBolosPorDia: 6,
     diasFechados: [0, 1],        // 0 = domingo, 1 = segunda
     antecedenciaMinimaDias: 2,   // pedido para daqui a pelo menos 2 dias
+    horariosRetirada: ["10h", "14h", "17h"],
 
     // Pagamento
     sinalPercentual: 50,

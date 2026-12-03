@@ -157,29 +157,45 @@
     return lista;
   }
 
-  // ---------- Resumo para WhatsApp ----------
-  // *texto* fica em negrito no WhatsApp.
-  function resumoPedido(pedido, cardapio) {
+  // ---------- Pedido anotado ----------
+  // Todos os dados do pedido já em texto pronto, para montar o cartão de "pedido anotado" na tela.
+  function pedidoAnotado(pedido, cardapio) {
     const bolo = acharBolo(cardapio, pedido.sabor);
     const total = calcularTotal(itensDoPedido(pedido), cardapio);
     const sinal = calcularSinal(total, cardapio.sinalPercentual);
+    return {
+      bolo: "Bolo de " + formatarKg(pedido.kg) + " – " + bolo.nome,
+      precoBolo: formatarReais(precoItem({ tipo: "bolo", sabor: pedido.sabor, kg: pedido.kg }, cardapio)),
+      docinhos: pedido.centos > 0
+        ? pedido.centos + (pedido.centos === 1 ? " cento" : " centos") + " de " + cardapio.docinhos.nome
+        : null,
+      precoDocinhos: pedido.centos > 0
+        ? formatarReais(precoItem({ tipo: "docinho", centos: pedido.centos }, cardapio))
+        : null,
+      retirada: formatarData(pedido.data) + (pedido.horario ? " às " + pedido.horario : ""),
+      total: formatarReais(total),
+      sinal: formatarReais(sinal),
+      sinalPercentual: cardapio.sinalPercentual,
+      restante: formatarReais((emCentavos(total) - emCentavos(sinal)) / 100)
+    };
+  }
+
+  // ---------- Resumo para WhatsApp ----------
+  // *texto* fica em negrito no WhatsApp.
+  function resumoPedido(pedido, cardapio) {
+    const a = pedidoAnotado(pedido, cardapio);
     const linhas = ["*Encomenda – " + cardapio.doceria + "*"];
-    linhas.push("• Bolo de " + formatarKg(pedido.kg) + " – " + bolo.nome + ": " +
-      formatarReais(precoItem({ tipo: "bolo", sabor: pedido.sabor, kg: pedido.kg }, cardapio)));
-    if (pedido.centos > 0) {
-      linhas.push("• " + pedido.centos + (pedido.centos === 1 ? " cento" : " centos") + " de " +
-        cardapio.docinhos.nome + ": " + formatarReais(precoItem({ tipo: "docinho", centos: pedido.centos }, cardapio)));
-    }
-    linhas.push("📅 Retirada: " + formatarData(pedido.data));
-    linhas.push("📷 Foto de referência: " + (pedido.foto ? "anexada" : "não enviada"));
-    linhas.push("💰 Total: " + formatarReais(total));
-    linhas.push("✅ Sinal (" + cardapio.sinalPercentual + "%) por PIX: " + formatarReais(sinal));
-    linhas.push("Restante na retirada: " + formatarReais((emCentavos(total) - emCentavos(sinal)) / 100));
+    linhas.push("• " + a.bolo + ": " + a.precoBolo);
+    if (a.docinhos) linhas.push("• " + a.docinhos + ": " + a.precoDocinhos);
+    linhas.push("Retirada: " + a.retirada);
+    linhas.push("Total: " + a.total);
+    linhas.push("Sinal (" + a.sinalPercentual + "%) por PIX: " + a.sinal);
+    linhas.push("Restante na retirada: " + a.restante);
     return linhas.join("\n");
   }
 
   // ---------- Conversa da demo ----------
-  // A conversa anda por etapas: sabor -> tamanho -> docinhos -> data -> foto -> confirmar -> confirmado.
+  // A conversa anda por etapas: sabor -> tamanho -> docinhos -> data -> horario -> confirmar -> confirmado.
   // iniciarConversa(contexto) e proximoPasso(estado, resposta) devolvem sempre:
   //   { estado, mensagens: [textos da atendente], opcoes: [{ rotulo, valor }] }
   // O estado recebido nunca é alterado: cada passo devolve um estado novo.
@@ -227,10 +243,10 @@
           mensagens: ["Para qual dia é a retirada?"],
           opcoes: opcoesDeDatas(estado.contexto)
         };
-      case "foto":
+      case "horario":
         return {
-          mensagens: ["Tem uma foto de referência do bolo? Ela vai junto com o pedido para a produção."],
-          opcoes: [{ rotulo: "📷 Enviar foto de referência", valor: "foto" }, { rotulo: "Não precisa", valor: "pular" }]
+          mensagens: ["Que horas você vem buscar?"],
+          opcoes: c.horariosRetirada.map(function (h) { return { rotulo: h, valor: h }; })
         };
       case "confirmar": {
         const total = calcularTotal(itensDoPedido(p), c);
@@ -328,21 +344,21 @@
           return resultado;
         }
         p.data = valor;
-        estado.etapa = "foto";
+        estado.etapa = "horario";
         return montarResposta(estado, ["Perfeito, " + formatarData(valor) + " tem vaga! ✅"]);
       }
 
-      case "foto":
-        if (valor !== "foto" && valor !== "pular") return montarResposta(estado, naoEntendi);
-        p.foto = valor === "foto";
+      case "horario":
+        if (c.horariosRetirada.indexOf(valor) === -1) return montarResposta(estado, naoEntendi);
+        p.horario = valor;
         estado.etapa = "confirmar";
-        return montarResposta(estado, p.foto ? ["Recebi a foto! Ela fica anexada ao pedido. (Na demo, a foto é simulada.)"] : []);
+        return montarResposta(estado);
 
       case "confirmar": {
         if (valor === "trocar-sabor") {
           estado.etapa = "sabor";
           estado.revisando = true;
-          return montarResposta(estado, ["Claro! O tamanho, a data e a foto continuam iguais."]);
+          return montarResposta(estado, ["Claro! O tamanho, a data e o horário continuam iguais."]);
         }
         if (valor !== "confirmar") return montarResposta(estado, naoEntendi);
         const total = calcularTotal(itensDoPedido(p), c);
@@ -353,6 +369,8 @@
         estado.contexto = Object.assign({}, estado.contexto, { ocupacao: ocupacao });
         estado.etapa = "confirmado";
         estado.resumo = resumoPedido(p, c);
+        // O cartão de "pedido anotado" que a demo mostra no fim da conversa.
+        estado.anotado = pedidoAnotado(p, c);
         return montarResposta(estado, [
           "PIX do sinal: " + formatarReais(sinal) + "\nChave: " + c.chavePix,
           "Na versão real, a data só fica garantida quando o PIX cai na conta (print de comprovante não vale). " +
@@ -381,6 +399,7 @@
     proximaDataLivre: proximaDataLivre,
     verificarData: verificarData,
     proximosDias: proximosDias,
+    pedidoAnotado: pedidoAnotado,
     resumoPedido: resumoPedido,
     iniciarConversa: iniciarConversa,
     proximoPasso: proximoPasso

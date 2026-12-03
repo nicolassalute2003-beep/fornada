@@ -1,7 +1,6 @@
 // Animações ligadas à rolagem da página.
 // 1) Entradas: blocos aparecem subindo quando chegam na tela.
 // 2) "Como funciona": o passo que está no meio da tela acende e o celular troca para a tela dele.
-// 3) Faixa de atividade: os exemplos ficam rolando de lado.
 // Se a pessoa ligou "reduzir movimento" no sistema, nada disso anima: tudo aparece parado.
 
 (function () {
@@ -75,29 +74,5 @@
 
     observarPassos();
     celular.addEventListener("change", observarPassos); // girou o aparelho ou mudou a janela
-  }
-
-  // ---------- 3) Faixa de atividade rolando ----------
-  const trilho = document.querySelector(".faixa-trilho");
-  const botaoPausa = document.querySelector(".faixa-pausa");
-  if (trilho && !reduzirMovimento) {
-    // Duplica os itens: quando a primeira metade sai pela esquerda, a cópia já está no lugar,
-    // e a volta ao início fica invisível. A cópia é escondida de leitores de tela.
-    Array.prototype.slice.call(trilho.children).forEach(function (item) {
-      const copia = item.cloneNode(true);
-      copia.setAttribute("aria-hidden", "true");
-      trilho.appendChild(copia);
-    });
-    trilho.parentElement.classList.add("faixa-rolando");
-
-    // Botão de pausa: movimento automático precisa poder ser parado (acessibilidade).
-    if (botaoPausa) {
-      botaoPausa.hidden = false;
-      botaoPausa.addEventListener("click", function () {
-        const pausado = trilho.parentElement.classList.toggle("faixa-pausada");
-        botaoPausa.setAttribute("aria-pressed", String(pausado));
-        botaoPausa.textContent = pausado ? "Continuar" : "Pausar";
-      });
-    }
   }
 })();

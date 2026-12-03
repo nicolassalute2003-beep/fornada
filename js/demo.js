@@ -61,6 +61,49 @@
     return bolha;
   }
 
+  // Cartão de "pedido anotado" que fecha a conversa: o que a doceria recebe, organizado.
+  function adicionarCartao(a) {
+    const cartao = document.createElement("div");
+    cartao.className = "pedido-anotado";
+    cartao.setAttribute("role", "group");
+    cartao.setAttribute("aria-label", "Pedido anotado");
+
+    const titulo = document.createElement("p");
+    titulo.className = "pedido-titulo";
+    titulo.innerHTML = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>";
+    titulo.append("Pedido anotado");
+    cartao.appendChild(titulo);
+
+    const lista = document.createElement("dl");
+    // [rótulo, valor, preço (opcional), destaque?]
+    const linhas = [["Bolo", a.bolo, a.precoBolo]];
+    if (a.docinhos) linhas.push(["Docinhos", a.docinhos, a.precoDocinhos]);
+    linhas.push(["Retirada", a.retirada]);
+    linhas.push(["Total", a.total]);
+    linhas.push(["Sinal (" + a.sinalPercentual + "%)", a.sinal + " · pago no PIX", null, true]);
+    linhas.push(["Na retirada", a.restante]);
+    linhas.forEach(function (l) {
+      const linha = document.createElement("div");
+      if (l[3]) linha.className = "pago";
+      const dt = document.createElement("dt");
+      dt.textContent = l[0];
+      const dd = document.createElement("dd");
+      dd.textContent = l[1];
+      if (l[2]) {
+        const preco = document.createElement("span");
+        preco.className = "valor";
+        preco.textContent = l[2];
+        dd.append(" ", preco);
+      }
+      linha.append(dt, dd);
+      lista.appendChild(linha);
+    });
+    cartao.appendChild(lista);
+    areaMensagens.appendChild(cartao);
+    // Rola a conversa até o TOPO do cartão, para o título "Pedido anotado" ficar à vista.
+    areaMensagens.scrollTop = cartao.offsetTop - 8;
+  }
+
   function mostrarDigitando() {
     const aviso = document.createElement("p");
     aviso.className = "bolha atendente digitando";
@@ -107,6 +150,11 @@
       aviso.remove();
       if (minhaRodada !== rodada) return; // alguém clicou em "Recomeçar" no meio
       adicionarBolha(texto, "atendente");
+    }
+    if (passo.estado.etapa === "confirmado" && passo.estado.anotado) {
+      await esperar(500);
+      if (minhaRodada !== rodada) return;
+      adicionarCartao(passo.estado.anotado);
     }
     passoAtual = passo;
     desenharOpcoes(passo.opcoes);

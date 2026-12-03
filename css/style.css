@@ -334,38 +334,6 @@ main:focus {
 }
 
 /* ==========================================================================
-   Faixa de exemplos (o movimento fica em "Animações", mais abaixo)
-   ========================================================================== */
-#atividade {
-  padding-top: 16px;
-  padding-bottom: 16px;
-  text-align: center;
-}
-
-.faixa {
-  overflow: hidden;
-}
-
-.faixa-trilho {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.faixa-trilho li {
-  background: white;
-  border: 1px solid #EAD7C3;
-  border-radius: 999px;
-  padding: 8px 16px;
-  font-size: 0.92rem;
-  white-space: nowrap;
-}
-
-/* ==========================================================================
    Cartões da atendente
    ========================================================================== */
 .cartoes {
@@ -1016,6 +984,7 @@ section {
 }
 
 .demo-mensagens {
+  position: relative; /* referência para o offsetTop do cartão de pedido anotado */
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1055,16 +1024,92 @@ section {
   animation-delay: 0.3s;
 }
 
+/* Só opacity e transform: o navegador anima sem recalcular a página (leve em celular barato) */
 @keyframes piscar {
   50% {
-    opacity: 0.3;
+    opacity: 0.35;
+    transform: translateY(-3px);
+  }
+}
+
+/* ---------- Cartão de "pedido anotado" que fecha a demo ---------- */
+.pedido-anotado {
+  align-self: stretch;
+  margin-top: var(--esp-1);
+  background: var(--branco);
+  border: 2px solid var(--caramelo-escuro);
+  border-radius: var(--raio-p);
+  padding: var(--esp-3) var(--esp-4) var(--esp-2);
+  box-shadow: var(--sombra-1);
+  font-size: 0.85rem;
+  animation: chegar 0.35s ease-out;
+}
+
+.pedido-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-2);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.pedido-titulo svg {
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--caramelo-escuro);
+  fill: none;
+  stroke: var(--branco);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pedido-anotado dl {
+  margin: 0;
+}
+
+.pedido-anotado dl > div {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: var(--esp-2);
+  padding: 5px 0;
+  border-top: 1px solid var(--borda);
+}
+
+.pedido-anotado dt {
+  color: var(--texto-suave);
+}
+
+.pedido-anotado dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums; /* números com a mesma largura: preços alinhados */
+}
+
+.pedido-anotado .valor {
+  display: block;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.pedido-anotado .pago dd {
+  color: #2E6B3A; /* verde de "pago": 6,4:1 no branco */
+}
+
+@keyframes chegar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 
 .demo-opcoes {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--esp-2); /* 8px entre botões: o dedo não acerta o vizinho */
   padding: 10px 12px 4px;
   min-height: 46px;
   border-top: 1px solid #E5D5C5;
@@ -1289,12 +1334,6 @@ section {
   }
 }
 
-@keyframes rolar {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 .revelar {
   opacity: 0;
 }
@@ -1306,58 +1345,6 @@ section {
 /* Hero entra suave ao abrir a página */
 .hero-texto {
   animation: subir 0.8s ease-out both;
-}
-
-/* Faixa rolando: os itens ficam numa linha só e o trilho anda para a esquerda sem parar */
-.faixa-rolando {
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-}
-
-.faixa-rolando .faixa-trilho {
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  gap: 0;
-  width: max-content;
-  animation: rolar 45s linear infinite;
-}
-
-.faixa-rolando .faixa-trilho li {
-  margin-right: 10px;
-  white-space: nowrap;
-}
-
-/* Parar a faixa ao passar o mouse ou pelo botão "Pausar" */
-.faixa-rolando:hover .faixa-trilho,
-.faixa-pausada .faixa-trilho {
-  animation-play-state: paused;
-}
-
-.faixa-cabecalho {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
-}
-
-.faixa-cabecalho .rotulo {
-  margin: 0;
-}
-
-.faixa-pausa {
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 14px;
-  border: 1.5px solid #D9C3AE;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--chocolate);
-  cursor: pointer;
 }
 
 /* Rolagem suave ao clicar no menu, só para quem não pediu menos movimento */
@@ -1466,10 +1453,6 @@ footer a {
 
   .coluna {
     padding: var(--esp-2) var(--esp-5) var(--esp-4);
-  }
-
-  .faixa-trilho li {
-    white-space: normal;
   }
 
   #cta-final {
