@@ -350,20 +350,187 @@ h2 {
 
 /* Parte 9: o celular */
 .celular {
+  position: relative;
   width: 260px;
   height: 520px;
   margin: 24px auto;
   border: 10px solid var(--chocolate);
   border-radius: 36px;
-  background: white;
+  background: #F4ECE4;
   overflow: hidden;
 }
 
+/* Fase 4: as 5 telas ficam uma em cima da outra; só a .ativa aparece */
 .tela {
-  height: 100%;
+  position: absolute;
+  inset: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px 16px;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.tela.ativa {
+  opacity: 1;
+}
+
+.tela-topo {
+  margin: 0 -12px 6px;
+  padding: 14px 12px 10px;
+  background: var(--chocolate);
+  color: var(--creme);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.bolha {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  max-width: 85%;
+}
+
+.bolha.cliente {
+  align-self: flex-end;
+  background: #FCE3C8;
+  border-bottom-right-radius: 4px;
+}
+
+.bolha.atendente {
+  align-self: flex-start;
+  background: white;
+  border-bottom-left-radius: 4px;
+}
+
+.painel-dia {
+  margin: 4px 0 0;
+  font-weight: 800;
+}
+
+.painel-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.painel-lista li {
+  background: white;
+  border-left: 4px solid var(--caramelo);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.painel-vagas {
+  margin: auto 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Fase 4: lista de passos ao lado do celular */
+.passos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: passo;
+}
+
+.passo {
+  counter-increment: passo;
+  position: relative;
+  padding: 16px 0 16px 56px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.passo.ativo {
+  opacity: 1;
+}
+
+/* Número do passo dentro de um círculo */
+.passo::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #EAD7C3;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.passo.ativo::before {
+  background: var(--caramelo);
+  color: white;
+}
+
+.passo h3 {
+  margin: 6px 0 4px;
+}
+
+.passo p {
+  margin: 0;
+}
+
+/* Desktop: celular fixo (sticky) à esquerda, passos altos à direita.
+   Enquanto você rola pelos passos, o celular fica parado e troca de tela. */
+@media (min-width: 801px) {
+  .como-grade {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  #como-funciona .celular {
+    position: sticky;
+    top: 110px;
+    margin: 0;
+  }
+
+  .passo {
+    min-height: 58vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .passo::before {
+    top: calc(50% - 46px);
+  }
+
+  .passo:last-child {
+    min-height: 520px;
+  }
+}
+
+/* Fase 4: topo fixo enquanto a página rola */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 248, 240, 0.94);
+  border-bottom: 1px solid #F0E2D3;
+}
+
+/* Ao clicar no menu, a seção não fica escondida atrás do topo fixo */
+section {
+  scroll-margin-top: 72px;
 }
 
 /* Fase 3: antes × depois */
@@ -396,6 +563,85 @@ h2 {
 .depois li::marker {
   content: "✓  ";
   color: var(--caramelo);
+}
+
+/* Fase 4: animações.
+   Keyframes descrevem o movimento do começo ao fim. A classe .revelar só é posta pelo
+   js/scroll.js (e nunca com "reduzir movimento"), então sem JavaScript tudo aparece normal. */
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rolar {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.revelar {
+  opacity: 0;
+}
+
+.revelar.visivel {
+  animation: subir 0.7s ease-out both;
+}
+
+/* Hero entra suave ao abrir a página */
+.hero-texto {
+  animation: subir 0.8s ease-out both;
+}
+
+/* Faixa rolando: os itens ficam numa linha só e o trilho anda para a esquerda sem parar */
+.faixa-rolando {
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+.faixa-rolando .faixa-trilho {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0;
+  width: max-content;
+  animation: rolar 45s linear infinite;
+}
+
+.faixa-rolando .faixa-trilho li {
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+/* Parar a faixa ao passar o mouse, para dar tempo de ler */
+.faixa-rolando:hover .faixa-trilho {
+  animation-play-state: paused;
+}
+
+/* Rolagem suave ao clicar no menu, só para quem não pediu menos movimento */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* "Reduzir movimento" ligado no sistema: nada anima, todo o conteúdo fica visível. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .revelar {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Rodapé */

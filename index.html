@@ -123,20 +123,67 @@
 
     <section id="como-funciona">
       <h2>Como funciona</h2>
-      <div class="celular">
-        <div class="tela">Tela 1</div>
-        <div class="tela">Tela 2</div>
-        <div class="tela">Tela 3</div>
-        <div class="tela">Tela 4</div>
-        <div class="tela">Tela 5</div>
+      <p class="intro">Da primeira mensagem até a lista de produção, em cinco passos.</p>
+      <div class="como-grade">
+        <div class="celular" aria-hidden="true">
+          <div class="tela ativa">
+            <p class="tela-topo">WhatsApp da doceria</p>
+            <p class="bolha cliente">Oi! Vocês fazem bolo pra festa de sábado? 🎂</p>
+            <p class="bolha atendente">Oi! Fazemos sim. Sou a atendente virtual da doceria. Qual sabor você quer?</p>
+          </div>
+          <div class="tela">
+            <p class="tela-topo">Montando o pedido</p>
+            <p class="bolha cliente">Brigadeiro com morango, 2 kg</p>
+            <p class="bolha atendente">Anotado! Quer docinhos também? Temos por cento.</p>
+            <p class="bolha cliente">🎤 Áudio (0:42)</p>
+            <p class="bolha atendente">Entendi: 100 brigadeiros e o nome "Lara, 6 anos" no topo.</p>
+          </div>
+          <div class="tela">
+            <p class="tela-topo">Conferindo a agenda</p>
+            <p class="bolha atendente">Sábado já está com a produção cheia 😕</p>
+            <p class="bolha atendente">Tenho vaga na sexta ou no próximo sábado. Qual fica melhor?</p>
+            <p class="bolha cliente">Sexta, pode ser!</p>
+          </div>
+          <div class="tela">
+            <p class="tela-topo">Sinal por PIX</p>
+            <p class="bolha atendente">Para garantir a data, o sinal é de 50% por PIX. Aqui está o código.</p>
+            <p class="bolha cliente">Paguei!</p>
+            <p class="bolha atendente">O PIX caiu na conta ✅ Sua encomenda está confirmada.</p>
+          </div>
+          <div class="tela tela-painel">
+            <p class="tela-topo">Painel de produção</p>
+            <p class="painel-dia">Sexta-feira</p>
+            <ul class="painel-lista">
+              <li><strong>Bolo 2 kg</strong> brigadeiro com morango · "Lara, 6 anos" · sinal pago</li>
+              <li><strong>100 brigadeiros</strong> · retirada 15h</li>
+              <li><strong>Bolo 3 kg</strong> ninho · foto anexada · sinal pago</li>
+            </ul>
+            <p class="painel-vagas">Vagas na sexta: 2 de 6</p>
+          </div>
+        </div>
+        <ol class="passos">
+          <li class="passo ativo">
+            <h3>O cliente chama no WhatsApp</h3>
+            <p>A atendente responde na hora, até de madrugada ou com a cozinha a todo vapor, e se apresenta como atendente virtual da doceria.</p>
+          </li>
+          <li class="passo">
+            <h3>A atendente monta o pedido</h3>
+            <p>Sabor, peso em kg, docinhos por cento, nome para o topo e foto de referência. Áudio também vale.</p>
+          </li>
+          <li class="passo">
+            <h3>Confere se tem vaga no dia</h3>
+            <p>Ela segue o limite de produção que você definiu. Dia lotado ou loja fechada? Ela oferece a próxima data livre.</p>
+          </li>
+          <li class="passo">
+            <h3>Cobra o sinal por PIX</h3>
+            <p>Calcula o total e o sinal de 50%. A data só fica garantida quando o PIX cai de verdade na conta.</p>
+          </li>
+          <li class="passo">
+            <h3>Manda o pedido para a produção</h3>
+            <p>O pedido entra no painel do dia, com tudo escrito. Na véspera, a cliente recebe o lembrete de retirada.</p>
+          </li>
+        </ol>
       </div>
-      <ol>
-        <li class="passo">O cliente chama no WhatsApp</li>
-        <li class="passo">A atendente monta o pedido</li>
-        <li class="passo">Confere se tem vaga no dia</li>
-        <li class="passo">Cobra o sinal por PIX</li>
-        <li class="passo">Manda o pedido para a produção</li>
-      </ol>
     </section>
 
     <section id="precos">
@@ -204,5 +251,6 @@
 
   <script src="js/config.js"></script>
   <script src="js/precos.js"></script>
+  <script src="js/scroll.js"></script>
 </body>
 </html>
