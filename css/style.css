@@ -1190,6 +1190,126 @@ main:focus {
   content: "✓ ";
 }
 
+/* ---------- Aba Motoboys: conversa da IA de entregas ao lado das entregas ---------- */
+.moto-grade {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+@media (min-width: 860px) {
+  .moto-grade {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+  }
+}
+
+/* "Rádio de entregas": fundo creme, sem bolhas e sem moldura de celular */
+.radio {
+  padding: var(--esp-4);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-p);
+  background: var(--creme);
+}
+
+.radio-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-4);
+  font-weight: 700;
+}
+
+.radio-titulo svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+/* Linha do tempo: uma linha vertical à esquerda e um ponto em cada mensagem */
+.radio-linha {
+  position: relative;
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0 0 0 var(--esp-5);
+  list-style: none;
+}
+
+.radio-linha::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 5px;
+  width: 2px;
+  background: #D9C3AE;
+}
+
+.radio-linha > li {
+  position: relative;
+}
+
+.radio-linha > li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: calc(-1 * var(--esp-5) + 1px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--chocolate);
+}
+
+.radio-linha p {
+  margin: 0;
+}
+
+.radio-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-bottom: 2px;
+  font-size: var(--fs-xs);
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quem fala, numa etiqueta: IA (chocolate cheio), entregador (contorno), aviso para a loja (pêssego) */
+.radio .quem {
+  padding: 0 8px;
+  border-radius: var(--raio-pilula);
+  font-weight: 700;
+}
+
+.de-ia .quem {
+  background: var(--chocolate);
+  color: var(--branco);
+}
+
+.de-entregador .quem {
+  border: 1px solid var(--chocolate);
+  color: var(--chocolate);
+}
+
+.de-entregador::before {
+  background: var(--branco) !important;
+  border: 2px solid var(--chocolate);
+}
+
+.aviso-loja .quem {
+  background: var(--pessego);
+  color: var(--pessego-texto);
+}
+
+.aviso-loja::before {
+  background: var(--pessego-texto) !important;
+}
+
+/* A fala do entregador é curta e direta: em negrito, como resposta rápida */
+.de-entregador > p:last-child {
+  font-weight: 700;
+}
+
 /* No painel, a demo de conversa não precisa da margem de cima */
 .aba-painel .demo {
   margin-top: 0;

@@ -195,7 +195,47 @@
             </div>
             <span class="etiqueta-exemplo">Exemplo ilustrativo</span>
           </div>
-          <ul class="entregas">
+          <div class="moto-grade">
+          <!-- Conversa de exemplo da IA de entregas com um entregador (pedido 127, do início ao fim).
+               Visual de "rádio de entregas": linha do tempo com horário e quem fala, sem bolhas nem moldura de
+               celular, para não se confundir com a conversa das clientes. -->
+          <div class="radio">
+            <p class="radio-titulo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="7" width="12" height="15" rx="2"/><path d="M9 3l6 4M9.5 12h5M9.5 16h5"/></svg>
+              Canal de entregas · pedido 127</p>
+            <ol class="radio-linha" aria-label="Conversa de exemplo entre a IA de entregas e um entregador">
+              <li class="de-ia">
+                <p class="radio-meta"><time>14:02</time> <span class="quem">IA de entregas</span></p>
+                <p>Nova entrega: pedido 127, 100 docinhos. Retirar na loja até 14h20. Destino: Av. Brasil, 45.
+                  Caixa frágil, levar na horizontal.</p>
+              </li>
+              <li class="de-entregador">
+                <p class="radio-meta"><time>14:03</time> <span class="quem">Entregador</span></p>
+                <p>Aceito. Chego em 10 minutos.</p>
+              </li>
+              <li class="de-entregador">
+                <p class="radio-meta"><time>14:14</time> <span class="quem">Entregador</span></p>
+                <p>Retirei.</p>
+              </li>
+              <li class="aviso-loja">
+                <p class="radio-meta"><time>14:14</time> <span class="quem">Aviso para a loja</span></p>
+                <p>Pedido 127 saiu para entrega.</p>
+              </li>
+              <li class="de-entregador">
+                <p class="radio-meta"><time>14:29</time> <span class="quem">Entregador</span></p>
+                <p>Entreguei.</p>
+              </li>
+              <li class="de-ia">
+                <p class="radio-meta"><time>14:29</time> <span class="quem">IA de entregas</span></p>
+                <p>Entrega confirmada. Obrigado! A próxima entrega chega por aqui.</p>
+              </li>
+              <li class="aviso-loja">
+                <p class="radio-meta"><time>14:29</time> <span class="quem">Aviso para a loja</span></p>
+                <p>Pedido 127 entregue em 27 minutos.</p>
+              </li>
+            </ol>
+          </div>
+          <ul class="entregas" aria-label="Entregas do dia">
             <li>
               <p class="entrega-topo">Pedido 128 · bolo de 2 kg <span>Rua das Laranjeiras, 120</span></p>
               <ol class="etapas" aria-label="Etapas da entrega">
@@ -215,6 +255,7 @@
               </ol>
             </li>
           </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -291,7 +332,7 @@
           <h3>Motoboys</h3>
           <p>Uma IA só para os entregadores: passa o pedido e o endereço, confirma a retirada e a entrega e avisa a loja
             a cada passo.</p>
-          <a class="modulo-link" href="#painel-motoboys" data-abrir-aba="aba-motoboys">Ver as entregas de exemplo</a>
+          <a class="modulo-link" href="#painel-motoboys" data-abrir-aba="aba-motoboys">Ver a conversa de exemplo</a>
         </article>
       </div>
     </section>

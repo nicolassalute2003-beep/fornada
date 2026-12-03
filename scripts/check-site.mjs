@@ -64,6 +64,14 @@ conferir(modulos.length === 4 && modulos.every((m) => /class="icone"[^>]*><svg/.
 conferir(/"fin fin ate"\s*"fin fin mot"/.test(css), "Financeiro é o maior cartão (2 colunas × 2 linhas no computador)");
 conferir(!/como-funciona|class="(celular|tela|passo)\b/.test(html), "sem o celular fixo que troca de tela na rolagem");
 
+// 3b2) Motoboys: conversa própria, com visual diferente do chat das clientes (sem .bolha e sem moldura .demo)
+const radio = (html.match(/<div class="radio">[\s\S]*?<\/ol>/) || [""])[0];
+const falas = (radio.match(/<li class="(de-ia|de-entregador|aviso-loja)">/g) || []).join(" ");
+conferir(/de-ia/.test(falas) && /de-entregador/.test(falas) && /aviso-loja/.test(falas) && !/bolha|class="demo/.test(radio),
+  "conversa dos motoboys (IA, entregador e aviso para a loja), sem as bolhas do chat das clientes");
+conferir(/id="painel-motoboys"[\s\S]*?<div class="radio">/.test(html) && !/IA de entregas[^<]*[A-Z][a-z]+ \(/.test(radio),
+  "conversa dentro da aba Motoboys e a IA sem nome próprio");
+
 // 3c) Diferencial: as contas do exemplo fecham (preço − taxa − custo = lucro) e o iFood fatura mais e lucra menos
 const dif = (html.match(/<section id="diferencial">[\s\S]*?<\/section>/) || [""])[0];
 const reais = (t) => Math.round(parseFloat(t.replace(/\./g, "").replace(",", ".")) * 100);
