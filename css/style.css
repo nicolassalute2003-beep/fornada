@@ -62,6 +62,9 @@
   --sombra-1: 0 1px 2px rgba(59, 36, 22, 0.05), 0 6px 16px rgba(59, 36, 22, 0.06);
   --sombra-2: 0 18px 44px rgba(59, 36, 22, 0.16);
 
+  /* Área mínima de toque (dedo) e espaço entre itens tocáveis */
+  --toque: 48px;
+
   /* Larguras */
   --largura: 1080px;
   --largura-texto: 640px;
@@ -276,7 +279,7 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: var(--esp-2);
-  min-height: 44px;
+  min-height: var(--toque);
   font-family: var(--fonte-titulo);
   font-size: 1.45rem;
 }
@@ -292,11 +295,11 @@ nav {
   align-items: center;
 }
 
-/* Links do menu com pelo menos 44px de altura para o dedo */
+/* Links do menu com pelo menos 48px de altura para o dedo */
 nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--toque);
   padding: 0 4px;
 }
 
@@ -1145,7 +1148,7 @@ section {
   flex-wrap: wrap;
   gap: var(--esp-2); /* 8px entre botões: o dedo não acerta o vizinho */
   padding: 10px 12px 4px;
-  min-height: 46px;
+  min-height: calc(var(--toque) + 2px);
   border-top: 1px solid #E5D5C5;
   background: white;
 }
@@ -1154,7 +1157,7 @@ section {
   font: inherit;
   font-size: var(--fs-xs);
   font-weight: 600;
-  min-height: 44px;
+  min-height: var(--toque);
   padding: 6px 14px;
   border-radius: 999px;
   border: 2px solid var(--caramelo-escuro);
@@ -1172,7 +1175,7 @@ section {
 .demo-humano {
   font: inherit;
   font-size: var(--fs-xs);
-  min-height: 44px;
+  min-height: var(--toque);
   padding: 4px 12px 8px;
   border: 0;
   background: var(--branco);
@@ -1193,8 +1196,8 @@ section {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--toque);
+  height: var(--toque);
   padding: 0;
   border: 1.5px solid rgba(255, 248, 240, 0.45);
   border-radius: 50%;
@@ -1431,7 +1434,7 @@ footer a {
   text-underline-offset: 3px;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--toque);
 }
 
 .privacidade {
@@ -1442,7 +1445,7 @@ footer a {
 .privacidade summary {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--toque);
   cursor: pointer;
   color: var(--caramelo-escuro);
   font-weight: 600;
@@ -1453,6 +1456,39 @@ footer a {
 .privacidade p {
   margin-top: var(--esp-2);
   text-align: left;
+}
+
+/* ==========================================================================
+   Barra fixa do celular com o botão principal
+   ========================================================================== */
+.barra-acao {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  /* env(safe-area-inset-bottom) = altura da barrinha de gesto do iPhone; em outros aparelhos vale 0 */
+  padding: var(--esp-3) var(--esp-4) calc(var(--esp-3) + env(safe-area-inset-bottom));
+  background: var(--creme);
+  border-top: 1px solid var(--borda);
+  box-shadow: 0 -6px 20px rgba(59, 36, 22, 0.08);
+  transition: transform 0.25s ease-out; /* só transform: leve para celular barato */
+}
+
+.barra-acao .botao {
+  width: 100%;
+}
+
+/* Escondida: desce para fora da tela */
+.barra-acao.escondida {
+  transform: translateY(110%);
+}
+
+/* No computador o menu do topo já mostra o botão: a barra não existe */
+@media (min-width: 601px) {
+  .barra-acao {
+    display: none;
+  }
 }
 
 /* ==========================================================================
@@ -1468,12 +1504,22 @@ footer a {
 }
 
 @media (max-width: 600px) {
+  /* Ao pular para um campo ou link, o navegador deixa essa folga embaixo: a barra fixa não cobre nada */
+  html {
+    scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
   header {
     padding: var(--esp-3) var(--esp-4);
   }
 
-  /* No celular, o menu mostra só o botão da lista de espera */
+  /* No celular, o menu mostra só o botão da lista de espera... */
   nav a:not(.botao-topo) {
+    display: none;
+  }
+
+  /* ...e nem ele, quando a barra fixa de baixo está funcionando (sem JavaScript, ele continua) */
+  .com-barra .botao-topo {
     display: none;
   }
 

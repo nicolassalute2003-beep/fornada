@@ -91,6 +91,13 @@ conferir(duplicados.length === 0, "nenhum arquivo duplicado (*.bak, *-backup*, *
 // 11) SEO e compartilhamento: idioma, descrição, favicon e prévia (Open Graph)
 conferir(/<html lang="pt-BR">/.test(html), 'idioma <html lang="pt-BR">');
 
+// Celular primeiro: barra fixa com margem do iPhone, área de toque de 48px e nenhuma <img> sem tamanho.
+conferir(/class="barra-acao"[^>]*hidden/.test(html), "barra fixa do celular começa escondida (sem JS não aparece)");
+conferir(/env\(safe-area-inset-bottom\)/.test(css) && /viewport-fit=cover/.test(html), "barra respeita a área de gesto do iPhone");
+conferir(/--toque:\s*48px/.test(css) && !/min-height:\s*4[0-7]px/.test(css), "áreas de toque com pelo menos 48px");
+const imgsSemTamanho = (html.match(/<img\b[^>]*>/g) || []).filter((t) => !/width=/.test(t) || !/height=/.test(t));
+conferir(imgsSemTamanho.length === 0, "toda <img> com width e height", imgsSemTamanho.length + " sem tamanho");
+
 // Fontes: no máximo 2 arquivos, todos com font-display: swap (texto aparece antes da fonte carregar).
 const arquivosFonte = fs.readdirSync(path.join(raiz, "fonts")).filter((n) => n.endsWith(".woff2"));
 conferir(arquivosFonte.length <= 2, "no máximo 2 arquivos de fonte", arquivosFonte.length + " .woff2");

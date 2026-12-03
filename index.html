@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Fornada · Atendente de IA no WhatsApp para docerias e confeitarias</title>
   <meta name="description" content="Atendente com IA que anota as encomendas da sua doceria no WhatsApp, confere a agenda de produção e cobra o sinal por PIX. Teste a demo e entre na lista de espera.">
   <meta name="theme-color" content="#3B2416">
@@ -312,6 +312,13 @@
       </form>
     </section>
   </main>
+
+  <!-- Barra fixa do celular: o botão principal sempre ao alcance do polegar.
+       Começa escondida (hidden); o js/scroll.js mostra quando o botão do topo e o formulário
+       saem da tela. Sem JavaScript ela nunca aparece. -->
+  <div class="barra-acao" hidden>
+    <a href="#lista-espera" class="botao">Quero entrar na lista</a>
+  </div>
 
   <footer>
     <p class="rodape-marca"><span data-config="produto">Fornada</span> · em construção · <span data-ano>2026</span></p>

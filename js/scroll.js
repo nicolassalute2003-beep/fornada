@@ -1,6 +1,7 @@
 // Animações ligadas à rolagem da página.
 // 1) Entradas: blocos aparecem subindo quando chegam na tela.
 // 2) "Como funciona": o passo que está no meio da tela acende e o celular troca para a tela dele.
+// 3) Barra fixa do celular: aparece só quando o botão do topo e o formulário não estão na tela.
 // Se a pessoa ligou "reduzir movimento" no sistema, nada disso anima: tudo aparece parado.
 
 (function () {
@@ -74,5 +75,39 @@
 
     observarPassos();
     celular.addEventListener("change", observarPassos); // girou o aparelho ou mudou a janela
+  }
+
+  // ---------- 3) Barra fixa do celular ----------
+  // A barra some enquanto o botão do topo, o formulário ou o rodapé estão na tela:
+  // nunca aparecem dois botões iguais ao mesmo tempo e ela não cobre o formulário.
+  const barra = document.querySelector(".barra-acao");
+  if (barra && temObservador) {
+    const linkBarra = barra.querySelector("a");
+    const vigiados = [".hero-botoes", "#lista-espera", "footer"]
+      .map(function (seletor) { return document.querySelector(seletor); })
+      .filter(Boolean);
+    const naTela = new Set();
+
+    function atualizarBarra() {
+      const esconder = naTela.size > 0;
+      barra.classList.toggle("escondida", esconder);
+      // Escondida também para teclado e leitor de tela, não só para os olhos.
+      barra.setAttribute("aria-hidden", String(esconder));
+      linkBarra.tabIndex = esconder ? -1 : 0;
+    }
+
+    const observadorBarra = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) naTela.add(entrada.target);
+        else naTela.delete(entrada.target);
+      });
+      atualizarBarra();
+    });
+
+    barra.classList.add("escondida"); // começa escondida: o botão do topo está na tela
+    barra.hidden = false;
+    // Com a barra funcionando, o botão "Lista de espera" do menu sai no celular (seria o mesmo botão duas vezes).
+    document.documentElement.classList.add("com-barra");
+    vigiados.forEach(function (alvo) { observadorBarra.observe(alvo); });
   }
 })();
