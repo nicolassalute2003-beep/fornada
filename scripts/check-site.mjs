@@ -90,6 +90,13 @@ conferir(duplicados.length === 0, "nenhum arquivo duplicado (*.bak, *-backup*, *
 
 // 11) SEO e compartilhamento: idioma, descrição, favicon e prévia (Open Graph)
 conferir(/<html lang="pt-BR">/.test(html), 'idioma <html lang="pt-BR">');
+
+// Topo: um único título principal e um único botão de ação (sem botões competindo).
+const totalH1 = (html.match(/<h1[\s>]/g) || []).length;
+conferir(totalH1 === 1, "exatamente um <h1>", totalH1 + " encontrados");
+const topo = (html.match(/<div class="hero-texto">([\s\S]*?)<\/div>\s*<div id="demo"/) || [])[1] || "";
+const botoesTopo = (topo.match(/class="botao[\s"]/g) || []).length;
+conferir(botoesTopo === 1, "um único botão principal no topo", botoesTopo + " encontrados");
 conferir(/<meta name="description" content="[^"]{50,}"/.test(html), "meta description com texto");
 const favicon = (html.match(/<link rel="icon" href="([^"]+)"/) || [])[1];
 conferir(Boolean(favicon) && fs.existsSync(path.join(raiz, favicon)), "favicon existe", favicon || "sem <link rel=icon>");

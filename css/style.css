@@ -297,13 +297,13 @@ main:focus {
 .selo-hero {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 16px;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-4);
   padding: 6px 14px;
-  border-radius: 999px;
-  background: #FBE7D2;
-  color: #7A4511;
-  font-size: 0.85rem;
+  border-radius: var(--raio-pilula);
+  background: var(--pessego);
+  color: var(--pessego-texto);
+  font-size: var(--fs-sm);
   font-weight: 700;
 }
 
@@ -314,23 +314,23 @@ main:focus {
   background: var(--caramelo-escuro);
 }
 
+/* Subtítulo de uma linha: o que a atendente faz, em palavras da doceria */
 .hero-sub {
-  max-width: 640px;
-  margin: 0 auto 28px;
-  font-size: 1.1rem;
+  max-width: 520px;
+  margin: 0 auto var(--esp-6);
+  font-size: var(--fs-md);
+  color: var(--texto-suave);
 }
 
 .hero-botoes {
   display: flex;
-  gap: 12px;
   justify-content: center;
-  flex-wrap: wrap;
 }
 
 .hero-nota {
-  font-size: 0.9rem;
-  opacity: 0.8;
-  margin-top: 20px;
+  font-size: var(--fs-sm);
+  color: var(--texto-suave);
+  margin: var(--esp-4) 0 0;
 }
 
 /* ==========================================================================
@@ -962,16 +962,6 @@ section {
 
   .hero-botoes {
     justify-content: flex-start;
-  }
-
-  .so-celular {
-    display: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .so-computador {
-    display: none;
   }
 }
 
