@@ -50,15 +50,302 @@ section {
   margin: 0 auto;
 }
 
-#hero a,
-#cta-final a {
+/* Botão principal: qualquer link com class="botao" */
+.botao {
   display: inline-block;
   background: var(--caramelo);
   color: white;
   padding: 14px 28px;
   border-radius: 999px;
   text-decoration: none;
+  border: 2px solid var(--caramelo);
+  cursor: pointer;
+  font: inherit;
   font-weight: 700;
+}
+
+.botao:hover {
+  background: #C06F1F;
+  border-color: #C06F1F;
+}
+
+/* Botão secundário: contorno, sem fundo */
+.botao-secundario {
+  background: transparent;
+  color: var(--chocolate);
+  border-color: var(--chocolate);
+}
+
+.botao-secundario:hover {
+  background: var(--chocolate);
+  border-color: var(--chocolate);
+  color: white;
+}
+
+/* Contorno visível para quem navega pelo teclado (Tab) */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--caramelo);
+  outline-offset: 3px;
+}
+
+/* Fase 3: textos de apoio */
+h2 {
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.rotulo {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #9A5A1A;
+  margin: 0 0 8px;
+}
+
+.intro {
+  max-width: 680px;
+  margin: 0 0 28px;
+}
+
+.marca {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.botao-topo {
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+.hero-sub {
+  max-width: 640px;
+  margin: 0 auto 28px;
+  font-size: 1.1rem;
+}
+
+.hero-botoes {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero-nota {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: 20px;
+}
+
+/* Fase 3: faixa de atividade (o movimento entra na fase 4) */
+#atividade {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  text-align: center;
+}
+
+.faixa {
+  overflow: hidden;
+}
+
+.faixa-trilho {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.faixa-trilho li {
+  background: white;
+  border: 1px solid #EAD7C3;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+/* Fase 3: cartões da atendente */
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.cartao {
+  background: white;
+  border-radius: 20px;
+  padding: 20px 22px;
+  border: 1px solid #EAD7C3;
+}
+
+.cartao h3 {
+  margin: 8px 0 6px;
+  font-size: 1.1rem;
+}
+
+.cartao p {
+  margin: 0 0 12px;
+}
+
+.icone {
+  font-size: 1.8rem;
+}
+
+.selo {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #FBE7D2;
+  color: #7A4511;
+}
+
+.selo-breve {
+  background: #EFE7E1;
+  color: #5C4A3E;
+}
+
+/* Fase 3: planos */
+.planos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.plano {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #EAD7C3;
+  border-radius: 24px;
+  padding: 28px 24px;
+}
+
+.plano h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.plano .preco {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 8px 0 4px;
+}
+
+.plano .preco span {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.plano .descricao {
+  margin: 0 0 12px;
+}
+
+.plano ul {
+  padding-left: 20px;
+  margin: 0 0 24px;
+  flex-grow: 1;
+}
+
+.plano li::marker {
+  content: "✓  ";
+  color: var(--caramelo);
+}
+
+.plano .botao {
+  text-align: center;
+}
+
+.plano.destaque {
+  border: 3px solid var(--caramelo);
+  box-shadow: 0 12px 30px rgba(59, 36, 22, 0.12);
+}
+
+.selo-plano {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--caramelo);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.aviso-planos {
+  margin-top: 24px;
+  background: #FBE7D2;
+  border-radius: 16px;
+  padding: 14px 20px;
+  text-align: center;
+}
+
+/* Fase 3: dúvidas (FAQ) com <details>, que abre e fecha sem JavaScript */
+#faq details {
+  background: white;
+  border: 1px solid #EAD7C3;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  padding: 0 20px;
+}
+
+#faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 16px 0;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#faq summary::-webkit-details-marker {
+  display: none;
+}
+
+#faq summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--caramelo);
+}
+
+#faq details[open] summary::after {
+  content: "−";
+}
+
+#faq details p {
+  margin: 0 0 16px;
+}
+
+/* Fase 3: convite final */
+#cta-final {
+  background: var(--chocolate);
+  color: var(--creme);
+  text-align: center;
+  border-radius: 28px;
+  margin: 40px auto;
+  max-width: 920px;
+}
+
+.cta-oferta {
+  font-weight: 700;
+  color: #F6C08A;
 }
 
 /* Parte 9: o celular */
@@ -120,7 +407,8 @@ footer {
 
 /* Parte 10: ajustes para telas pequenas (celular) */
 @media (max-width: 600px) {
-  nav {
+  /* No celular, o menu mostra só o botão da lista de espera */
+  nav a:not(.botao-topo) {
     display: none;
   }
 
@@ -130,5 +418,22 @@ footer {
 
   .comparacao {
     grid-template-columns: 1fr;
+  }
+
+  .planos {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  h2 {
+    font-size: 1.55rem;
+  }
+
+  .faixa-trilho li {
+    white-space: normal;
+  }
+
+  #cta-final {
+    border-radius: 0;
   }
 }

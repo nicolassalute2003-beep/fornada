@@ -8,23 +8,45 @@
 </head>
 <body>
   <header>
-    <a href="#hero">Fornada</a>
+    <a href="#hero" class="marca">Fornada</a>
     <nav>
       <a href="#como-funciona">Como funciona</a>
       <a href="#precos">Preços</a>
       <a href="#faq">Dúvidas</a>
+      <a href="#lista-espera" class="botao-topo">Lista de espera</a>
     </nav>
   </header>
 
   <main>
     <section id="hero">
-      <h1>Encomendas de festa sem caderno e sem WhatsApp lotado</h1>
-      <p>Uma atendente com IA que recebe os pedidos da sua doceria pelo WhatsApp.</p>
-      <a href="#lista-espera">Entrar na lista de espera</a>
+      <div class="hero-texto">
+        <p class="rotulo">Para docerias e confeitarias</p>
+        <h1>Encomendas de festa sem caderno e sem WhatsApp lotado</h1>
+        <p class="hero-sub">A Fornada é uma atendente com IA que responde suas clientes no WhatsApp,
+          monta a encomenda com sabor, peso e data, confere se ainda cabe na produção do dia
+          e cobra o sinal por PIX. Você continua confeitando.</p>
+        <div class="hero-botoes">
+          <a href="#lista-espera" class="botao">Entrar na lista de espera</a>
+          <a href="#demo" class="botao botao-secundario">Testar a demo</a>
+        </div>
+        <p class="hero-nota">A Fornada ainda está em construção. Teste a demo e entre na lista para saber primeiro.</p>
+      </div>
     </section>
 
-    <section id="atividade">
-      <p>Pedido confirmado · Lembrete enviado · Sinal recebido</p>
+    <section id="atividade" aria-label="Exemplos do que a atendente faz">
+      <p class="rotulo">Exemplos do que a atendente vai fazer por você</p>
+      <div class="faixa">
+        <ul class="faixa-trilho">
+          <li>Pedido anotado: bolo de 2 kg de brigadeiro com morango para sábado</li>
+          <li>Sinal de 50% recebido por PIX</li>
+          <li>Lembrete enviado: retirada amanhã às 15h</li>
+          <li>Sexta lotada: cliente remarcou para sábado</li>
+          <li>Áudio virou pedido: "quero um bolo de ninho de 3 kg"</li>
+          <li>Foto de referência anexada à encomenda</li>
+          <li>Cliente pediu para falar com a dona: conversa passada para a equipe</li>
+          <li>200 docinhos somados à produção de sábado</li>
+        </ul>
+      </div>
     </section>
 
     <section id="antes-depois">
@@ -56,6 +78,47 @@
 
     <section id="agente">
       <h2>Conheça a sua atendente</h2>
+      <p class="intro">Ela se apresenta como atendente virtual da sua doceria, escreve com calma e do seu jeito,
+        e chama você quando precisa. O que já dá para testar na demo está marcado; o resto chega na
+        primeira versão, para quem estiver na lista de espera.</p>
+      <div class="cartoes">
+        <article class="cartao">
+          <span class="icone" aria-hidden="true">🎙️</span>
+          <h3>Entende áudio</h3>
+          <p>A cliente manda um áudio de dois minutos e a atendente transforma em pedido escrito.</p>
+          <span class="selo selo-breve">Primeira versão</span>
+        </article>
+        <article class="cartao">
+          <span class="icone" aria-hidden="true">🙋</span>
+          <h3>Passa a conversa para uma pessoa</h3>
+          <p>Se a cliente pedir, ou se o pedido sair do comum, a conversa vai para você ou sua equipe com um toque.</p>
+          <span class="selo">Na demo</span>
+        </article>
+        <article class="cartao">
+          <span class="icone" aria-hidden="true">📷</span>
+          <h3>Recebe a foto de referência</h3>
+          <p>A foto do bolo fica anexada ao pedido, junto com o nome e a idade que vão no topo.</p>
+          <span class="selo">Na demo (simulada)</span>
+        </article>
+        <article class="cartao">
+          <span class="icone" aria-hidden="true">⚖️</span>
+          <h3>Orçamento por kg e por cento</h3>
+          <p>Bolo de 2 kg, 200 docinhos: ela faz a conta com o seu cardápio, sem errar.</p>
+          <span class="selo">Na demo</span>
+        </article>
+        <article class="cartao">
+          <span class="icone" aria-hidden="true">💸</span>
+          <h3>Confere o PIX de verdade</h3>
+          <p>O sinal só conta quando o dinheiro cai na conta. Print de comprovante não vale.</p>
+          <span class="selo selo-breve">Primeira versão</span>
+        </article>
+        <article class="cartao">
+          <span class="icone" aria-hidden="true">📅</span>
+          <h3>Respeita o limite do dia</h3>
+          <p>Você diz quantos bolos cabem por dia. Lotou? Ela oferece a próxima data livre.</p>
+          <span class="selo">Na demo</span>
+        </article>
+      </div>
     </section>
 
     <section id="como-funciona">
@@ -78,15 +141,56 @@
 
     <section id="precos">
       <h2>Planos</h2>
+      <p class="intro">Preços de lançamento. Por enquanto ninguém é cobrado: quem entra na lista de espera
+        recebe o convite para testar primeiro.</p>
     </section>
 
     <section id="faq">
       <h2>Dúvidas frequentes</h2>
+      <details>
+        <summary>A cliente vai achar que está falando com um robô?</summary>
+        <p>A atendente se apresenta como atendente virtual da sua doceria e escreve de forma natural, com o jeito
+          que você escolher. Muita gente não gosta de resposta automática, por isso ela não enrola: se a cliente
+          pedir uma pessoa, ou se o pedido sair do comum, a conversa passa para você na hora.</p>
+      </details>
+      <details>
+        <summary>Ela entende áudio e foto?</summary>
+        <p>Sim, na primeira versão. O áudio vira texto e entra no pedido. A foto de referência fica anexada à
+          encomenda, para a produção ver exatamente o que a cliente quer. Na demo desta página, a foto é simulada.</p>
+      </details>
+      <details>
+        <summary>Preciso trocar de número?</summary>
+        <p>Não é a ideia. O plano é atender no número que suas clientes já conhecem, e você continua vendo todas as
+          conversas. Os detalhes da configuração serão combinados com cada doceria antes de ativar, e nada muda
+          sem você aprovar.</p>
+      </details>
+      <details>
+        <summary>Quanto custa? Dá para cancelar?</summary>
+        <p>Os valores estão nos planos acima. Todos terão <span data-config="testeGratisDias"></span> dias grátis,
+          sem cartão de crédito e sem fidelidade: você cancela quando quiser. Enquanto a Fornada está na lista de
+          espera, ninguém paga nada.</p>
+      </details>
+      <details>
+        <summary>O que acontece com os dados das minhas clientes?</summary>
+        <p>Os dados são da sua doceria. A regra da Fornada é usar só o necessário para atender e montar os pedidos,
+          não vender nem compartilhar com ninguém e apagar tudo se você cancelar, seguindo a LGPD (a lei de
+          proteção de dados). Na lista de espera guardamos só nome, WhatsApp, cidade e quantas encomendas você
+          recebe, para avisar do lançamento.</p>
+      </details>
+      <details>
+        <summary>E o lucro das vendas no iFood?</summary>
+        <p>É o Fornada Lucro, que chega depois da atendente. Ele cruza o relatório do iFood com suas vendas por PIX,
+          maquininha e dinheiro e com a ficha técnica, e mostra quanto sobra de cada venda. No Plano Entrega com
+          pagamento online, as taxas do iFood passam de 26% por pedido; o Lucro mostra o preço mínimo para ganhar
+          lá o mesmo que na venda direta.</p>
+      </details>
     </section>
 
     <section id="cta-final">
       <h2>Chega de encomenda perdida</h2>
-      <a href="#lista-espera">Quero testar primeiro</a>
+      <p>Entre na lista de espera e ajude a construir a Fornada com a gente.</p>
+      <p class="cta-oferta"></p>
+      <a href="#lista-espera" class="botao">Quero testar primeiro</a>
     </section>
 
     <section id="lista-espera">
