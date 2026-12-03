@@ -15,15 +15,31 @@ Este repositório é a **fase 1**: uma landing page estática com uma **demo de 
 - Faixa de exemplos rolando, antes × depois, os diferenciais da atendente, "como funciona" com celular fixo que troca de tela conforme a rolagem, planos, dúvidas, convite final e formulário da lista de espera.
 - Animações de entrada ao rolar, todas desligadas quando o sistema está com "reduzir movimento".
 
+## Acessibilidade e qualidade
+
+- Contraste AA (4,5:1 ou mais) em todos os textos; foco visível; navegação completa pelo teclado; link "Pular para o conteúdo".
+- Botões e links com área de toque de pelo menos 44 px; botão para pausar a faixa que rola.
+- Formulário com erro escrito embaixo de cada campo, máscara de WhatsApp, checagem de DDD, campo-armadilha contra robôs (honeypot) e consentimento da LGPD.
+- Sem rolagem lateral a partir de 375 px de largura.
+- Meta description, Open Graph (imagem de compartilhamento em `img/og.png`), favicon e `lang="pt-BR"`.
+
+## O que mudou na revisão de design (dezembro de 2026)
+
+- **Bloqueantes:** contraste dos botões e textos, foco visível, pausa da faixa, celular fixo funcionando também no celular, erros por campo no formulário, consentimento LGPD, metas de compartilhamento e favicon.
+- **Melhorias:** escala única de espaçamento, tamanhos de fonte, raios e sombras (variáveis CSS); títulos com a fonte Fraunces guardada no próprio projeto (`fonts/`, licença OFL); logo e ícones em SVG; telas do "como funciona" com cara de WhatsApp (horário e tiques de lida); horário nas mensagens da demo; botão de trocar sabor e de recomeçar; nome do produto e contato centralizados no `js/config.js`.
+- **Detalhes:** rodapé com ano e aviso de privacidade; no computador, o segundo botão do topo leva a "Como funciona" (a demo já está ao lado); `.gitattributes` para as quebras de linha; limpeza de comentários e código sem uso.
+
 ## Tecnologia
 
 Só HTML, CSS e JavaScript puros: sem frameworks, sem bibliotecas e sem `npm install`. O Node.js é usado apenas para os testes e a verificação.
 
 ```
 index.html            a página
-css/style.css         visual, animações e regras de "reduzir movimento"
-js/config.js          preços dos planos, vagas de Fundadora e endereço da lista de espera (único lugar com preços)
-js/precos.js          monta os cartões de planos a partir do config
+css/style.css         visual (variáveis de design no :root), animações e regras de "reduzir movimento"
+fonts/                fonte Fraunces (títulos) e sua licença
+img/                  favicon, ícone do iPhone e imagem de compartilhamento
+js/config.js          nome do produto, contato, preços, vagas de Fundadora e endereço da lista de espera
+js/precos.js          preenche a página com o config: planos, oferta, nome do produto, contato e ano
 js/scroll.js          entradas ao rolar, celular sticky e faixa rolando (IntersectionObserver)
 js/cardapio.js        cardápio e regras da doceria fictícia da demo
 js/motor.js           motor de encomendas: funções puras (total, sinal, agenda, resumo, conversa)
@@ -47,7 +63,9 @@ node scripts/check-site.mjs
 
 ## Lista de espera
 
-O formulário envia para o endereço em `listaEsperaEndpoint` (`js/config.js`). Para ligar o envio, crie um formulário grátis no [Formspree](https://formspree.io), copie o endereço (`https://formspree.io/f/...`) e cole nesse campo. Enquanto o campo estiver vazio, o formulário avisa que o envio ainda não está ligado.
+O formulário envia para o endereço em `listaEsperaEndpoint` (`js/config.js`). Para ligar o envio, crie um formulário grátis no [Formspree](https://formspree.io), copie o endereço (`https://formspree.io/f/...`) e cole nesse campo. Enquanto o campo estiver vazio, o formulário avisa que as inscrições ainda não abriram.
+
+O contato do rodapé (`contato` no mesmo arquivo) só aparece se for preenchido. Se trocar o nome do produto em `produto`, troque também o `<title>` e as metas `og:` do `index.html`, que não passam por JavaScript; o `check-site.mjs` avisa quando ficam diferentes.
 
 ## Próximos passos (fora desta fase)
 
