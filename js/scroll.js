@@ -50,25 +50,36 @@
   }
 
   if (temObservador && passos.length === telas.length) {
-    // A "faixa de detecção" é uma linha no meio da tela: o passo que cruza essa linha fica ativo.
-    const observadorPassos = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (entrada) {
-        if (entrada.isIntersecting) {
-          ativar(Array.prototype.indexOf.call(passos, entrada.target));
-        }
+    // Uma "linha de leitura" atravessa a tela: o passo ativo é o último cujo topo já passou dela.
+    // No computador a linha fica no meio da tela. No celular fica a 70% da altura, logo abaixo do
+    // aparelho fixo, onde o texto do passo aparece.
+    const celular = window.matchMedia("(max-width: 800px)");
+    let observadorPassos = null;
+
+    function escolherPasso() {
+      const linha = window.innerHeight * (celular.matches ? 0.7 : 0.5);
+      let ativo = 0;
+      passos.forEach(function (passo, i) {
+        if (passo.getBoundingClientRect().top <= linha) ativo = i;
       });
-    }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+      ativar(ativo);
+    }
 
-    passos.forEach(function (passo) { observadorPassos.observe(passo); });
+    // O observador só avisa quando algum passo cruza a faixa da linha; aí recalculamos o ativo.
+    function observarPassos() {
+      if (observadorPassos) observadorPassos.disconnect();
+      const margem = celular.matches ? "-69% 0px -30% 0px" : "-49% 0px -50% 0px";
+      observadorPassos = new IntersectionObserver(escolherPasso, { rootMargin: margem, threshold: 0 });
+      passos.forEach(function (passo) { observadorPassos.observe(passo); });
+    }
+
+    observarPassos();
+    celular.addEventListener("change", observarPassos); // girou o aparelho ou mudou a janela
   }
-
-  // Clicar num passo também troca a tela (útil no celular, onde o aparelho não fica fixo).
-  passos.forEach(function (passo, i) {
-    passo.addEventListener("click", function () { ativar(i); });
-  });
 
   // ---------- 3) Faixa de atividade rolando ----------
   const trilho = document.querySelector(".faixa-trilho");
+  const botaoPausa = document.querySelector(".faixa-pausa");
   if (trilho && !reduzirMovimento) {
     // Duplica os itens: quando a primeira metade sai pela esquerda, a cópia já está no lugar,
     // e a volta ao início fica invisível. A cópia é escondida de leitores de tela.
@@ -78,5 +89,15 @@
       trilho.appendChild(copia);
     });
     trilho.parentElement.classList.add("faixa-rolando");
+
+    // Botão de pausa: movimento automático precisa poder ser parado (acessibilidade).
+    if (botaoPausa) {
+      botaoPausa.hidden = false;
+      botaoPausa.addEventListener("click", function () {
+        const pausado = trilho.parentElement.classList.toggle("faixa-pausada");
+        botaoPausa.setAttribute("aria-pressed", String(pausado));
+        botaoPausa.textContent = pausado ? "Continuar" : "Pausar";
+      });
+    }
   }
 })();

@@ -2,7 +2,10 @@
 :root {
   --creme: #FFF8F0;
   --chocolate: #3B2416;
-  --caramelo: #D9822B;
+  --caramelo: #D9822B;          /* só bordas, marcadores e detalhes: com texto branco não passa no contraste */
+  --caramelo-escuro: #A9561A;   /* fundo de botão com texto branco: 5,2:1 (AA) */
+  --caramelo-escuro-hover: #8E4512;
+  --texto-suave: #6B5546;       /* texto secundário no creme: 6,6:1 (AA) */
 }
 
 body {
@@ -53,20 +56,25 @@ section {
 /* Botão principal: qualquer link com class="botao" */
 .botao {
   display: inline-block;
-  background: var(--caramelo);
+  background: var(--caramelo-escuro);
   color: white;
   padding: 14px 28px;
   border-radius: 999px;
   text-decoration: none;
-  border: 2px solid var(--caramelo);
+  border: 2px solid var(--caramelo-escuro);
   cursor: pointer;
   font: inherit;
   font-weight: 700;
 }
 
 .botao:hover {
-  background: #C06F1F;
-  border-color: #C06F1F;
+  background: var(--caramelo-escuro-hover);
+  border-color: var(--caramelo-escuro-hover);
+}
+
+.botao:disabled {
+  opacity: 0.7;
+  cursor: wait;
 }
 
 /* Botão secundário: contorno, sem fundo */
@@ -118,10 +126,65 @@ h2 {
   font-weight: 800;
 }
 
+nav {
+  display: flex;
+  align-items: center;
+}
+
+/* Links do menu com pelo menos 44px de altura para o dedo */
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+}
+
 .botao-topo {
   border: 2px solid var(--chocolate);
   border-radius: 999px;
+  padding: 0 16px;
+}
+
+/* Link "Pular para o conteúdo": invisível até receber o foco do teclado (Tab) */
+.pular {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 20;
+  background: var(--chocolate);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.pular:focus {
+  top: 12px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Selo "Em breve" no topo do hero, com uma bolinha */
+.selo-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
   padding: 6px 14px;
+  border-radius: 999px;
+  background: #FBE7D2;
+  color: #7A4511;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--caramelo-escuro);
 }
 
 .hero-sub {
@@ -278,7 +341,7 @@ h2 {
   top: -14px;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--caramelo);
+  background: var(--caramelo-escuro);
   color: white;
   font-size: 0.8rem;
   font-weight: 700;
@@ -444,17 +507,17 @@ h2 {
   counter-reset: passo;
 }
 
+/* Passo inativo fica com texto mais claro (cor, não transparência, para manter o contraste AA) */
 .passo {
   counter-increment: passo;
   position: relative;
   padding: 16px 0 16px 56px;
-  cursor: pointer;
-  opacity: 0.5;
-  transition: opacity 0.3s ease;
+  color: var(--texto-suave);
+  transition: color 0.3s ease;
 }
 
 .passo.ativo {
-  opacity: 1;
+  color: var(--chocolate);
 }
 
 /* Número do passo dentro de um círculo */
@@ -473,8 +536,49 @@ h2 {
 }
 
 .passo.ativo::before {
-  background: var(--caramelo);
+  background: var(--caramelo-escuro);
   color: white;
+}
+
+/* Celular (até 800px): o aparelho fica fixo no topo, em tamanho menor (transform: scale),
+   e cada passo ocupa quase uma tela de altura. O passo ativo aparece logo abaixo do aparelho. */
+@media (max-width: 800px) {
+  #como-funciona .celular {
+    position: sticky;
+    top: 84px;
+    z-index: 2;
+    margin: 0 auto;
+    transform: scale(0.62);
+    transform-origin: top center;
+    margin-bottom: -180px; /* devolve o espaço que a redução deixou sobrando */
+    box-shadow: 0 18px 40px rgba(59, 36, 22, 0.25);
+  }
+
+  /* Cada passo também fica fixo, logo abaixo do aparelho (84px do topo + 335px do aparelho reduzido).
+     O fundo creme faz o passo seguinte cobrir o anterior quando chega. */
+  .passo {
+    position: sticky;
+    top: 427px;
+    z-index: 1;
+    min-height: 230px;
+    margin-bottom: 40vh;
+    padding: 8px 0 16px;
+    background: var(--creme);
+  }
+
+  .passo:last-child {
+    margin-bottom: 0;
+  }
+
+  .passo::before {
+    position: static;
+    display: grid;
+    margin-bottom: 6px;
+  }
+
+  .passo h3 {
+    margin-top: 0;
+  }
 }
 
 .passo h3 {
@@ -688,11 +792,12 @@ section {
 
 .demo-opcao {
   font: inherit;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  padding: 7px 12px;
+  min-height: 44px;
+  padding: 6px 14px;
   border-radius: 999px;
-  border: 2px solid var(--caramelo);
+  border: 2px solid var(--caramelo-escuro);
   background: white;
   color: var(--chocolate);
   cursor: pointer;
@@ -700,19 +805,43 @@ section {
 
 .demo-opcao:hover,
 .demo-opcao.sugerida {
-  background: var(--caramelo);
+  background: var(--caramelo-escuro);
   color: white;
 }
 
 .demo-humano {
   font: inherit;
-  font-size: 0.8rem;
-  padding: 8px 12px 12px;
+  font-size: 0.85rem;
+  min-height: 44px;
+  padding: 4px 12px 8px;
   border: 0;
   background: white;
   color: #7A5A44;
   text-decoration: underline;
   cursor: pointer;
+}
+
+/* Botão "Recomeçar" no topo do chat */
+.demo-nome {
+  flex: 1;
+  min-width: 0;
+}
+
+.demo-recomecar {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid rgba(255, 248, 240, 0.5);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--creme);
+  cursor: pointer;
+}
+
+.demo-recomecar:hover {
+  background: rgba(255, 248, 240, 0.12);
 }
 
 .demo-aviso {
@@ -732,15 +861,63 @@ section {
   padding: 28px;
 }
 
-.lista-form label {
+.campo {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.campo label {
   font-weight: 700;
   font-size: 0.95rem;
 }
 
-.lista-form input,
+.campo-erro {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #9C3F2A;
+}
+
+.campo-erro:empty {
+  min-height: 0;
+}
+
+/* Caixa de consentimento (LGPD) ocupa a linha inteira */
+.campo-consentimento {
+  grid-column: 1 / -1;
+}
+
+.caixa {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-weight: 400 !important;
+  font-size: 0.9rem !important;
+  cursor: pointer;
+}
+
+.caixa input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--caramelo-escuro);
+  cursor: pointer;
+}
+
+.form-pendente {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #FBE7D2;
+  color: #7A4511;
+  font-weight: 600;
+}
+
+.lista-form input:not([type="checkbox"]),
 .lista-form select {
   font: inherit;
   font-weight: 400;
@@ -757,8 +934,7 @@ section {
 }
 
 .lista-form .botao,
-.form-status,
-.form-privacidade {
+.form-status {
   grid-column: 1 / -1;
 }
 
@@ -777,12 +953,6 @@ section {
 
 .form-status.erro {
   color: #9C3F2A;
-}
-
-.form-privacidade {
-  margin: 0;
-  font-size: 0.85rem;
-  opacity: 0.8;
 }
 
 .form-sucesso {
@@ -855,9 +1025,37 @@ section {
   white-space: nowrap;
 }
 
-/* Parar a faixa ao passar o mouse, para dar tempo de ler */
-.faixa-rolando:hover .faixa-trilho {
+/* Parar a faixa ao passar o mouse ou pelo botão "Pausar" */
+.faixa-rolando:hover .faixa-trilho,
+.faixa-pausada .faixa-trilho {
   animation-play-state: paused;
+}
+
+.faixa-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.faixa-cabecalho .rotulo {
+  margin: 0;
+}
+
+.faixa-pausa {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1.5px solid #D9C3AE;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--chocolate);
+  cursor: pointer;
 }
 
 /* Rolagem suave ao clicar no menu, só para quem não pediu menos movimento */

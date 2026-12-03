@@ -1,5 +1,8 @@
 // Configurações da landing: mude os preços aqui, e só aqui.
 const CONFIG = {
+  // Nome do produto (provisório). Os textos da página vêm daqui.
+  produto: "Fornada",
+
   // Endereço que recebe a lista de espera (ex.: "https://formspree.io/f/abcdwxyz").
   // Vazio = formulário pronto, mas sem envio: a página avisa que o envio ainda não está ligado.
   listaEsperaEndpoint: "",

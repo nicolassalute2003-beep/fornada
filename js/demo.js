@@ -69,6 +69,7 @@
 
   let passoAtual = null;
   let ocupado = false; // evita dois cliques enquanto a atendente "digita"
+  let rodada = 0;      // muda a cada "Recomeçar": mensagens de uma rodada antiga param de aparecer
 
   function desenharOpcoes(opcoes) {
     areaOpcoes.innerHTML = "";
@@ -87,12 +88,14 @@
 
   // Mostra as mensagens da atendente uma por vez, com "digitando..." entre elas.
   async function falar(passo) {
+    const minhaRodada = rodada;
     ocupado = true;
     areaOpcoes.innerHTML = "";
     for (const texto of passo.mensagens) {
       const aviso = mostrarDigitando();
       await esperar(Math.min(1100, 350 + texto.length * 6));
       aviso.remove();
+      if (minhaRodada !== rodada) return; // alguém clicou em "Recomeçar" no meio
       adicionarBolha(texto, "atendente");
     }
     passoAtual = passo;
@@ -100,10 +103,17 @@
     ocupado = false;
   }
 
+  // Começa a conversa do zero (botão do topo ou opção "Recomeçar").
+  function recomecar() {
+    rodada++;
+    areaMensagens.innerHTML = "";
+    falar(Motor.iniciarConversa(contextoInicial));
+  }
+
   function responder(opcao) {
     if (ocupado) return;
-    if (opcao.valor === "recomecar") areaMensagens.innerHTML = "";
-    else adicionarBolha(opcao.rotulo, "cliente");
+    if (opcao.valor === "recomecar") return recomecar();
+    adicionarBolha(opcao.rotulo, "cliente");
     falar(Motor.proximoPasso(passoAtual.estado, opcao.valor));
   }
 
@@ -111,5 +121,7 @@
     responder({ rotulo: "Quero falar com uma pessoa", valor: "humano" });
   });
 
-  falar(Motor.iniciarConversa(contextoInicial));
+  caixa.querySelector(".demo-recomecar").addEventListener("click", recomecar);
+
+  recomecar();
 })();

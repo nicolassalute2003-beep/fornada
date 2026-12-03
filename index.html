@@ -3,10 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fornada — encomendas sem caderno</title>
+  <title>Fornada · Atendente de IA no WhatsApp para docerias e confeitarias</title>
+  <meta name="description" content="Atendente com IA que anota as encomendas da sua doceria no WhatsApp, confere a agenda de produção e cobra o sinal por PIX. Teste a demo e entre na lista de espera.">
+  <meta name="theme-color" content="#3B2416">
+  <link rel="canonical" href="https://nicolassalute2003-beep.github.io/fornada/">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+  <!-- Prévia do link quando ele é compartilhado (WhatsApp, Instagram, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Fornada">
+  <meta property="og:title" content="Fornada · Encomendas de festa sem caderno e sem WhatsApp lotado">
+  <meta property="og:description" content="Atendente com IA para docerias e confeitarias: anota o pedido, confere a agenda e cobra o sinal por PIX. Lista de espera aberta.">
+  <meta property="og:url" content="https://nicolassalute2003-beep.github.io/fornada/">
+  <meta property="og:image" content="https://nicolassalute2003-beep.github.io/fornada/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fornada: encomendas de festa sem caderno e sem WhatsApp lotado">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a href="#conteudo" class="pular">Pular para o conteúdo</a>
   <header>
     <a href="#hero" class="marca">Fornada</a>
     <nav>
@@ -17,28 +37,29 @@
     </nav>
   </header>
 
-  <main>
+  <main id="conteudo" tabindex="-1">
     <section id="hero">
       <div class="hero-texto">
+        <p class="selo-hero"><span class="ponto" aria-hidden="true"></span> Em breve · lista de espera aberta</p>
         <p class="rotulo">Para docerias e confeitarias</p>
         <h1>Encomendas de festa sem caderno e sem WhatsApp lotado</h1>
-        <p class="hero-sub">A Fornada é uma atendente com IA que responde suas clientes no WhatsApp,
-          monta a encomenda com sabor, peso e data, confere se ainda cabe na produção do dia
-          e cobra o sinal por PIX. Você continua confeitando.</p>
+        <p class="hero-sub">Uma atendente com IA vai anotar os pedidos no WhatsApp, conferir a agenda
+          e cobrar o sinal por PIX enquanto você confeita.</p>
         <div class="hero-botoes">
           <a href="#lista-espera" class="botao">Entrar na lista de espera</a>
           <a href="#demo" class="botao botao-secundario">Testar a demo</a>
         </div>
-        <p class="hero-nota">A Fornada ainda está em construção. Teste a demo e entre na lista para saber primeiro.</p>
+        <p class="hero-nota">Grátis e sem compromisso. Avisamos no WhatsApp quando os testes abrirem.</p>
       </div>
 
       <div id="demo" class="demo">
         <div class="demo-topo">
           <span class="demo-avatar" aria-hidden="true">🧁</span>
-          <div>
+          <div class="demo-nome">
             <strong>Doceria Dona Glacê</strong>
             <small>Doceria fictícia · demo da Fornada</small>
           </div>
+          <button type="button" class="demo-recomecar" aria-label="Recomeçar a demo">↺ <span>Recomeçar</span></button>
         </div>
         <div class="demo-mensagens" role="log" aria-live="polite" aria-label="Conversa da demo"></div>
         <div class="demo-opcoes" aria-label="Respostas rápidas"></div>
@@ -48,7 +69,10 @@
     </section>
 
     <section id="atividade" aria-label="Exemplos do que a atendente faz">
-      <p class="rotulo">Exemplos do que a atendente vai fazer por você</p>
+      <div class="faixa-cabecalho">
+        <p class="rotulo">Exemplos do que a atendente vai fazer por você</p>
+        <button type="button" class="faixa-pausa" aria-pressed="false" hidden>Pausar</button>
+      </div>
       <div class="faixa">
         <ul class="faixa-trilho">
           <li>Pedido anotado: bolo de 2 kg de brigadeiro com morango para sábado</li>
@@ -84,7 +108,7 @@
             <li>A atendente responde na hora, até de madrugada.</li>
             <li>Sinal por PIX garante a data antes de você começar.</li>
             <li>Dia lotado? Ela oferece a próxima data livre.</li>
-            <li>O lucro de cada venda, já descontadas as taxas.</li>
+            <li>O lucro de cada venda, já descontadas as taxas <span class="selo selo-breve">em breve</span></li>
           </ul>
         </div>
       </div>
@@ -137,7 +161,7 @@
 
     <section id="como-funciona">
       <h2>Como funciona</h2>
-      <p class="intro">Da primeira mensagem até a lista de produção, em cinco passos.</p>
+      <p class="intro">Assim a atendente vai trabalhar na sua doceria, da primeira mensagem até a lista de produção.</p>
       <div class="como-grade">
         <div class="celular" aria-hidden="true">
           <div class="tela ativa">
@@ -259,29 +283,47 @@
       <p class="intro">Deixe seu contato e avisamos quando a Fornada abrir os testes. As primeiras docerias
         entram como Fundadoras, com preço fixo.</p>
       <form class="lista-form" novalidate>
-        <label>Seu nome
-          <input name="nome" required autocomplete="name">
-        </label>
-        <label>WhatsApp com DDD
-          <input name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(15) 99999-9999">
-        </label>
-        <label>Cidade
-          <input name="cidade" required autocomplete="address-level2" placeholder="Ex.: Sorocaba/SP">
-        </label>
-        <label>Encomendas por semana
-          <select name="encomendas" required>
+        <p class="form-pendente" hidden>As inscrições abrem em poucos dias. Você já pode testar a demo lá em cima.</p>
+        <div class="campo">
+          <label for="campo-nome">Seu nome</label>
+          <input id="campo-nome" name="nome" required autocomplete="name" aria-describedby="erro-nome">
+          <p class="campo-erro" id="erro-nome"></p>
+        </div>
+        <div class="campo">
+          <label for="campo-whatsapp">WhatsApp com DDD</label>
+          <input id="campo-whatsapp" name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel"
+            placeholder="(15) 99999-9999" aria-describedby="erro-whatsapp">
+          <p class="campo-erro" id="erro-whatsapp"></p>
+        </div>
+        <div class="campo">
+          <label for="campo-cidade">Cidade</label>
+          <input id="campo-cidade" name="cidade" required autocomplete="address-level2" placeholder="Ex.: Sorocaba/SP"
+            aria-describedby="erro-cidade">
+          <p class="campo-erro" id="erro-cidade"></p>
+        </div>
+        <div class="campo">
+          <label for="campo-encomendas">Encomendas por semana</label>
+          <select id="campo-encomendas" name="encomendas" required aria-describedby="erro-encomendas">
             <option value="">Escolha uma opção</option>
             <option>Até 5</option>
             <option>6 a 15</option>
             <option>16 a 30</option>
             <option>Mais de 30</option>
           </select>
-        </label>
+          <p class="campo-erro" id="erro-encomendas"></p>
+        </div>
+        <div class="campo campo-consentimento">
+          <label class="caixa">
+            <input type="checkbox" name="consentimento" value="sim" required aria-describedby="erro-consentimento">
+            <span>Aceito que meus dados sejam usados só para me avisarem do lançamento, conforme a LGPD.
+              Posso pedir para sair a qualquer momento.</span>
+          </label>
+          <p class="campo-erro" id="erro-consentimento"></p>
+        </div>
         <!-- Campo-armadilha contra robôs de spam: pessoas não veem, robôs preenchem. -->
         <input type="text" name="_gotcha" class="armadilha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="botao">Entrar na lista de espera</button>
         <p class="form-status" role="status" aria-live="polite"></p>
-        <p class="form-privacidade">Usamos seus dados só para avisar do lançamento. Sem spam, e você pode pedir para sair quando quiser.</p>
       </form>
     </section>
   </main>

@@ -88,8 +88,29 @@ function listar(pasta) {
 const duplicados = listar(raiz).filter((a) => /(\.bak$|-backup|-novo\.|-copia|\bcopy\b|\D2\.html$)/i.test(a));
 conferir(duplicados.length === 0, "nenhum arquivo duplicado (*.bak, *-backup*, *2.html)", duplicados.join(", "));
 
+// 11) SEO e compartilhamento: idioma, descrição, favicon e prévia (Open Graph)
+conferir(/<html lang="pt-BR">/.test(html), 'idioma <html lang="pt-BR">');
+conferir(/<meta name="description" content="[^"]{50,}"/.test(html), "meta description com texto");
+const favicon = (html.match(/<link rel="icon" href="([^"]+)"/) || [])[1];
+conferir(Boolean(favicon) && fs.existsSync(path.join(raiz, favicon)), "favicon existe", favicon || "sem <link rel=icon>");
+conferir(/<meta property="og:title" content="[^"]+"/.test(html), "og:title");
+conferir(/<meta property="og:description" content="[^"]+"/.test(html), "og:description");
+const ogImagem = (html.match(/<meta property="og:image" content="https:\/\/[^"]+\/(img\/[^"]+)"/) || [])[1];
+conferir(Boolean(ogImagem) && fs.existsSync(path.join(raiz, ogImagem)), "og:image com endereço completo e arquivo no projeto", ogImagem || "");
+
+// 12) Nome do produto: vem do config e o título/prévia (que não passam por JavaScript) batem com ele
+const config = ler("js/config.js");
+const produto = (config.match(/produto:\s*"([^"]+)"/) || [])[1];
+const titulo = (html.match(/<title>([^<]+)<\/title>/) || [])[1] || "";
+conferir(Boolean(produto) && titulo.startsWith(produto) && html.includes('og:site_name" content="' + produto + '"'),
+  "título e og:site_name usam o nome do config", produto + " / " + titulo);
+
+// 13) Lista de espera: consentimento LGPD obrigatório e campo-armadilha contra spam
+conferir(/type="checkbox" name="consentimento"[^>]*required/.test(html), "caixa de consentimento LGPD obrigatória");
+conferir(/name="_gotcha"/.test(html), "campo-armadilha (honeypot) no formulário");
+
 // Aviso (não reprova): endereço da lista de espera
-const endpoint = (ler("js/config.js").match(/listaEsperaEndpoint:\s*"([^"]*)"/) || [])[1];
+const endpoint = (config.match(/listaEsperaEndpoint:\s*"([^"]*)"/) || [])[1];
 console.log(endpoint
   ? "INFO    lista de espera envia para " + endpoint
   : "AVISO   listaEsperaEndpoint vazio em js/config.js: o formulário está pronto, mas ainda não envia");

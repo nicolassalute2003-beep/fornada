@@ -240,7 +240,11 @@
             "Para garantir a data, o sinal é de " + c.sinalPercentual + "% (" +
               formatarReais(calcularSinal(total, c.sinalPercentual)) + ") por PIX. Posso confirmar?"
           ],
-          opcoes: [{ rotulo: "Confirmar e pagar o sinal", valor: "confirmar" }, { rotulo: "Recomeçar", valor: "recomecar" }]
+          opcoes: [
+            { rotulo: "Confirmar e pagar o sinal", valor: "confirmar" },
+            { rotulo: "Trocar sabor", valor: "trocar-sabor" },
+            { rotulo: "Recomeçar", valor: "recomecar" }
+          ]
         };
       }
       default: // confirmado
@@ -285,6 +289,12 @@
       case "sabor":
         if (!acharBolo(c, valor)) return montarResposta(estado, naoEntendi);
         p.sabor = valor;
+        // Se veio do resumo ("Trocar sabor"), volta direto para o resumo com o resto do pedido.
+        if (estado.revisando) {
+          estado.revisando = false;
+          estado.etapa = "confirmar";
+          return montarResposta(estado, ["Trocado! Agora é " + acharBolo(c, valor).nome.toLowerCase() + "."]);
+        }
         estado.etapa = "tamanho";
         return montarResposta(estado);
 
@@ -329,6 +339,11 @@
         return montarResposta(estado, p.foto ? ["Recebi a foto! Ela fica anexada ao pedido. (Na demo, a foto é simulada.)"] : []);
 
       case "confirmar": {
+        if (valor === "trocar-sabor") {
+          estado.etapa = "sabor";
+          estado.revisando = true;
+          return montarResposta(estado, ["Claro! O tamanho, a data e a foto continuam iguais."]);
+        }
         if (valor !== "confirmar") return montarResposta(estado, naoEntendi);
         const total = calcularTotal(itensDoPedido(p), c);
         const sinal = calcularSinal(total, c.sinalPercentual);

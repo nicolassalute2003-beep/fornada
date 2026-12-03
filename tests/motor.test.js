@@ -107,6 +107,31 @@ test("na conversa, dia lotado oferece a próxima data como primeiro botão", () 
   assert.equal(passo.estado.etapa, "foto");
 });
 
+test("na conversa, dia fechado é recusado e a próxima data livre é oferecida", () => {
+  let passo = Motor.iniciarConversa(contexto);
+  ["coco-chocolate", "2", "1"].forEach((r) => { passo = Motor.proximoPasso(passo.estado, r); });
+  assert.equal(passo.estado.etapa, "data");
+  passo = Motor.proximoPasso(passo.estado, "2026-12-13"); // domingo
+  assert.equal(passo.estado.etapa, "data");
+  assert.match(passo.mensagens.join(" "), /não abre/);
+  assert.equal(passo.opcoes[0].valor, "2026-12-15");
+});
+
+test("trocar o sabor no resumo volta ao resumo sem perder o resto do pedido", () => {
+  let passo = Motor.iniciarConversa(contexto);
+  ["brigadeiro-morango", "2", "1", "2026-12-11", "pular"].forEach((r) => { passo = Motor.proximoPasso(passo.estado, r); });
+  assert.equal(passo.estado.etapa, "confirmar");
+  assert.ok(passo.opcoes.some((o) => o.valor === "trocar-sabor"));
+  passo = Motor.proximoPasso(passo.estado, "trocar-sabor");
+  assert.equal(passo.estado.etapa, "sabor");
+  passo = Motor.proximoPasso(passo.estado, "ninho-avela");
+  assert.equal(passo.estado.etapa, "confirmar");
+  assert.equal(passo.estado.pedido.sabor, "ninho-avela");
+  assert.equal(passo.estado.pedido.kg, 2);
+  assert.equal(passo.estado.pedido.data, "2026-12-11");
+  assert.match(passo.mensagens.join(" "), /Ninho com creme de avelã: R\$\s224,00/);
+});
+
 test("pedir para falar com uma pessoa não perde o pedido", () => {
   let passo = Motor.iniciarConversa(contexto);
   passo = Motor.proximoPasso(passo.estado, "coco-chocolate");
