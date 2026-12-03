@@ -15,8 +15,8 @@
     71, 73, 74, 75, 77, 79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99];
 
   // Sem endereço de envio configurado: avisa logo no topo do formulário, antes de a pessoa preencher.
-  const semEnvio = !CONFIG.listaEsperaEndpoint;
-  if (semEnvio) form.querySelector(".form-pendente").hidden = false;
+  // Sem endereço de envio no config, o formulário avisa logo de cara que as inscrições ainda não abriram.
+  if (!CONFIG.listaEsperaEndpoint) form.querySelector(".form-pendente").hidden = false;
 
   // ---------- WhatsApp ----------
 
@@ -99,7 +99,7 @@
 
     if (dados._gotcha) return; // robô preencheu o campo-armadilha: ignora em silêncio
 
-    if (semEnvio) {
+    if (!CONFIG.listaEsperaEndpoint) {
       avisar("Obrigado! As inscrições ainda não abriram. Volte em alguns dias para se inscrever.", "erro");
       return;
     }

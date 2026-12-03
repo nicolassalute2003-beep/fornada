@@ -52,7 +52,9 @@
           e cobrar o sinal por PIX enquanto você confeita.</p>
         <div class="hero-botoes">
           <a href="#lista-espera" class="botao">Entrar na lista de espera</a>
-          <a href="#demo" class="botao botao-secundario">Testar a demo</a>
+          <!-- No celular a demo fica logo abaixo; no computador ela já está ao lado, então o botão leva ao "Como funciona" -->
+          <a href="#demo" class="botao botao-secundario so-celular">Testar a demo</a>
+          <a href="#como-funciona" class="botao botao-secundario so-computador">Ver como funciona</a>
         </div>
         <p class="hero-nota">Grátis e sem compromisso. Avisamos no WhatsApp quando os testes abrirem.</p>
       </div>
@@ -194,7 +196,7 @@
             <p class="bolha cliente">Paguei!<span class="hora">22:53 <span class="lida">✓✓</span></span></p>
             <p class="bolha atendente">O PIX caiu na conta ✅ Encomenda confirmada para sexta. Te lembro na véspera!<span class="hora">22:53</span></p>
           </div>
-          <div class="tela tela-painel">
+          <div class="tela">
             <div class="tela-topo"><span class="tela-avatar">📋</span><span><strong>Painel de produção</strong><small data-doceria>Doceria Dona Glacê</small></span></div>
             <p class="painel-dia">Sexta-feira</p>
             <ul class="painel-lista">
@@ -335,7 +337,14 @@
   </main>
 
   <footer>
-    <p>Fornada · projeto em construção · A doceria da demo é fictícia.</p>
+    <p class="rodape-marca"><span data-config="produto">Fornada</span> · em construção · <span data-ano>2026</span></p>
+    <p class="rodape-contato" hidden></p>
+    <details class="privacidade">
+      <summary>Aviso de privacidade</summary>
+      <p>Esta página guarda só o que você escreve na lista de espera (nome, WhatsApp, cidade e encomendas por
+        semana), para avisar do lançamento. Não vendemos nem compartilhamos esses dados, e apagamos tudo quando você
+        pedir. A demo roda só no seu navegador: nada do que você escolhe nela é enviado. A doceria da demo é fictícia.</p>
+    </details>
   </footer>
 
   <script src="js/config.js"></script>
