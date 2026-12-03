@@ -1,0 +1,98 @@
+// Verificação estática da landing. Rodar na pasta do projeto: node scripts/check-site.mjs
+// Imprime OK ou FALHOU para cada regra e termina com erro (código 1) se alguma falhar.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ler = (arquivo) => fs.readFileSync(path.join(raiz, arquivo), "utf8");
+
+const html = ler("index.html");
+const css = ler("css/style.css");
+const pastaJs = path.join(raiz, "js");
+const arquivosJs = fs.readdirSync(pastaJs).filter((a) => a.endsWith(".js"));
+
+let falhas = 0;
+function conferir(passou, descricao, detalhe) {
+  console.log((passou ? "OK      " : "FALHOU  ") + descricao + (detalhe ? "  (" + detalhe + ")" : ""));
+  if (!passou) falhas++;
+}
+
+// Todas as classes usadas no HTML, uma por item (ex.: class="tela ativa" conta "tela" e "ativa").
+const classes = [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/));
+const contar = (nome) => classes.filter((c) => c === nome).length;
+
+// 1) As 9 seções obrigatórias
+for (const id of ["hero", "atividade", "antes-depois", "agente", "como-funciona", "precos", "faq", "cta-final", "lista-espera"]) {
+  conferir(new RegExp('id="' + id + '"').test(html), 'seção id="' + id + '"');
+}
+
+// 2) Celular sticky dentro de #como-funciona
+//    Regra de CSS cujo seletor começa por #como-funciona e que tem position: sticky,
+//    e o .celular precisa estar dentro da seção no HTML.
+const regras = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ seletor: m[1].trim(), corpo: m[2] }));
+const regraSticky = regras.find((r) => /#como-funciona\b/.test(r.seletor) && /position\s*:\s*sticky/.test(r.corpo));
+const secaoComo = (html.match(/<section id="como-funciona"[\s\S]*?<\/section>/) || [""])[0];
+const seletorSticky = regraSticky ? regraSticky.seletor.split(/\s+/).pop() : "";
+conferir(Boolean(regraSticky) && secaoComo.includes('class="' + seletorSticky.replace(".", "")),
+  "position: sticky dentro de #como-funciona", regraSticky ? regraSticky.seletor : "nenhuma regra encontrada");
+
+// 3) Exatamente 5 passos e 5 telas
+conferir(contar("passo") === 5, "5 .passo em #como-funciona", contar("passo") + " encontrados");
+conferir(contar("tela") === 5, "5 .tela no celular", contar("tela") + " encontradas");
+
+// 4) IntersectionObserver em js/scroll.js
+conferir(/new IntersectionObserver\(/.test(ler("js/scroll.js")), "IntersectionObserver em js/scroll.js");
+
+// 5) Bloco de "reduzir movimento" no CSS
+conferir(/@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/.test(css), "@media (prefers-reduced-motion: reduce) em css/style.css");
+
+// 6) Nenhum script externo (bibliotecas de outros sites)
+const externos = [...html.matchAll(/<script[^>]+src="((?:https?:)?\/\/[^"]+)"/g)].map((m) => m[1]);
+conferir(externos.length === 0, 'zero <script src="http...">', externos.join(", "));
+
+// 7) Todo <script src> local existe de verdade
+const locais = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]).filter((s) => !/^(https?:)?\/\//.test(s));
+const faltando = locais.filter((s) => !fs.existsSync(path.join(raiz, s)));
+conferir(faltando.length === 0, "todos os scripts locais existem", faltando.join(", "));
+
+// 8) Nenhum preço escrito direto no HTML (preços só em js/config.js)
+const precosNoHtml = html.match(/R\$\s*\d[\d.,]*/g) || [];
+conferir(precosNoHtml.length === 0, "nenhum preço escrito direto no HTML", precosNoHtml.join(", "));
+
+// 9) Nomes proibidos na página (HTML e textos dos scripts), sempre como palavra inteira:
+//    "realizar" não conta para "Real". Ezgent e Téo valem com qualquer maiúscula/minúscula.
+const proibidos = [
+  { nome: "Ezgent", flags: "iu" },
+  { nome: "Téo", flags: "iu" },
+  { nome: "Real", flags: "u" },
+  { nome: "Mãos de Fada", flags: "iu" }
+];
+const pagina = [{ arquivo: "index.html", texto: html }].concat(
+  arquivosJs.map((a) => ({ arquivo: "js/" + a, texto: ler("js/" + a) }))
+);
+for (const p of proibidos) {
+  const regex = new RegExp("(?<![\\p{L}\\p{N}_])" + p.nome + "(?![\\p{L}\\p{N}_])", p.flags);
+  const onde = pagina.filter((arq) => regex.test(arq.texto)).map((arq) => arq.arquivo);
+  conferir(onde.length === 0, 'sem a palavra "' + p.nome + '" na página', onde.join(", "));
+}
+
+// 10) Nenhum arquivo duplicado (as versões ficam nos commits do Git)
+function listar(pasta) {
+  return fs.readdirSync(pasta, { withFileTypes: true }).flatMap((e) => {
+    if (e.name === ".git" || e.name === "node_modules") return [];
+    const caminho = path.join(pasta, e.name);
+    return e.isDirectory() ? listar(caminho) : [path.relative(raiz, caminho)];
+  });
+}
+const duplicados = listar(raiz).filter((a) => /(\.bak$|-backup|-novo\.|-copia|\bcopy\b|\D2\.html$)/i.test(a));
+conferir(duplicados.length === 0, "nenhum arquivo duplicado (*.bak, *-backup*, *2.html)", duplicados.join(", "));
+
+// Aviso (não reprova): endereço da lista de espera
+const endpoint = (ler("js/config.js").match(/listaEsperaEndpoint:\s*"([^"]*)"/) || [])[1];
+console.log(endpoint
+  ? "INFO    lista de espera envia para " + endpoint
+  : "AVISO   listaEsperaEndpoint vazio em js/config.js: o formulário está pronto, mas ainda não envia");
+
+console.log(falhas === 0 ? "\nTudo certo: nenhuma verificação falhou." : "\n" + falhas + " verificação(ões) falharam.");
+process.exit(falhas === 0 ? 0 : 1);
