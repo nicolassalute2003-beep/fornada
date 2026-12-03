@@ -23,12 +23,17 @@
   <meta property="og:image:alt" content="Fornada: encomendas de festa sem caderno e sem WhatsApp lotado">
   <meta name="twitter:card" content="summary_large_image">
 
+  <!-- A fonte dos títulos começa a baixar antes do CSS pedir, para o texto não "pular" -->
+  <link rel="preload" href="fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a href="#conteudo" class="pular">Pular para o conteúdo</a>
   <header>
-    <a href="#hero" class="marca">Fornada</a>
+    <a href="#hero" class="marca">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#3B2416"/><path d="M6 21.5C6 15.7 10.5 11 16 11s10 4.7 10 10.5v.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="#E8963F"/><path d="M11.5 15.5l2 3.2M15.5 13.8l2 3.6M19.5 15.5l2 3.2" fill="none" stroke="#3B2416" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span data-config="produto">Fornada</span>
+    </a>
     <nav>
       <a href="#como-funciona">Como funciona</a>
       <a href="#precos">Preços</a>
@@ -57,9 +62,9 @@
           <span class="demo-avatar" aria-hidden="true">🧁</span>
           <div class="demo-nome">
             <strong>Doceria Dona Glacê</strong>
-            <small>Doceria fictícia · demo da Fornada</small>
+            <small>Doceria fictícia · demo da <span data-config="produto">Fornada</span></small>
           </div>
-          <button type="button" class="demo-recomecar" aria-label="Recomeçar a demo">↺ <span>Recomeçar</span></button>
+          <button type="button" class="demo-recomecar" aria-label="Recomeçar a demo" title="Recomeçar a demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
         </div>
         <div class="demo-mensagens" role="log" aria-live="polite" aria-label="Conversa da demo"></div>
         <div class="demo-opcoes" aria-label="Respostas rápidas"></div>
@@ -89,7 +94,7 @@
 
     <section id="antes-depois">
       <h2>Antes × depois</h2>
-      <p>O que a Fornada vai mudar na rotina da sua doceria.</p>
+      <p class="intro">O que a <span data-config="produto">Fornada</span> vai mudar na rotina da sua doceria.</p>
       <div class="comparacao">
         <div class="coluna antes">
           <h3>Hoje</h3>
@@ -102,7 +107,7 @@
           </ul>
         </div>
         <div class="coluna depois">
-          <h3>Com a Fornada</h3>
+          <h3>Com a <span data-config="produto">Fornada</span></h3>
           <ul>
             <li>Cada pedido salvo com sabor, tamanho, data e sinal.</li>
             <li>A atendente responde na hora, até de madrugada.</li>
@@ -121,37 +126,37 @@
         primeira versão, para quem estiver na lista de espera.</p>
       <div class="cartoes">
         <article class="cartao">
-          <span class="icone" aria-hidden="true">🎙️</span>
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span>
           <h3>Entende áudio</h3>
           <p>A cliente manda um áudio de dois minutos e a atendente transforma em pedido escrito.</p>
           <span class="selo selo-breve">Primeira versão</span>
         </article>
         <article class="cartao">
-          <span class="icone" aria-hidden="true">🙋</span>
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 10.5h5.5M19.5 8.5l2 2-2 2"/></svg></span>
           <h3>Passa a conversa para uma pessoa</h3>
           <p>Se a cliente pedir, ou se o pedido sair do comum, a conversa vai para você ou sua equipe com um toque.</p>
           <span class="selo">Na demo</span>
         </article>
         <article class="cartao">
-          <span class="icone" aria-hidden="true">📷</span>
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
           <h3>Recebe a foto de referência</h3>
           <p>A foto do bolo fica anexada ao pedido, junto com o nome e a idade que vão no topo.</p>
           <span class="selo">Na demo (simulada)</span>
         </article>
         <article class="cartao">
-          <span class="icone" aria-hidden="true">⚖️</span>
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z"/></svg></span>
           <h3>Orçamento por kg e por cento</h3>
           <p>Bolo de 2 kg, 200 docinhos: ela faz a conta com o seu cardápio, sem errar.</p>
           <span class="selo">Na demo</span>
         </article>
         <article class="cartao">
-          <span class="icone" aria-hidden="true">💸</span>
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.4-3.4 8.2-8 9-4.6-.8-8-4.6-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
           <h3>Confere o PIX de verdade</h3>
           <p>O sinal só conta quando o dinheiro cai na conta. Print de comprovante não vale.</p>
           <span class="selo selo-breve">Primeira versão</span>
         </article>
         <article class="cartao">
-          <span class="icone" aria-hidden="true">📅</span>
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
           <h3>Respeita o limite do dia</h3>
           <p>Você diz quantos bolos cabem por dia. Lotou? Ela oferece a próxima data livre.</p>
           <span class="selo">Na demo</span>
@@ -165,31 +170,32 @@
       <div class="como-grade">
         <div class="celular" aria-hidden="true">
           <div class="tela ativa">
-            <p class="tela-topo">WhatsApp da doceria</p>
-            <p class="bolha cliente">Oi! Vocês fazem bolo pra festa de sábado? 🎂</p>
-            <p class="bolha atendente">Oi! Fazemos sim. Sou a atendente virtual da doceria. Qual sabor você quer?</p>
+            <div class="tela-topo"><span class="tela-avatar">🧁</span><span><strong data-doceria>Doceria Dona Glacê</strong><small>online</small></span></div>
+            <p class="tela-dia">Hoje</p>
+            <p class="bolha cliente">Oi! Vocês fazem bolo pra festa de sábado? 🎂<span class="hora">22:47 <span class="lida">✓✓</span></span></p>
+            <p class="bolha atendente">Oi! Fazemos sim 😊 Sou a atendente virtual da doceria. Qual sabor você quer?<span class="hora">22:47</span></p>
           </div>
           <div class="tela">
-            <p class="tela-topo">Montando o pedido</p>
-            <p class="bolha cliente">Brigadeiro com morango, 2 kg</p>
-            <p class="bolha atendente">Anotado! Quer docinhos também? Temos por cento.</p>
-            <p class="bolha cliente">🎤 Áudio (0:42)</p>
-            <p class="bolha atendente">Entendi: 100 brigadeiros e o nome "Lara, 6 anos" no topo.</p>
+            <div class="tela-topo"><span class="tela-avatar">🧁</span><span><strong data-doceria>Doceria Dona Glacê</strong><small>online</small></span></div>
+            <p class="bolha cliente">Brigadeiro com morango, 2 kg<span class="hora">22:48 <span class="lida">✓✓</span></span></p>
+            <p class="bolha atendente">Anotado! Quer docinhos também? Vendemos por cento.<span class="hora">22:48</span></p>
+            <p class="bolha cliente">🎤 Mensagem de voz · 0:42<span class="hora">22:49 <span class="lida">✓✓</span></span></p>
+            <p class="bolha atendente">Entendi: 100 brigadeiros e "Lara, 6 anos" escrito no topo.<span class="hora">22:49</span></p>
           </div>
           <div class="tela">
-            <p class="tela-topo">Conferindo a agenda</p>
-            <p class="bolha atendente">Sábado já está com a produção cheia 😕</p>
-            <p class="bolha atendente">Tenho vaga na sexta ou no próximo sábado. Qual fica melhor?</p>
-            <p class="bolha cliente">Sexta, pode ser!</p>
+            <div class="tela-topo"><span class="tela-avatar">🧁</span><span><strong data-doceria>Doceria Dona Glacê</strong><small>online</small></span></div>
+            <p class="bolha atendente">Sábado já está com a produção cheia 😕<span class="hora">22:50</span></p>
+            <p class="bolha atendente">Tenho vaga na sexta ou no outro sábado. Qual fica melhor?<span class="hora">22:50</span></p>
+            <p class="bolha cliente">Sexta, pode ser!<span class="hora">22:51 <span class="lida">✓✓</span></span></p>
           </div>
           <div class="tela">
-            <p class="tela-topo">Sinal por PIX</p>
-            <p class="bolha atendente">Para garantir a data, o sinal é de 50% por PIX. Aqui está o código.</p>
-            <p class="bolha cliente">Paguei!</p>
-            <p class="bolha atendente">O PIX caiu na conta ✅ Sua encomenda está confirmada.</p>
+            <div class="tela-topo"><span class="tela-avatar">🧁</span><span><strong data-doceria>Doceria Dona Glacê</strong><small>online</small></span></div>
+            <p class="bolha atendente">Para garantir a data, o sinal é de 50% por PIX. Segue o código copia e cola.<span class="hora">22:51</span></p>
+            <p class="bolha cliente">Paguei!<span class="hora">22:53 <span class="lida">✓✓</span></span></p>
+            <p class="bolha atendente">O PIX caiu na conta ✅ Encomenda confirmada para sexta. Te lembro na véspera!<span class="hora">22:53</span></p>
           </div>
           <div class="tela tela-painel">
-            <p class="tela-topo">Painel de produção</p>
+            <div class="tela-topo"><span class="tela-avatar">📋</span><span><strong>Painel de produção</strong><small data-doceria>Doceria Dona Glacê</small></span></div>
             <p class="painel-dia">Sexta-feira</p>
             <ul class="painel-lista">
               <li><strong>Bolo 2 kg</strong> brigadeiro com morango · "Lara, 6 anos" · sinal pago</li>
@@ -252,19 +258,19 @@
       <details>
         <summary>Quanto custa? Dá para cancelar?</summary>
         <p>Os valores estão nos planos acima. Todos terão <span data-config="testeGratisDias"></span> dias grátis,
-          sem cartão de crédito e sem fidelidade: você cancela quando quiser. Enquanto a Fornada está na lista de
+          sem cartão de crédito e sem fidelidade: você cancela quando quiser. Enquanto a <span data-config="produto">Fornada</span> está na lista de
           espera, ninguém paga nada.</p>
       </details>
       <details>
         <summary>O que acontece com os dados das minhas clientes?</summary>
-        <p>Os dados são da sua doceria. A regra da Fornada é usar só o necessário para atender e montar os pedidos,
+        <p>Os dados são da sua doceria. A regra da <span data-config="produto">Fornada</span> é usar só o necessário para atender e montar os pedidos,
           não vender nem compartilhar com ninguém e apagar tudo se você cancelar, seguindo a LGPD (a lei de
           proteção de dados). Na lista de espera guardamos só nome, WhatsApp, cidade e quantas encomendas você
           recebe, para avisar do lançamento.</p>
       </details>
       <details>
         <summary>E o lucro das vendas no iFood?</summary>
-        <p>É o Fornada Lucro, que chega depois da atendente. Ele cruza o relatório do iFood com suas vendas por PIX,
+        <p>É o <span data-config="produto">Fornada</span> Lucro, que chega depois da atendente (em breve). Ele cruza o relatório do iFood com suas vendas por PIX,
           maquininha e dinheiro e com a ficha técnica, e mostra quanto sobra de cada venda. No Plano Entrega com
           pagamento online, as taxas do iFood passam de 26% por pedido; o Lucro mostra o preço mínimo para ganhar
           lá o mesmo que na venda direta.</p>
@@ -273,14 +279,14 @@
 
     <section id="cta-final">
       <h2>Chega de encomenda perdida</h2>
-      <p>Entre na lista de espera e ajude a construir a Fornada com a gente.</p>
+      <p>Entre na lista de espera, teste antes de todo mundo e ajude a decidir o que vem primeiro.</p>
       <p class="cta-oferta"></p>
       <a href="#lista-espera" class="botao">Quero testar primeiro</a>
     </section>
 
     <section id="lista-espera">
       <h2>Lista de espera</h2>
-      <p class="intro">Deixe seu contato e avisamos quando a Fornada abrir os testes. As primeiras docerias
+      <p class="intro">Deixe seu contato e avisamos quando a <span data-config="produto">Fornada</span> abrir os testes. As primeiras docerias
         entram como Fundadoras, com preço fixo.</p>
       <form class="lista-form" novalidate>
         <p class="form-pendente" hidden>As inscrições abrem em poucos dias. Você já pode testar a demo lá em cima.</p>

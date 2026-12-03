@@ -1,4 +1,5 @@
-// Monta os cartões de planos na seção #precos, lendo os valores do CONFIG.
+// Preenche a página com o que está no CONFIG (js/config.js):
+// cartões de planos em #precos, oferta Fundadora, textos com data-config e contato do rodapé.
 const areaPlanos = document.querySelector("#precos");
 
 const listaPlanos = document.createElement("div");
@@ -8,13 +9,14 @@ CONFIG.planos.forEach(function (plano) {
   const cartao = document.createElement("div");
   cartao.className = plano.destaque ? "plano destaque" : "plano";
 
+  // "R$ 49" com espaço não separável (&nbsp;): o valor nunca quebra em duas linhas.
   const textoPreco = plano.preco
-    ? "R$" + plano.preco + "<span>/mês</span>"
+    ? "R$&nbsp;" + plano.preco + "<span>/mês</span>"
     : "Em breve";
 
   // Lista de itens do plano (vem do CONFIG; plano sem itens fica sem lista).
   const itens = (plano.itens || []).map(function (item) {
-    return "<li>" + item + "</li>";
+    return "<li>" + item.replace("{produto}", CONFIG.produto) + "</li>";
   }).join("");
 
   // Plano sem preço ainda não abre teste: o botão só leva à lista de espera.
@@ -37,7 +39,7 @@ areaPlanos.appendChild(listaPlanos);
 const avisoPlanos = document.createElement("p");
 avisoPlanos.className = "aviso-planos";
 avisoPlanos.innerHTML =
-  "<strong>Fundadora:</strong> as " + CONFIG.fundadora.vagas + " primeiras docerias pagam R$" +
+  "<strong>Fundadora:</strong> as " + CONFIG.fundadora.vagas + " primeiras docerias pagam R$&nbsp;" +
   CONFIG.fundadora.preco + "/mês fixo, enquanto forem clientes. Todos os planos têm " +
   CONFIG.testeGratisDias + " dias grátis, sem cartão e sem fidelidade.";
 areaPlanos.appendChild(avisoPlanos);
@@ -46,7 +48,7 @@ areaPlanos.appendChild(avisoPlanos);
 const ofertaFinal = document.querySelector(".cta-oferta");
 if (ofertaFinal) {
   ofertaFinal.textContent =
-    "As " + CONFIG.fundadora.vagas + " primeiras docerias entram como Fundadoras: R$" +
+    "As " + CONFIG.fundadora.vagas + " primeiras docerias entram como Fundadoras: R$ " +
     CONFIG.fundadora.preco + "/mês fixo, com " + CONFIG.testeGratisDias + " dias grátis.";
 }
 

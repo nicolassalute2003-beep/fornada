@@ -30,6 +30,9 @@
     return ocupacao;
   }
 
+  // O nome da doceria fictícia vem do cardápio: todo [data-doceria] da página recebe esse nome.
+  document.querySelectorAll("[data-doceria]").forEach(function (el) { el.textContent = CARDAPIO.doceria; });
+
   const hoje = hojeIso();
   const contextoInicial = { cardapio: CARDAPIO, hoje: hoje, ocupacao: agendaExemplo(hoje) };
 
@@ -41,10 +44,17 @@
     return seguro.replace(/\*([^*\n]+)\*/g, "<strong>$1</strong>");
   }
 
+  // Hora atual "14:05", como aparece embaixo das mensagens do WhatsApp.
+  function horaAgora() {
+    const d = new Date();
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+
   function adicionarBolha(texto, quem) {
     const bolha = document.createElement("p");
     bolha.className = "bolha " + quem;
-    bolha.innerHTML = formatar(texto);
+    bolha.innerHTML = formatar(texto) + "<span class='hora'>" + horaAgora() +
+      (quem === "cliente" ? " <span class='lida' aria-hidden='true'>✓✓</span>" : "") + "</span>";
     areaMensagens.appendChild(bolha);
     // Rola só a caixa da conversa (não a página) até a última mensagem.
     areaMensagens.scrollTop = areaMensagens.scrollHeight;

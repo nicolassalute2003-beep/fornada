@@ -355,7 +355,7 @@
         estado.resumo = resumoPedido(p, c);
         return montarResposta(estado, [
           "PIX do sinal: " + formatarReais(sinal) + "\nChave: " + c.chavePix,
-          "Na Fornada de verdade, a data só fica garantida quando o PIX cai na conta (print de comprovante não vale). " +
+          "Na versão real, a data só fica garantida quando o PIX cai na conta (print de comprovante não vale). " +
             "Nesta demo, vamos fingir que caiu 😉",
           "Encomenda confirmada! 🎉 Ela já entrou na produção de " + DIAS_EXTENSO[diaDaSemana(p.data)] +
             ", e na véspera eu mando o lembrete da retirada."
