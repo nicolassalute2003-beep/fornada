@@ -720,6 +720,89 @@ section {
   margin: 0;
 }
 
+/* Fase 7: formulário da lista de espera */
+.lista-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+  max-width: 680px;
+  background: white;
+  border: 1px solid #EAD7C3;
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.lista-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.lista-form input,
+.lista-form select {
+  font: inherit;
+  font-weight: 400;
+  padding: 12px 14px;
+  border: 2px solid #E2CDB8;
+  border-radius: 12px;
+  background: var(--creme);
+  color: var(--chocolate);
+  min-width: 0;
+}
+
+.lista-form [aria-invalid="true"] {
+  border-color: #B5523B;
+}
+
+.lista-form .botao,
+.form-status,
+.form-privacidade {
+  grid-column: 1 / -1;
+}
+
+.armadilha {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+
+.form-status {
+  margin: 0;
+  min-height: 1.6em;
+  font-weight: 600;
+}
+
+.form-status.erro {
+  color: #9C3F2A;
+}
+
+.form-privacidade {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.form-sucesso {
+  max-width: 680px;
+  background: white;
+  border: 3px solid var(--caramelo);
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.form-sucesso-titulo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.form-sucesso p {
+  margin: 0;
+}
+
 /* Fase 4: animações.
    Keyframes descrevem o movimento do começo ao fim. A classe .revelar só é posta pelo
    js/scroll.js (e nunca com "reduzir movimento"), então sem JavaScript tudo aparece normal. */
@@ -836,5 +919,10 @@ footer {
 
   #cta-final {
     border-radius: 0;
+  }
+
+  .lista-form {
+    grid-template-columns: 1fr;
+    padding: 20px;
   }
 }

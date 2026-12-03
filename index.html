@@ -256,11 +256,38 @@
 
     <section id="lista-espera">
       <h2>Lista de espera</h2>
+      <p class="intro">Deixe seu contato e avisamos quando a Fornada abrir os testes. As primeiras docerias
+        entram como Fundadoras, com preço fixo.</p>
+      <form class="lista-form" novalidate>
+        <label>Seu nome
+          <input name="nome" required autocomplete="name">
+        </label>
+        <label>WhatsApp com DDD
+          <input name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(15) 99999-9999">
+        </label>
+        <label>Cidade
+          <input name="cidade" required autocomplete="address-level2" placeholder="Ex.: Sorocaba/SP">
+        </label>
+        <label>Encomendas por semana
+          <select name="encomendas" required>
+            <option value="">Escolha uma opção</option>
+            <option>Até 5</option>
+            <option>6 a 15</option>
+            <option>16 a 30</option>
+            <option>Mais de 30</option>
+          </select>
+        </label>
+        <!-- Campo-armadilha contra robôs de spam: pessoas não veem, robôs preenchem. -->
+        <input type="text" name="_gotcha" class="armadilha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="botao">Entrar na lista de espera</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="form-privacidade">Usamos seus dados só para avisar do lançamento. Sem spam, e você pode pedir para sair quando quiser.</p>
+      </form>
     </section>
   </main>
 
   <footer>
-    <p>Fornada · projeto em construção</p>
+    <p>Fornada · projeto em construção · A doceria da demo é fictícia.</p>
   </footer>
 
   <script src="js/config.js"></script>
@@ -269,5 +296,6 @@
   <script src="js/cardapio.js"></script>
   <script src="js/motor.js"></script>
   <script src="js/demo.js"></script>
+  <script src="js/lista.js"></script>
 </body>
 </html>
