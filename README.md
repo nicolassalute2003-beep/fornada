@@ -14,7 +14,8 @@ Este repositório é a **fase 1**: uma landing page estática com uma **demo de 
 - Hero com o chat da demo: você faz o papel da cliente de uma doceria fictícia e fecha uma encomenda com botões de resposta rápida (sabor, kg, docinhos, data com checagem de vaga e horário de retirada). A conversa termina num cartão de "pedido anotado" com total e sinal no PIX.
 - Topo com o lucro real como destaque e uma prévia do painel financeiro (lucro de uma venda no iFood, no PIX e no balcão, com números de exemplo).
 - Painel do app com 4 abas (Financeiro, Encomendas e estoque, Atendimento com a demo da conversa, Motoboys), que funcionam por toque e pelo teclado (setas, Home, End).
-- Antes × depois, os diferenciais da atendente, dúvidas, convite final e formulário da lista de espera. A página não mostra preço nem plano: só a oferta da lista ("usa antes de todo mundo e ganha o primeiro mês grátis").
+- "Tudo em um só lugar": as 4 partes em cartões (o Financeiro é o maior), com o Administrativo detalhado nos 6 itens.
+- Antes × depois, dúvidas, convite final e formulário da lista de espera. A página não mostra preço nem plano: só a oferta da lista ("usa antes de todo mundo e ganha o primeiro mês grátis").
 - Animações de entrada ao rolar, todas desligadas quando o sistema está com "reduzir movimento".
 
 ## Acessibilidade e qualidade

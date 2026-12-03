@@ -368,38 +368,233 @@ main:focus {
 }
 
 /* ==========================================================================
-   Cartões da atendente
+   "Tudo em um só lugar": as 4 partes do app
+   grid-template-areas desenha a grade com nomes. No computador:
+     fin fin ate     (o Financeiro ocupa 2 colunas e 2 linhas: é o maior cartão)
+     fin fin mot
+     adm adm adm     (o Administrativo vem embaixo, com os 6 itens em 3 colunas)
+   No celular, uma coluna só, na ordem do HTML: Financeiro, Administrativo, Atendimento, Motoboys.
    ========================================================================== */
-.cartoes {
+.modulos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: var(--esp-4);
 }
 
-.cartao {
+@media (min-width: 640px) {
+  .modulos {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "fin fin"
+      "adm adm"
+      "ate mot";
+  }
+}
+
+@media (min-width: 960px) {
+  .modulos {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas:
+      "fin fin ate"
+      "fin fin mot"
+      "adm adm adm";
+  }
+}
+
+.modulo {
   display: flex;
   flex-direction: column;
-  background: var(--branco);
-  border-radius: var(--raio-m);
   padding: var(--esp-5);
+  background: var(--branco);
   border: 1px solid var(--borda);
+  border-radius: var(--raio-m);
   box-shadow: var(--sombra-1);
 }
 
-.cartao h3 {
+/* Atendimento e Motoboys não têm classe própria: pegam as áreas pela posição */
+@media (min-width: 640px) {
+  .modulo-financeiro { grid-area: fin; }
+  .modulo-administrativo { grid-area: adm; }
+  .modulo:nth-child(3) { grid-area: ate; }
+  .modulo:nth-child(4) { grid-area: mot; }
+}
+
+.modulo-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--esp-3);
+}
+
+.modulo h3 {
   margin: var(--esp-4) 0 var(--esp-2);
   font-size: var(--fs-md);
   line-height: 1.3;
 }
 
-.cartao p {
+.modulo p {
   margin: 0 0 var(--esp-4);
   color: var(--texto-suave);
-  flex-grow: 1;
 }
 
-.cartao .selo {
-  align-self: flex-start;
+/* Financeiro: fundo chocolate (da paleta de forno), título maior e texto creme */
+.modulo-financeiro {
+  padding: var(--esp-6);
+  background: var(--chocolate);
+  border-color: var(--chocolate);
+  color: var(--creme);
+  box-shadow: var(--sombra-2);
+}
+
+.modulo-financeiro h3 {
+  font-size: var(--fs-lg);
+}
+
+.modulo-financeiro p {
+  color: #EAD9C8; /* 10,6:1 no chocolate */
+  font-size: var(--fs-md);
+}
+
+.modulo-financeiro .icone {
+  background: var(--creme);
+}
+
+.modulo-financeiro .selo-breve {
+  background: #5A3D2B;
+  color: var(--creme);
+}
+
+/* Exemplo dentro do Financeiro: barra empilhada (taxa + custo + lucro = preço de venda) */
+/* margin: auto em cima e embaixo divide o espaço que sobra no cartão alto: o exemplo fica no meio */
+.fin-exemplo {
+  margin: auto 0;
+  padding: var(--esp-4);
+  border-radius: var(--raio-p);
+  background: #4A3022;
+}
+
+.fin-exemplo-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-3);
+  font-weight: 700;
+  color: var(--creme);
+  font-variant-numeric: tabular-nums;
+}
+
+.barra-empilhada {
+  display: flex;
+  height: 20px;
+  border-radius: var(--raio-pilula);
+  overflow: hidden;
+}
+
+/* Cada pedaço tem a largura da sua parte no preço (variável --p escrita no HTML) */
+.barra-empilhada span {
+  width: var(--p);
+}
+
+.b-taxa { background: #A9836B; }
+.b-custo { background: #D9C3AE; }
+.b-lucro { background: #9ED3A8; }
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2) var(--esp-4);
+  margin: var(--esp-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-xs);
+  color: var(--creme);
+  font-variant-numeric: tabular-nums;
+}
+
+.legenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legenda span {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* Lista do Financeiro com marcador de ✓ */
+.modulo-lista {
+  display: grid;
+  gap: var(--esp-2);
+  margin: var(--esp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modulo-lista li {
+  position: relative;
+  padding-left: 28px;
+}
+
+.modulo-lista li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  font-weight: 800;
+  color: var(--pessego);
+}
+
+/* Os 6 itens do Administrativo: 1, 2 ou 3 colunas conforme a largura */
+.adm-itens {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .adm-itens { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 960px) {
+  .adm-itens { grid-template-columns: repeat(3, 1fr); }
+}
+
+.adm-itens li {
+  padding: var(--esp-3);
+  border-radius: var(--raio-p);
+  background: var(--creme);
+  color: var(--texto-suave);
+}
+
+.adm-itens strong {
+  color: var(--chocolate);
+}
+
+/* Ficha técnica: a ponte para o Financeiro, com a borda chocolate do cartão do Financeiro */
+.adm-itens .ponte {
+  border: 2px solid var(--chocolate);
+  background: var(--branco);
+}
+
+/* Link que abre a aba certa do painel lá em cima (js/painel.js) */
+.modulo-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque);
+  margin-top: auto;
+  font-weight: 700;
+  color: var(--caramelo-escuro);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.modulo-link::after {
+  content: " ↑";
+  white-space: pre;
 }
 
 /* Ícone SVG dentro de um quadrado arredondado pêssego */
@@ -696,6 +891,7 @@ main:focus {
   border-radius: var(--raio-g);
   box-shadow: var(--sombra-2);
   overflow: hidden;
+  scroll-margin-top: 88px; /* ao abrir uma aba por link, o painel não fica atrás do topo fixo */
 }
 
 /* Fileira de abas: 2 × 2 no celular, uma linha só a partir de 640px */

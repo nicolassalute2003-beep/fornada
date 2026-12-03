@@ -219,6 +219,83 @@
       </div>
     </section>
 
+    <section id="tudo">
+      <h2>Tudo em um só lugar</h2>
+      <p class="intro">Quatro partes que conversam entre si: a venda anotada no atendimento já entra no estoque, na produção
+        e no lucro. Nada disso funciona ainda: é o que a <span data-config="produto">Fornada</span> vai fazer.</p>
+      <div class="modulos">
+        <!-- O Financeiro é o destaque: cartão maior e escuro -->
+        <article class="modulo modulo-financeiro">
+          <div class="modulo-topo">
+            <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/><path d="M16 8h4v4"/></svg></span>
+            <span class="selo selo-breve">Em breve</span>
+          </div>
+          <h3>Financeiro: o lucro real</h3>
+          <p>Quanto sobra de cada venda e de cada produto, depois da taxa do iFood (cerca de 26%), do PIX, da maquininha
+            e do custo de produção.</p>
+          <!-- Barra empilhada: a venda dividida em taxa, custo e lucro (larguras = % do preço) -->
+          <div class="fin-exemplo" data-exemplo>
+            <p class="fin-exemplo-topo"><span>Bolo de pote no iFood · R$&nbsp;18,00</span>
+              <span class="etiqueta-exemplo">Exemplo ilustrativo</span></p>
+            <div class="barra-empilhada" aria-hidden="true">
+              <span class="b-taxa" style="--p: 26%"></span><span class="b-custo" style="--p: 40%"></span><span class="b-lucro" style="--p: 34%"></span>
+            </div>
+            <ul class="legenda">
+              <li><span class="b-taxa" aria-hidden="true"></span>Taxa do iFood R$&nbsp;4,68</li>
+              <li><span class="b-custo" aria-hidden="true"></span>Custo R$&nbsp;7,20</li>
+              <li><span class="b-lucro" aria-hidden="true"></span>Lucro real R$&nbsp;6,12</li>
+            </ul>
+          </div>
+          <ul class="modulo-lista">
+            <li>Lucro de cada venda, canal por canal</li>
+            <li>Lucro e margem de cada produto</li>
+            <li>Taxas do iFood, do PIX e da maquininha descontadas</li>
+            <li>Custo de produção puxado da ficha técnica</li>
+          </ul>
+        </article>
+
+        <article class="modulo modulo-administrativo">
+          <div class="modulo-topo">
+            <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span>
+            <span class="selo selo-breve">Em breve</span>
+          </div>
+          <h3>Administrativo</h3>
+          <p>A rotina da padaria organizada, da encomenda ao caixa.</p>
+          <ul class="adm-itens">
+            <li><strong>Encomendas</strong> com data, sabor e sinal</li>
+            <li><strong>Produção do dia</strong>, montada a partir das encomendas</li>
+            <li><strong>Estoque de insumos</strong>, que baixa com a produção</li>
+            <li class="ponte"><strong>Ficha técnica dos produtos</strong>: o custo de cada receita, que o Financeiro usa
+              para calcular o lucro real</li>
+            <li><strong>Contas a pagar</strong> com vencimento</li>
+            <li><strong>Fluxo de caixa</strong>: entradas e saídas da semana</li>
+          </ul>
+        </article>
+
+        <article class="modulo">
+          <div class="modulo-topo">
+            <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l-1.5 3.5L8 20a9 9 0 1 0-3-2z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></span>
+            <span class="selo selo-breve">Em breve</span>
+          </div>
+          <h3>Atendimento no WhatsApp</h3>
+          <p>Uma IA responde as clientes, monta a encomenda, confere a vaga do dia e cobra o sinal por PIX. Quando
+            precisa, chama você.</p>
+          <a class="modulo-link" href="#painel-atendimento" data-abrir-aba="aba-atendimento">Testar a conversa de exemplo</a>
+        </article>
+
+        <article class="modulo">
+          <div class="modulo-topo">
+            <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h7l2-6h-4l-2 3H5.5M15 6h3l2 5"/></svg></span>
+            <span class="selo selo-breve">Em breve</span>
+          </div>
+          <h3>Motoboys</h3>
+          <p>Uma IA só para os entregadores: passa o pedido e o endereço, confirma a retirada e a entrega e avisa a loja
+            a cada passo.</p>
+          <a class="modulo-link" href="#painel-motoboys" data-abrir-aba="aba-motoboys">Ver as entregas de exemplo</a>
+        </article>
+      </div>
+    </section>
+
     <section id="antes-depois">
       <h2>Antes × depois</h2>
       <p class="intro">O que a <span data-config="produto">Fornada</span> vai mudar na rotina da sua doceria.</p>
@@ -243,51 +320,6 @@
             <li>O lucro de cada venda, já descontadas as taxas <span class="selo selo-breve">em breve</span></li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <section id="agente">
-      <h2>Conheça a sua atendente</h2>
-      <p class="intro">Ela se apresenta como atendente virtual da sua doceria, escreve com calma e do seu jeito,
-        e chama você quando precisa. O que já dá para testar na demo está marcado; o resto chega na
-        primeira versão, para quem estiver na lista de espera.</p>
-      <div class="cartoes">
-        <article class="cartao">
-          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
-          <h3>Responde na hora</h3>
-          <p>De madrugada ou com a cozinha a todo vapor, a cliente recebe cardápio e preço sem esperar.</p>
-          <span class="selo">Na demo</span>
-        </article>
-        <article class="cartao">
-          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 10.5h5.5M19.5 8.5l2 2-2 2"/></svg></span>
-          <h3>Passa a conversa para uma pessoa</h3>
-          <p>Se a cliente pedir, ou se o pedido sair do comum, a conversa vai para você ou sua equipe com um toque.</p>
-          <span class="selo">Na demo</span>
-        </article>
-        <article class="cartao">
-          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span>
-          <h3>Lembra a retirada</h3>
-          <p>Na véspera, a cliente recebe o lembrete com o dia e o horário de buscar a encomenda.</p>
-          <span class="selo selo-breve">Primeira versão</span>
-        </article>
-        <article class="cartao">
-          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z"/></svg></span>
-          <h3>Orçamento por kg e por cento</h3>
-          <p>Bolo de 2 kg, 200 docinhos: ela faz a conta com o seu cardápio, sem errar.</p>
-          <span class="selo">Na demo</span>
-        </article>
-        <article class="cartao">
-          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.4-3.4 8.2-8 9-4.6-.8-8-4.6-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
-          <h3>Confere o PIX de verdade</h3>
-          <p>O sinal só conta quando o dinheiro cai na conta. Print de comprovante não vale.</p>
-          <span class="selo selo-breve">Primeira versão</span>
-        </article>
-        <article class="cartao">
-          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
-          <h3>Respeita o limite do dia</h3>
-          <p>Você diz quantos bolos cabem por dia. Lotou? Ela oferece a próxima data livre.</p>
-          <span class="selo">Na demo</span>
-        </article>
       </div>
     </section>
 

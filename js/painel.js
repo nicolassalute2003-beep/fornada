@@ -38,6 +38,19 @@
     });
   });
 
+  // Links de fora do painel (ex.: "Testar a conversa de exemplo", na grade "Tudo em um só lugar")
+  // abrem a aba certa e rolam até o painel. Sem JavaScript, o link leva ao painel pelo #endereço.
+  document.querySelectorAll("[data-abrir-aba]").forEach(function (link) {
+    link.addEventListener("click", function (evento) {
+      const indice = abas.findIndex(function (aba) { return aba.id === link.dataset.abrirAba; });
+      if (indice < 0) return;
+      evento.preventDefault();
+      escolher(indice, false);
+      caixa.scrollIntoView({ block: "start" });
+      abas[indice].focus({ preventScroll: true }); // o teclado continua de onde a pessoa chegou
+    });
+  });
+
   // Liga o modo abas: mostra a fileira, esconde os títulos repetidos (continuam para leitores de tela)
   // e abre o Financeiro, que é a primeira aba.
   lista.hidden = false;

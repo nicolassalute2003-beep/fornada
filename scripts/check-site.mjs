@@ -23,7 +23,7 @@ const classes = [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split
 const contar = (nome) => classes.filter((c) => c === nome).length;
 
 // 1) As seções obrigatórias
-for (const id of ["hero", "painel", "antes-depois", "agente", "faq", "cta-final", "lista-espera"]) {
+for (const id of ["hero", "painel", "tudo", "antes-depois", "faq", "cta-final", "lista-espera"]) {
   conferir(new RegExp('id="' + id + '"').test(html), 'seção id="' + id + '"');
 }
 
@@ -43,12 +43,25 @@ conferir(paineisOk, "cada aba aponta para um tabpanel que existe");
 const js = ler("js/painel.js");
 conferir(/ArrowRight/.test(js) && /ArrowLeft/.test(js) && /Home/.test(js) && /End/.test(js), "abas trocam pelas setas, Home e End");
 
-// 3) Administrativo: exatamente os 6 itens decididos, e a ficha técnica ligada ao Financeiro
-const adm = (html.match(/<ul class="adm-grade">([\s\S]*?)<\/ul>/) || [])[1] || "";
-const itensAdm = [...adm.matchAll(/<strong>([^<]+)<\/strong>/g)].map((m) => m[1]).sort();
+// 3) Administrativo: exatamente os 6 itens decididos, e a ficha técnica ligada ao Financeiro,
+//    tanto na aba do painel (.adm-grade) quanto no cartão da grade "Tudo em um só lugar" (.adm-itens)
 const esperados = ["Contas a pagar", "Encomendas", "Estoque de insumos", "Ficha técnica dos produtos", "Fluxo de caixa", "Produção do dia"];
-conferir(JSON.stringify(itensAdm) === JSON.stringify(esperados), "administrativo com os 6 itens, nem mais nem menos", itensAdm.join(", "));
-conferir(/Ficha técnica[\s\S]*?Financeiro/.test(adm), "ficha técnica mostra a ligação com o Financeiro");
+for (const lista of ["adm-grade", "adm-itens"]) {
+  const adm = (html.match(new RegExp('<ul class="' + lista + '">([\\s\\S]*?)<\\/ul>')) || [])[1] || "";
+  const itensAdm = [...adm.matchAll(/<strong>([^<]+)<\/strong>/g)].map((m) => m[1]).sort();
+  conferir(JSON.stringify(itensAdm) === JSON.stringify(esperados), "." + lista + ": os 6 itens do administrativo, nem mais nem menos", itensAdm.join(", "));
+  conferir(/class="ponte"><strong>Ficha técnica[^]*?Financeiro/.test(adm), "." + lista + ": ficha técnica mostra a ligação com o Financeiro");
+}
+
+// 3b) Grade "Tudo em um só lugar": 4 partes na ordem, todas "Em breve", e o Financeiro maior (2 × 2 na grade)
+const tudo = (html.match(/<section id="tudo">[\s\S]*?<\/section>/) || [""])[0];
+const modulos = tudo.split('<article class="modulo').slice(1);
+const titulosModulos = modulos.map((m) => ((m.match(/<h3>([^<]+)<\/h3>/) || [])[1] || "").split(":")[0]);
+conferir(titulosModulos.join(" | ") === "Financeiro | Administrativo | Atendimento no WhatsApp | Motoboys",
+  "grade com as 4 partes na ordem do briefing", titulosModulos.join(" | "));
+conferir(modulos.length === 4 && modulos.every((m) => /class="icone"[^>]*><svg/.test(m) && /selo-breve">Em breve</.test(m)),
+  'cada parte tem ícone SVG e o selo "Em breve"');
+conferir(/"fin fin ate"\s*"fin fin mot"/.test(css), "Financeiro é o maior cartão (2 colunas × 2 linhas no computador)");
 conferir(!/como-funciona|class="(celular|tela|passo)\b/.test(html), "sem o celular fixo que troca de tela na rolagem");
 
 // 4) IntersectionObserver em js/scroll.js

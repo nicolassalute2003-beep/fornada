@@ -10,7 +10,7 @@
   // ---------- 1) Entradas ao rolar ----------
   if (!reduzirMovimento && temObservador) {
     const alvos = document.querySelectorAll(
-      "main section > h2, main section > .intro, .coluna, .cartao, #faq details, #cta-final, .lista-form"
+      "main section > h2, main section > .intro, .coluna, .modulo, #faq details, #cta-final, .lista-form"
     );
 
     // Avisa quando pelo menos 15% do bloco entrou na tela.
@@ -26,7 +26,7 @@
     alvos.forEach(function (alvo) {
       // Em grupos (cartões, colunas, dúvidas), cada item entra um pouquinho depois do anterior.
       const pai = alvo.parentElement;
-      if (pai.matches(".cartoes, .comparacao, #faq")) {
+      if (pai.matches(".modulos, .comparacao, #faq")) {
         const irmaos = Array.prototype.filter.call(pai.children, function (el) {
           return el.tagName === alvo.tagName;
         });
