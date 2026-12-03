@@ -65,16 +65,17 @@ test("data aberta e com vaga é aceita", () => {
 test("resumo em texto tem itens, data, total e sinal", () => {
   const pedido = { sabor: "brigadeiro-morango", kg: 2, centos: 1, data: "2026-12-11", foto: true };
   const resumo = Motor.resumoPedido(pedido, CARDAPIO);
-  assert.match(resumo, /Bolo de 2 kg – Brigadeiro com morango: R\$ 196,00/);
-  assert.match(resumo, /1 cento de brigadeiros: R\$ 150,00/);
+  // \s aceita também o espaço não separável que vem depois de "R$"
+  assert.match(resumo, /Bolo de 2 kg – Brigadeiro com morango: R\$\s196,00/);
+  assert.match(resumo, /1 cento de brigadeiros: R\$\s150,00/);
   assert.match(resumo, /Retirada: sex, 11\/12/);
-  assert.match(resumo, /Total: R\$ 346,00/);
-  assert.match(resumo, /Sinal \(50%\) por PIX: R\$ 173,00/);
+  assert.match(resumo, /Total: R\$\s346,00/);
+  assert.match(resumo, /Sinal \(50%\) por PIX: R\$\s173,00/);
 });
 
 test("formatação de dinheiro e datas", () => {
-  assert.equal(Motor.formatarReais(1234.5), "R$ 1.234,50");
-  assert.equal(Motor.formatarReais(0.3), "R$ 0,30");
+  assert.equal(Motor.formatarReais(1234.5), "R$ 1.234,50");
+  assert.equal(Motor.formatarReais(0.3), "R$ 0,30");
   assert.equal(Motor.formatarData("2026-12-12"), "sáb, 12/12");
   assert.equal(Motor.formatarKg(1.5), "1,5 kg");
 });

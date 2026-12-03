@@ -565,6 +565,161 @@ section {
   color: var(--caramelo);
 }
 
+/* Fase 6: hero com a demo ao lado */
+@media (min-width: 901px) {
+  #hero {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 48px;
+    align-items: center;
+    text-align: left;
+    max-width: 1100px;
+  }
+
+  #hero h1,
+  .hero-sub {
+    margin-left: 0;
+  }
+
+  .hero-botoes {
+    justify-content: flex-start;
+  }
+}
+
+/* Fase 6: chat da demo */
+.demo {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 380px;
+  margin: 40px auto 0;
+  background: #F4ECE4;
+  border: 10px solid var(--chocolate);
+  border-radius: 32px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 20px 40px rgba(59, 36, 22, 0.18);
+  scroll-margin-top: 90px;
+}
+
+@media (min-width: 901px) {
+  .demo {
+    margin: 0;
+  }
+}
+
+.demo-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--chocolate);
+  color: var(--creme);
+  line-height: 1.25;
+}
+
+.demo-topo small {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.demo-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--creme);
+  font-size: 1.3rem;
+}
+
+.demo-mensagens {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 340px;
+  overflow-y: auto;
+  padding: 14px 12px;
+}
+
+.demo-mensagens .bolha {
+  white-space: pre-line; /* respeita as quebras de linha do resumo */
+  font-size: 0.88rem;
+}
+
+/* Três pontinhos de "digitando..." */
+.digitando {
+  display: flex;
+  gap: 4px;
+}
+
+.digitando span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #B9A391;
+  animation: piscar 1s infinite ease-in-out;
+}
+
+.digitando span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.digitando span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.demo-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px 4px;
+  min-height: 46px;
+  border-top: 1px solid #E5D5C5;
+  background: white;
+}
+
+.demo-opcao {
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--caramelo);
+  background: white;
+  color: var(--chocolate);
+  cursor: pointer;
+}
+
+.demo-opcao:hover,
+.demo-opcao.sugerida {
+  background: var(--caramelo);
+  color: white;
+}
+
+.demo-humano {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 8px 12px 12px;
+  border: 0;
+  background: white;
+  color: #7A5A44;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.demo-aviso {
+  padding: 16px;
+  margin: 0;
+}
+
 /* Fase 4: animações.
    Keyframes descrevem o movimento do começo ao fim. A classe .revelar só é posta pelo
    js/scroll.js (e nunca com "reduzir movimento"), então sem JavaScript tudo aparece normal. */

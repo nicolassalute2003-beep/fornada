@@ -1,0 +1,115 @@
+// Chat da demo no hero. A interface fica aqui; quem decide o que a atendente responde é o
+// motor (js/motor.js), com o cardápio fictício de js/cardapio.js.
+(function () {
+  const caixa = document.querySelector("#demo");
+  if (!caixa || typeof Motor === "undefined" || typeof CARDAPIO === "undefined") return;
+
+  const areaMensagens = caixa.querySelector(".demo-mensagens");
+  const areaOpcoes = caixa.querySelector(".demo-opcoes");
+  const botaoHumano = caixa.querySelector(".demo-humano");
+  const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- Cenário da demo ----------
+
+  // Data de hoje no fuso de quem está vendo, no formato "AAAA-MM-DD".
+  function hojeIso() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  // Agenda de exemplo: o primeiro sábado da lista está lotado e o primeiro dia aberto já tem 4 bolos.
+  // Assim quem testa pode ver a atendente recusando um dia cheio e sugerindo outro.
+  function agendaExemplo(hoje) {
+    const ocupacao = {};
+    const dias = Motor.proximosDias({ cardapio: CARDAPIO, hoje: hoje, ocupacao: {} }, 6)
+      .filter(function (d) { return !d.fechado; });
+    const sabado = dias.find(function (d) { return Motor.diaDaSemana(d.data) === 6; });
+    const lotado = sabado || dias[dias.length - 1];
+    ocupacao[lotado.data] = CARDAPIO.limiteBolosPorDia;
+    if (dias[0].data !== lotado.data) ocupacao[dias[0].data] = 4;
+    return ocupacao;
+  }
+
+  const hoje = hojeIso();
+  const contextoInicial = { cardapio: CARDAPIO, hoje: hoje, ocupacao: agendaExemplo(hoje) };
+
+  // ---------- Desenho das mensagens ----------
+
+  // Protege o texto (nada vira HTML) e depois troca *negrito* do WhatsApp por <strong>.
+  function formatar(texto) {
+    const seguro = texto.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return seguro.replace(/\*([^*\n]+)\*/g, "<strong>$1</strong>");
+  }
+
+  function adicionarBolha(texto, quem) {
+    const bolha = document.createElement("p");
+    bolha.className = "bolha " + quem;
+    bolha.innerHTML = formatar(texto);
+    areaMensagens.appendChild(bolha);
+    // Rola só a caixa da conversa (não a página) até a última mensagem.
+    areaMensagens.scrollTop = areaMensagens.scrollHeight;
+    return bolha;
+  }
+
+  function mostrarDigitando() {
+    const aviso = document.createElement("p");
+    aviso.className = "bolha atendente digitando";
+    aviso.setAttribute("aria-label", "A atendente está digitando");
+    aviso.innerHTML = "<span></span><span></span><span></span>";
+    areaMensagens.appendChild(aviso);
+    areaMensagens.scrollTop = areaMensagens.scrollHeight;
+    return aviso;
+  }
+
+  function esperar(ms) {
+    return new Promise(function (resolver) { setTimeout(resolver, reduzirMovimento ? 0 : ms); });
+  }
+
+  // ---------- Conversa ----------
+
+  let passoAtual = null;
+  let ocupado = false; // evita dois cliques enquanto a atendente "digita"
+
+  function desenharOpcoes(opcoes) {
+    areaOpcoes.innerHTML = "";
+    opcoes.forEach(function (opcao, i) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "demo-opcao";
+      // Sugestão de data (primeiro botão depois de uma recusa) ganha destaque.
+      if (i === 0 && /^Sim, /.test(opcao.rotulo)) botao.classList.add("sugerida");
+      botao.textContent = opcao.rotulo;
+      botao.addEventListener("click", function () { responder(opcao); });
+      areaOpcoes.appendChild(botao);
+    });
+    botaoHumano.hidden = passoAtual.estado.etapa === "confirmado";
+  }
+
+  // Mostra as mensagens da atendente uma por vez, com "digitando..." entre elas.
+  async function falar(passo) {
+    ocupado = true;
+    areaOpcoes.innerHTML = "";
+    for (const texto of passo.mensagens) {
+      const aviso = mostrarDigitando();
+      await esperar(Math.min(1100, 350 + texto.length * 6));
+      aviso.remove();
+      adicionarBolha(texto, "atendente");
+    }
+    passoAtual = passo;
+    desenharOpcoes(passo.opcoes);
+    ocupado = false;
+  }
+
+  function responder(opcao) {
+    if (ocupado) return;
+    if (opcao.valor === "recomecar") areaMensagens.innerHTML = "";
+    else adicionarBolha(opcao.rotulo, "cliente");
+    falar(Motor.proximoPasso(passoAtual.estado, opcao.valor));
+  }
+
+  botaoHumano.addEventListener("click", function () {
+    responder({ rotulo: "Quero falar com uma pessoa", valor: "humano" });
+  });
+
+  falar(Motor.iniciarConversa(contextoInicial));
+})();

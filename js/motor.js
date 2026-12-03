@@ -46,12 +46,13 @@
     return Math.round(reais * 100);
   }
 
-  // 1234.5 -> "R$ 1.234,50"
+  // 1234.5 -> "R$ 1.234,50". O espaço depois de R$ é "não separável" ( ):
+  // assim o valor nunca quebra em duas linhas.
   function formatarReais(reais) {
     const centavos = emCentavos(reais);
     const inteiro = Math.floor(Math.abs(centavos) / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     const resto = String(Math.abs(centavos) % 100).padStart(2, "0");
-    return (centavos < 0 ? "-" : "") + "R$ " + inteiro + "," + resto;
+    return (centavos < 0 ? "-" : "") + "R$ " + inteiro + "," + resto;
   }
 
   // 1.5 -> "1,5 kg"
