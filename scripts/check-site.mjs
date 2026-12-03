@@ -23,7 +23,7 @@ const classes = [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split
 const contar = (nome) => classes.filter((c) => c === nome).length;
 
 // 1) As seções obrigatórias
-for (const id of ["hero", "painel", "tudo", "antes-depois", "faq", "cta-final", "lista-espera"]) {
+for (const id of ["hero", "painel", "tudo", "diferencial", "faq", "cta-final", "lista-espera"]) {
   conferir(new RegExp('id="' + id + '"').test(html), 'seção id="' + id + '"');
 }
 
@@ -63,6 +63,21 @@ conferir(modulos.length === 4 && modulos.every((m) => /class="icone"[^>]*><svg/.
   'cada parte tem ícone SVG e o selo "Em breve"');
 conferir(/"fin fin ate"\s*"fin fin mot"/.test(css), "Financeiro é o maior cartão (2 colunas × 2 linhas no computador)");
 conferir(!/como-funciona|class="(celular|tela|passo)\b/.test(html), "sem o celular fixo que troca de tela na rolagem");
+
+// 3c) Diferencial: as contas do exemplo fecham (preço − taxa − custo = lucro) e o iFood fatura mais e lucra menos
+const dif = (html.match(/<section id="diferencial">[\s\S]*?<\/section>/) || [""])[0];
+const reais = (t) => Math.round(parseFloat(t.replace(/\./g, "").replace(",", ".")) * 100);
+const cartoesCanal = dif.split('<article class="canal-cartao">').slice(1).map((c) => {
+  const v = [...c.matchAll(/R\$(?:&nbsp;|\s)([\d.]+,\d{2})/g)].map((m) => reais(m[1]));
+  // ordem no HTML: preço no título, faturamento, lucro, taxa, custo
+  return { preco: v[0], fat: v[1], lucro: v[2], taxa: v[3], custo: v[4] };
+});
+conferir(cartoesCanal.length === 2 && cartoesCanal.every((c) => c.preco === c.fat && c.fat - c.taxa - c.custo === c.lucro),
+  "diferencial: preço − taxa − custo = lucro nos dois canais", JSON.stringify(cartoesCanal));
+conferir(cartoesCanal.length === 2 && cartoesCanal[0].fat > cartoesCanal[1].fat && cartoesCanal[0].lucro < cartoesCanal[1].lucro,
+  "diferencial: iFood fatura mais e lucra menos que o balcão");
+conferir(/data-exemplo/.test(dif) && !/\b(Saipos|Anota ?Aí|Consumer|Goomer|Bling|ContaAzul|Conta Azul)\b/i.test(html),
+  "diferencial marcado como exemplo e sem nome de concorrente");
 
 // 4) IntersectionObserver em js/scroll.js
 conferir(/new IntersectionObserver\(/.test(ler("js/scroll.js")), "IntersectionObserver em js/scroll.js");

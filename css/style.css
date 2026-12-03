@@ -1220,49 +1220,131 @@ section {
 }
 
 /* ==========================================================================
-   Antes × depois
+   Diferencial: faturamento × lucro (o mesmo bolo no iFood e no balcão)
    ========================================================================== */
-.comparacao {
+.diferencial {
+  margin-top: var(--esp-6);
+}
+
+.diferencial-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--esp-2) var(--esp-4);
+  margin: 0 0 var(--esp-4);
+  font-weight: 700;
+}
+
+.canais-lado {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--esp-5);
-  margin-top: var(--esp-5);
+  gap: var(--esp-4);
 }
 
-.coluna {
-  border-radius: var(--raio-m);
-  padding: var(--esp-2) var(--esp-6) var(--esp-5);
+@media (min-width: 720px) {
+  .canais-lado {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
-.coluna h3 {
-  font-size: var(--fs-lg);
-}
-
-.coluna li {
-  margin-bottom: var(--esp-2);
-  padding-left: var(--esp-1);
-}
-
-.antes {
-  background: #F3E6DA;
-}
-
-.depois {
+.canal-cartao {
+  padding: var(--esp-5);
   background: var(--branco);
-  border: 2px solid var(--chocolate);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-m);
   box-shadow: var(--sombra-1);
 }
 
-.antes li::marker {
-  content: "✗  ";
-  color: #A8432D;
-  font-weight: 700;
+.canal-cartao h3 {
+  margin: 0 0 var(--esp-4);
+  font-size: var(--fs-lg);
 }
 
-.depois li::marker {
-  content: "✓  ";
-  color: var(--chocolate);
-  font-weight: 700;
+/* Duas barras por canal: faturamento (clara) e lucro (verde). Largura = valor ÷ R$ 95,00, o maior faturamento */
+.par-barras {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0 0 var(--esp-4);
+}
+
+.par-barras > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px var(--esp-3);
+}
+
+.par-barras .rotulo {
+  font-size: var(--fs-xs);
+  color: var(--texto-suave);
+}
+
+.par-barras strong {
+  font-weight: 800;
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.par-barras .trilho {
+  grid-column: 1 / -1;
+  height: 14px;
+  border-radius: var(--raio-pilula);
+  background: #F1E6DA;
+  overflow: hidden;
+}
+
+.par-barras .trilho span {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: inherit;
+}
+
+.barra-faturamento { background: #8C6A55; } /* 4:1 no trilho (partes de gráfico pedem 3:1) */
+.barra-lucro { background: #2E6B3A; }
+
+.par-barras .lucro strong {
+  color: #2E6B3A;
+}
+
+/* A conta por trás do lucro, em letra menor */
+.conta-canal {
+  margin: 0;
+  padding: var(--esp-3) 0 0;
+  border-top: 1px dashed #D9C3AE;
+  list-style: none;
+  font-size: var(--fs-xs);
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.conta-canal li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: 2px 0;
+}
+
+/* Conclusão: a frase que resume a diferença, no cartão chocolate */
+.conclusao {
+  margin: var(--esp-4) 0 0;
+  padding: var(--esp-5);
+  border-radius: var(--raio-m);
+  background: var(--chocolate);
+  color: var(--creme);
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.conclusao strong {
+  color: #9ED3A8; /* verde claro, 8,4:1 no chocolate */
+}
+
+.conclusao small {
+  display: block;
+  margin-top: var(--esp-2);
+  font-size: var(--fs-xs);
+  color: #EAD9C8;
 }
 
 /* Hero com a demo ao lado (computador) */
@@ -1845,14 +1927,6 @@ footer a {
 
   .hero-botoes .botao {
     width: 100%;
-  }
-
-  .comparacao {
-    grid-template-columns: 1fr;
-  }
-
-  .coluna {
-    padding: var(--esp-2) var(--esp-5) var(--esp-4);
   }
 
   #cta-final {

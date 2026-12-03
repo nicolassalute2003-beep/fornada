@@ -10,7 +10,7 @@
   // ---------- 1) Entradas ao rolar ----------
   if (!reduzirMovimento && temObservador) {
     const alvos = document.querySelectorAll(
-      "main section > h2, main section > .intro, .coluna, .modulo, #faq details, #cta-final, .lista-form"
+      "main section > h2, main section > .intro, .canal-cartao, .modulo, #faq details, #cta-final, .lista-form"
     );
 
     // Avisa quando pelo menos 15% do bloco entrou na tela.
@@ -24,9 +24,9 @@
     }, { threshold: 0.15 });
 
     alvos.forEach(function (alvo) {
-      // Em grupos (cartões, colunas, dúvidas), cada item entra um pouquinho depois do anterior.
+      // Em grupos (cartões, canais lado a lado, dúvidas), cada item entra um pouquinho depois do anterior.
       const pai = alvo.parentElement;
-      if (pai.matches(".modulos, .comparacao, #faq")) {
+      if (pai.matches(".modulos, .canais-lado, #faq")) {
         const irmaos = Array.prototype.filter.call(pai.children, function (el) {
           return el.tagName === alvo.tagName;
         });

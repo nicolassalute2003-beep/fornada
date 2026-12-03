@@ -15,7 +15,8 @@ Este repositório é a **fase 1**: uma landing page estática com uma **demo de 
 - Topo com o lucro real como destaque e uma prévia do painel financeiro (lucro de uma venda no iFood, no PIX e no balcão, com números de exemplo).
 - Painel do app com 4 abas (Financeiro, Encomendas e estoque, Atendimento com a demo da conversa, Motoboys), que funcionam por toque e pelo teclado (setas, Home, End).
 - "Tudo em um só lugar": as 4 partes em cartões (o Financeiro é o maior), com o Administrativo detalhado nos 6 itens.
-- Antes × depois, dúvidas, convite final e formulário da lista de espera. A página não mostra preço nem plano: só a oferta da lista ("usa antes de todo mundo e ganha o primeiro mês grátis").
+- "Faturar não é lucrar": o mesmo bolo no iFood e no balcão, com faturamento e lucro lado a lado (números de exemplo).
+- Dúvidas, convite final e formulário da lista de espera. A página não mostra preço nem plano: só a oferta da lista ("usa antes de todo mundo e ganha o primeiro mês grátis").
 - Animações de entrada ao rolar, todas desligadas quando o sistema está com "reduzir movimento".
 
 ## Acessibilidade e qualidade
