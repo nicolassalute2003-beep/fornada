@@ -31,7 +31,6 @@ js/demo.js            interface do chat da demo
 js/lista.js           formulário da lista de espera
 tests/motor.test.js   testes do motor
 scripts/check-site.mjs verificação estática da página
-docs/                 spec e pesquisas que embasam o produto
 ```
 
 ## Como rodar
