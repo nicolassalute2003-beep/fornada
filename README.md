@@ -84,7 +84,16 @@ Para testar no computador:
 node servidor/iniciar.mjs
 ```
 
-Depois abra http://localhost:8080, crie uma conta e use o botão "Simular pagamento (teste)". Segredos e banco vêm de variáveis de ambiente (veja o começo de `servidor/iniciar.mjs`); o banco fica em `servidor/dados/`, fora do Git.
+Depois abra http://localhost:8080, crie uma conta e use o botão "Simular pagamento (teste)". O banco fica em `servidor/dados/`, fora do Git.
+
+**PIX de verdade (Asaas, começando pelo sandbox):** toda cobrança passa pela função única `criarCobrancaPix(valor, pedido)` (`servidor/pix/cobranca.mjs`). Quem decide o provedor é a linha `PIX_PROVEDOR` do arquivo `.env`:
+
+1. Copie `.env.exemplo` com o nome `.env` (fica fora do Git).
+2. Crie a conta no sandbox do Asaas, gere a chave de API e cadastre uma chave PIX.
+3. No `.env`, preencha `PIX_PROVEDOR=asaas`, `ASAAS_API_KEY`, `ASAAS_CHAVE_PIX` e invente um `ASAAS_WEBHOOK_TOKEN`.
+4. Rode `node servidor/iniciar.mjs`. Sem alguma chave, ele para e diz qual falta.
+
+Para trocar pelo Mercado Pago depois, basta escrever `servidor/pix/mercadopago.mjs` (as notas estão no arquivo) e mudar `PIX_PROVEDOR`. O adaptador do Asaas foi escrito pela documentação e testado com respostas simuladas; o primeiro teste no sandbox de verdade ainda falta (os pontos a conferir estão marcados com CONFERIR no código).
 
 ## Como rodar
 

@@ -9,3 +9,8 @@ app/amostras-reais/
 # Banco do servidor (dados das lojas): nunca no repositório
 servidor/dados/
 *.db
+
+# Chaves de API e segredos do servidor: nunca no repositório (o modelo é o .env.exemplo)
+.env
+.env.*
+!.env.exemplo

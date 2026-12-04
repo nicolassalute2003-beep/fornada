@@ -1,6 +1,7 @@
 // Fase 4: encomenda com sinal por PIX. Funções que recebem o banco (db) e o provedor, sem nada de HTTP,
 // para os testes chamarem direto.
 import { linkWame, textoLembreteSinal, normalizarTelefone, dataBr } from "./lembrete.mjs";
+import { criarCobrancaPix } from "./pix/cobranca.mjs";
 
 const BASE = 10000;
 const HORA = 60 * 60 * 1000;
@@ -32,9 +33,9 @@ export async function criarEncomenda(db, provedor, lojaId, entrada, agora = Date
     .run(lojaId, d.descricao, d.retirada, d.total, d.pct, sinal, d.prazo, d.telefone,
       d.aceite ? agora : null, d.aceite ? "painel: dono marcou que a cliente aceitou" : null, agora);
   const id = Number(r.lastInsertRowid);
-  const cobranca = await provedor.criarCobranca({ valor: sinal, referencia: "enc" + id, descricao: "Sinal da encomenda " + id });
+  const cobranca = await criarCobrancaPix(sinal, { id, descricao: d.descricao }, provedor);
   db.prepare(`INSERT INTO cobrancas (encomenda_id, provedor, id_provedor, valor, copia_e_cola, qr_imagem, criado_em)
-    VALUES (?, ?, ?, ?, ?, ?, ?)`).run(id, provedor.nome, cobranca.idProvedor, sinal, cobranca.copiaECola, cobranca.qrImagem || null, agora);
+    VALUES (?, ?, ?, ?, ?, ?, ?)`).run(id, cobranca.provedor, cobranca.idProvedor, sinal, cobranca.copiaECola, cobranca.qrImagem || null, agora);
   return { ok: true, encomenda: buscarEncomenda(db, lojaId, id) };
 }
 
