@@ -276,17 +276,26 @@
           <h3>Financeiro: o lucro real</h3>
           <p>Quanto sobra de cada venda e de cada produto, depois da taxa do iFood (cerca de 26%), do PIX, da maquininha
             e do custo de produção.</p>
-          <!-- Barra empilhada: a venda dividida em taxa, custo e lucro (larguras = % do preço) -->
+          <!-- Barras empilhadas: a mesma venda no iFood e no PIX, dividida em taxa, custo e lucro (larguras = % do preço) -->
           <div class="fin-exemplo" data-exemplo>
-            <p class="fin-exemplo-topo"><span>Bolo de pote no iFood · R$&nbsp;18,00</span>
+            <p class="fin-exemplo-topo"><span>Bolo de pote a R$&nbsp;18,00</span>
               <span class="etiqueta-exemplo">Exemplo ilustrativo</span></p>
-            <div class="barra-empilhada" aria-hidden="true">
-              <span class="b-taxa" style="--p: 26%"></span><span class="b-custo" style="--p: 40%"></span><span class="b-lucro" style="--p: 34%"></span>
+            <div class="fin-linha">
+              <p class="fin-canal"><span>No iFood</span><span>taxa R$&nbsp;4,68 · custo R$&nbsp;7,20 · <strong>lucro R$&nbsp;6,12</strong></span></p>
+              <div class="barra-empilhada" aria-hidden="true">
+                <span class="b-taxa" style="--p: 26%"></span><span class="b-custo" style="--p: 40%"></span><span class="b-lucro" style="--p: 34%"></span>
+              </div>
             </div>
-            <ul class="legenda">
-              <li><span class="b-taxa" aria-hidden="true"></span>Taxa do iFood R$&nbsp;4,68</li>
-              <li><span class="b-custo" aria-hidden="true"></span>Custo R$&nbsp;7,20</li>
-              <li><span class="b-lucro" aria-hidden="true"></span>Lucro real R$&nbsp;6,12</li>
+            <div class="fin-linha">
+              <p class="fin-canal"><span>No PIX</span><span>sem taxa · custo R$&nbsp;7,20 · <strong>lucro R$&nbsp;10,80</strong></span></p>
+              <div class="barra-empilhada" aria-hidden="true">
+                <span class="b-custo" style="--p: 40%"></span><span class="b-lucro" style="--p: 60%"></span>
+              </div>
+            </div>
+            <ul class="legenda" aria-hidden="true">
+              <li><span class="b-taxa"></span>Taxa do canal</li>
+              <li><span class="b-custo"></span>Custo de produção</li>
+              <li><span class="b-lucro"></span>Lucro real</li>
             </ul>
           </div>
           <ul class="modulo-lista">
@@ -383,8 +392,12 @@
     </section>
 
     <section id="faq">
-      <p class="sobretitulo">Antes de entrar</p>
-      <h2>Dúvidas <span class="destaque">frequentes</span></h2>
+      <div class="secao-cabeca">
+        <p class="sobretitulo">Antes de entrar</p>
+        <h2>Dúvidas <span class="destaque">frequentes</span></h2>
+        <p class="intro">Respostas curtas sobre o que a <span data-config="produto">Fornada</span> vai fazer e o que ainda não faz.</p>
+      </div>
+      <div class="secao-corpo">
       <details>
         <summary>Como o app vai calcular o lucro de cada venda?</summary>
         <p>Ele vai juntar as vendas do iFood com as do PIX, da maquininha e do dinheiro, descontar a taxa de cada canal
@@ -426,6 +439,7 @@
           (a lei de proteção de dados). Na lista de espera guardamos só nome, WhatsApp, cidade e o que você mais quer
           resolver, para avisar do lançamento.</p>
       </details>
+      </div>
     </section>
 
     <section id="cta-final">
@@ -459,10 +473,12 @@
     </section>
 
     <section id="lista-espera">
-      <p class="sobretitulo">Use antes de todo mundo</p>
-      <h2>Lista de <span class="destaque">espera</span></h2>
-      <p class="intro">Deixe seu contato e avisamos quando a <span data-config="produto">Fornada</span> abrir.
-        <strong data-config="oferta">Quem entrar na lista usa antes de todo mundo e ganha o primeiro mês grátis.</strong></p>
+      <div class="secao-cabeca">
+        <p class="sobretitulo">Use antes de todo mundo</p>
+        <h2>Lista de <span class="destaque">espera</span></h2>
+        <p class="intro">Deixe seu contato e avisamos quando a <span data-config="produto">Fornada</span> abrir.
+          <strong data-config="oferta">Quem entrar na lista usa antes de todo mundo e ganha o primeiro mês grátis.</strong></p>
+      </div>
       <form class="lista-form" novalidate>
         <p class="form-pendente" hidden>As inscrições abrem em poucos dias. Você já pode testar a demo lá em cima.</p>
         <div class="campo">

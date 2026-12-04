@@ -2273,3 +2273,59 @@ body {
     opacity: 1;
   }
 }
+/* ==========================================================================
+   Revisão de layout (04/12/2026)
+   ========================================================================== */
+
+/* Financeiro: duas linhas (iFood e PIX), cada uma com o nome do canal, os valores e a barra */
+.fin-linha + .fin-linha {
+  margin-top: var(--esp-4);
+}
+
+.fin-canal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px var(--esp-3);
+  margin: 0 0 var(--esp-2);
+  font-size: var(--fs-sm);
+  color: #E6D3C2; /* 8,3:1 no quadro */
+  font-variant-numeric: tabular-nums;
+}
+
+.fin-canal > span:first-child {
+  font-weight: 700;
+  color: var(--creme);
+}
+
+.fin-canal strong {
+  color: #9ED3A8; /* 7,1:1 no quadro */
+}
+
+/* Dúvidas e lista de espera no computador: título à esquerda (parado enquanto rola), conteúdo à direita */
+@media (min-width: 1000px) {
+  #faq,
+  #lista-espera {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+    gap: var(--esp-8);
+    align-items: start;
+  }
+
+  .secao-cabeca {
+    position: sticky;
+    top: 112px;
+  }
+
+  .secao-cabeca .intro {
+    margin-bottom: 0;
+  }
+
+  #faq details {
+    max-width: none;
+  }
+
+  .lista-form {
+    max-width: none;
+  }
+}
