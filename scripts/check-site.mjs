@@ -120,6 +120,13 @@ function semBlocos(texto, inicio) {
 const cssForaMovimento = semBlocos(semBlocos(css.replace(/\/\*[\s\S]*?\*\//g, ""), /@media\s*\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)/), /@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/);
 const animadasFora = cssForaMovimento.match(/(animation|transition)\s*:[^;]+/g) || [];
 conferir(animadasFora.length === 0, "animações só dentro de prefers-reduced-motion: no-preference", animadasFora.join(" | "));
+// O título principal aparece já na primeira pintura (é o LCP): nenhuma animação nele nem no bloco do topo.
+// Só a faixa do marca-texto (.destaque::after, atrás das letras) pode animar.
+const regrasCss = [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), corpo: m[2] }));
+const animamTopo = regrasCss.filter((r) => /(#hero h1|\.hero-texto|^h1)(?![\w-])(?!.*::after)/.test(r.sel) && /animation\s*:/.test(r.corpo));
+conferir(animamTopo.length === 0, "título do topo sem animação de entrada (efeito só na faixa atrás das letras)", animamTopo.map((r) => r.sel).join(", "));
+conferir(/<h1>[^<]*<span class="destaque">[^<]+<\/span>[^<]*<\/h1>/.test(html), 'marca-texto ("destaque") no título principal');
+
 const tagsScript = html.match(/<script\b[^>]*\bsrc=[^>]*>/g) || [];
 conferir(tagsScript.length > 0 && tagsScript.every((t) => /\bdefer\b/.test(t)), "todo <script src> com defer (não segura a primeira pintura)",
   tagsScript.filter((t) => !/\bdefer\b/.test(t)).join(" "));

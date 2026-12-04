@@ -242,6 +242,122 @@ h2 {
   margin: 0 0 var(--esp-3);
 }
 
+/* Quebra de linha equilibrada nos títulos: evita uma palavra sozinha na última linha */
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+#hero h1 {
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   Efeitos nas letras
+   ========================================================================== */
+
+/* Sobretítulo: rótulo pequeno, em maiúsculas espaçadas, acima do título da seção */
+.sobretitulo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  margin: 0 0 var(--esp-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pessego-texto); /* 7,4:1 no creme */
+}
+
+/* Fio fino antes do sobretítulo, como em revista */
+.sobretitulo::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+/* Marca-texto: uma faixa caramelo-claro atrás da palavra-chave. As letras aparecem já na
+   primeira pintura; só a faixa (::after, atrás do texto) é animada. */
+.destaque {
+  position: relative;
+  z-index: 0;
+  white-space: nowrap;
+}
+
+.destaque::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.1em;
+  right: -0.1em;
+  bottom: 0.06em;
+  height: 0.42em;
+  border-radius: 0.2em 0.35em 0.25em 0.4em; /* bordas irregulares, como pincel */
+  background: #F5C48F;                    /* texto chocolate por cima: 9,1:1 */
+  transform: skewX(-8deg);
+}
+
+/* No convite final (fundo chocolate), a faixa vira um sublinhado grosso caramelo */
+#cta-final .destaque::after {
+  height: 0.14em;
+  bottom: -0.04em;
+  background: #E8963F;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A faixa "se pinta" da esquerda para a direita (scaleX de 0 a 1) */
+  @keyframes pincelar {
+    from { transform: skewX(-8deg) scaleX(0); }
+    to   { transform: skewX(-8deg) scaleX(1); }
+  }
+
+  .destaque::after {
+    transform-origin: left center;
+    animation: pincelar 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both;
+  }
+
+  /* Títulos que entram ao rolar: a faixa espera o título aparecer para se pintar */
+  .revelar:not(.visivel) .destaque::after {
+    animation: none;
+    transform: skewX(-8deg) scaleX(0);
+  }
+
+  .revelar.visivel .destaque::after {
+    animation-delay: 0.45s;
+  }
+
+  /* Barras dos gráficos crescem da esquerda */
+  @keyframes crescer {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  .canal-barra span,
+  .barra-empilhada,
+  .par-barras .trilho span {
+    transform-origin: left center;
+    animation: crescer 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+  }
+
+  .revelar:not(.visivel) .barra-empilhada,
+  .revelar:not(.visivel) .trilho span {
+    animation: none;
+    transform: scaleX(0);
+  }
+
+  /* Bolinha do selo "Em desenvolvimento" pulsa devagar */
+  @keyframes pulsar {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.6); opacity: 0.45; }
+  }
+
+  .ponto {
+    animation: pulsar 2.4s ease-in-out infinite;
+  }
+}
+
 .rotulo {
   text-transform: uppercase;
   letter-spacing: 0.08em;
