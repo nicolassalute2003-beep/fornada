@@ -14,9 +14,14 @@
     41, 42, 43, 44, 45, 46, 47, 48, 49, 51, 53, 54, 55, 61, 62, 63, 64, 65, 66, 67, 68, 69,
     71, 73, 74, 75, 77, 79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99];
 
-  // Sem endereço de envio configurado: avisa logo no topo do formulário, antes de a pessoa preencher.
-  // Sem endereço de envio no config, o formulário avisa logo de cara que as inscrições ainda não abriram.
-  if (!CONFIG.listaEsperaEndpoint) form.querySelector(".form-pendente").hidden = false;
+  // O endereço só vale se for do Formspree com um código de verdade (letras e números) no fim.
+  // "https://formspree.io/f/SEU_ID" ou vazio = ainda não configurado. Lido na hora, para valer a troca no config.
+  function enderecoPronto() {
+    return /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(CONFIG.listaEsperaEndpoint || "");
+  }
+
+  // Sem endereço pronto, o formulário avisa logo de cara que as inscrições ainda não abriram.
+  if (!enderecoPronto()) form.querySelector(".form-pendente").hidden = false;
 
   // ---------- WhatsApp ----------
 
@@ -99,7 +104,7 @@
 
     if (dados._gotcha) return; // robô preencheu o campo-armadilha: ignora em silêncio
 
-    if (!CONFIG.listaEsperaEndpoint) {
+    if (!enderecoPronto()) {
       avisar("Obrigado! As inscrições ainda não abriram. Volte em alguns dias para se inscrever.", "erro");
       return;
     }

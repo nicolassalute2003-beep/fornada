@@ -336,11 +336,18 @@ conferir(caminhos404.every((c) => fs.existsSync(path.join(raiz, c.replace(/^\/fo
   "arquivos citados na 404 existem");
 conferir(!/<script/.test(pagina404) && /href="\/fornada\/"/.test(pagina404), "404 sem scripts e com link para a página principal");
 
+// Formulário pronto para o Formspree: campo-armadilha _gotcha escondido e caixinha da LGPD desmarcada
+const formLista = (html.match(/<form[^>]*id="form-lista"[\s\S]*?<\/form>|<form[\s\S]*?name="_gotcha"[\s\S]*?<\/form>/) || [""])[0];
+conferir(/<input type="text" name="_gotcha"[^>]*tabindex="-1"[^>]*aria-hidden="true"/.test(formLista), "lista: campo invisível _gotcha contra robôs");
+const caixaLgpd = (formLista.match(/<input type="checkbox" name="consentimento"[^>]*>/) || [""])[0];
+conferir(caixaLgpd && !/\bchecked\b/.test(caixaLgpd), "lista: caixinha de consentimento da LGPD começa desmarcada");
+conferir(/function enderecoPronto\(\)[\s\S]*formspree\\\.io\\\/f\\\/\[A-Za-z0-9\]\+\$/.test(ler("js/lista.js")), "lista.js só envia com código real do Formspree (SEU_ID não envia)");
+
 // Aviso (não reprova): endereço da lista de espera
 const endpoint = (config.match(/listaEsperaEndpoint:\s*"([^"]*)"/) || [])[1];
-console.log(endpoint
+console.log(/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint || "")
   ? "INFO    lista de espera envia para " + endpoint
-  : "AVISO   listaEsperaEndpoint vazio em js/config.js: o formulário está pronto, mas ainda não envia");
+  : "AVISO   lista de espera ainda sem código do Formspree (" + (endpoint || "vazio") + "): troque SEU_ID em js/config.js");
 
 console.log(falhas === 0 ? "\nTudo certo: nenhuma verificação falhou." : "\n" + falhas + " verificação(ões) falharam.");
 process.exit(falhas === 0 ? 0 : 1);

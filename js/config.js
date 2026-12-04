@@ -12,9 +12,11 @@ const CONFIG = {
   //   instagram: "fornada.app" (sem @)
   contato: { email: "", whatsapp: "", instagram: "" },
 
-  // Endereço que recebe a lista de espera (ex.: "https://formspree.io/f/abcdwxyz").
-  // Vazio = formulário pronto, mas sem envio: a página avisa que o envio ainda não está ligado.
-  listaEsperaEndpoint: "",
+  // Endereço que recebe a lista de espera, no Formspree.
+  // COMO TROCAR: crie o formulário em formspree.io, copie o código que aparece no fim do endereço
+  // (ex.: em https://formspree.io/f/xyzabcde o código é "xyzabcde") e ponha no lugar de SEU_ID.
+  // Enquanto estiver SEU_ID (ou vazio), o formulário não envia nada e avisa que as inscrições ainda não abriram.
+  listaEsperaEndpoint: "https://formspree.io/f/SEU_ID",
 
   // Oferta para quem entra na lista. Aparece perto do botão do topo, no convite final e no formulário
   // (todo elemento com data-config="oferta").
