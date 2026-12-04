@@ -143,6 +143,14 @@ conferir(!/href="[^"]*app\//.test(html), "landing sem link para o app (decisão:
 const scriptsApp = [...appHtml.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]);
 conferir(scriptsApp.length > 0 && scriptsApp.every((s) => fs.existsSync(path.join(raiz, "app", s))), "scripts do app existem", scriptsApp.join(", "));
 conferir(/Versão de teste/.test(appHtml) && /estimados/.test(appHtml), 'app avisa que é versão de teste e que as taxas são estimadas');
+// Fechamento do dia (fase 2): mesma regra de esconder do Google, scripts existentes e iFood "estimado"/"conferido"
+const fechHtml = ler("app/fechamento.html");
+conferir(/<meta name="robots" content="noindex, nofollow">/.test(fechHtml), "app/fechamento.html fora do Google (noindex)");
+const scriptsFech = [...fechHtml.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]);
+conferir(scriptsFech.length > 0 && scriptsFech.every((s) => fs.existsSync(path.join(raiz, "app", s))), "scripts do fechamento existem", scriptsFech.join(", "));
+conferir(/estimado/.test(ler("app/js/tela-fechamento.js")) && /conferido/.test(ler("app/js/tela-fechamento.js")), "fechamento mostra iFood estimado e conferido");
+conferir(!fs.existsSync(path.join(raiz, "app", "amostras-reais")) || /amostras-reais/.test(ler(".gitignore")), "amostras reais fora do repositório (.gitignore)");
+conferir(!/(Z-API|api\.ifood|stone\.com\.br\/api|cielo.*api)/i.test(ler("app/js/tela-fechamento.js") + ler("app/js/fechamento.js")), "fechamento sem API do iFood, Stone ou Cielo");
 // 3b3) Honestidade: a página diz que o app ainda não existe e que os números são exemplos
 conferir(/class="rodape-aviso"[^>]*>[\s\S]*?ainda não está disponível[\s\S]*?exemplos ilustrativos/.test(html),
   "rodapé avisa que o app não está disponível e que os números são exemplos");

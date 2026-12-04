@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- App em construção: fora do Google e sem link na landing até ficar pronto (decisão do Nicolas, 04/12/2026) -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fornada · Fechamento do dia (versão de teste)</title>
+  <meta name="description" content="Versão de teste do app da Fornada: fechamento do dia com as taxas de cada canal.">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="fechamento.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3B2416"/><path d="M7 20c0-6 4-10 9-10s9 4 9 10v1a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="#E8963F"/><path d="M12 14l2 3M16 13l2 3.5M20 14l2 3" stroke="#3B2416" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Fornada
+    </a>
+    <p class="selo-teste">Versão de teste</p>
+  </header>
+  <nav class="menu-app" aria-label="Partes do app">
+    <a href="fechamento.html" aria-current="page">Fechamento do dia</a>
+    <a href="index.html">Lucro por produto</a>
+  </nav>
+
+  <main id="conteudo">
+    <section class="cabeca">
+      <h1>Fechamento do dia</h1>
+      <p>Envie os arquivos do dia (maquininha e extrato do banco) e lance o que não tem arquivo. O app soma por canal,
+        desconta as taxas e explica o dia em 3 linhas. Os arquivos são lidos neste aparelho e não vão para a internet.</p>
+    </section>
+
+    <!-- 1) Dia e arquivos -->
+    <section class="bloco" aria-labelledby="titulo-arquivos">
+      <h2 id="titulo-arquivos">Arquivos do dia</h2>
+      <div class="grade-campos">
+        <div class="campo">
+          <label for="dia">Dia</label>
+          <input id="dia" type="date">
+        </div>
+        <div class="campo">
+          <label for="arquivos">Arquivos (.csv, .ofx ou .xlsx)</label>
+          <input id="arquivos" type="file" accept=".csv,.ofx,.xlsx,.txt" multiple aria-describedby="ajuda-arquivos">
+          <p class="ajuda" id="ajuda-arquivos">Relatório de vendas da maquininha e extrato do banco. Pode enviar vários de uma vez.</p>
+        </div>
+      </div>
+      <p class="ajuda">Sem arquivo à mão? <button type="button" class="botao-link" id="botao-amostras">Usar arquivos de exemplo</button></p>
+      <ul class="lidos" id="lidos" aria-live="polite"></ul>
+
+      <!-- Mapeamento: aparece quando o app ainda não conhece as colunas do arquivo -->
+      <form class="mapeamento" id="mapeamento" hidden novalidate>
+        <h3 id="mapa-titulo">Em qual coluna está cada informação?</h3>
+        <p class="ajuda">O app só lê as colunas escolhidas aqui. Nome, telefone e CPF de clientes não são guardados.
+          Da próxima vez, um arquivo com as mesmas colunas abre sem perguntar.</p>
+        <div class="grade-campos">
+          <div class="campo campo-largo">
+            <label for="mapa-origem">Este arquivo é</label>
+            <select id="mapa-origem">
+              <option value="maquininha">Vendas da maquininha</option>
+              <option value="banco">Extrato do banco</option>
+            </select>
+          </div>
+          <div class="grade-campos campo-largo" id="mapa-campos"></div>
+        </div>
+        <div class="tabela-rolagem" id="mapa-previa" tabindex="0" aria-label="Prévia das primeiras linhas"></div>
+        <p class="erro" id="mapa-erro" role="alert"></p>
+        <div class="acoes">
+          <button type="submit" class="botao">Usar estas colunas</button>
+          <button type="button" class="botao-secundario" id="mapa-pular">Pular este arquivo</button>
+        </div>
+      </form>
+
+      <!-- Entradas do extrato: o dono confere a classificação -->
+      <div id="extrato" hidden>
+        <h3>Entradas do extrato</h3>
+        <p class="ajuda">Só "Venda por PIX" entra como venda. Repasses da maquininha e do iFood já foram contados no
+          arquivo de origem; contar de novo dobraria a venda. Corrija se alguma estiver errada.</p>
+        <ul class="extrato-lista" id="extrato-lista"></ul>
+      </div>
+    </section>
+
+    <!-- 2) Lançamentos à mão -->
+    <section class="bloco" aria-labelledby="titulo-manuais">
+      <h2 id="titulo-manuais">Vendas sem arquivo</h2>
+      <form class="grade-campos" id="form-manuais" novalidate>
+        <div class="campo">
+          <label for="man-dinheiro">Dinheiro (R$)</label>
+          <input id="man-dinheiro" inputmode="decimal" autocomplete="off" placeholder="0,00">
+        </div>
+        <div class="campo">
+          <label for="man-pix">PIX fora do extrato (R$)</label>
+          <input id="man-pix" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="ajuda-pix">
+          <p class="ajuda" id="ajuda-pix">Só se não enviou o extrato do banco.</p>
+        </div>
+        <div class="campo">
+          <label for="man-ifood">Vendas do iFood hoje (R$)</label>
+          <input id="man-ifood" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="ajuda-ifood">
+          <p class="ajuda" id="ajuda-ifood">Total do dia no app do iFood. A taxa fica <strong>estimada</strong> até chegar o relatório do mês.</p>
+        </div>
+        <p class="erro campo-largo" id="erro-manuais" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- 3) Taxas -->
+    <section class="bloco" aria-labelledby="titulo-taxas">
+      <h2 id="titulo-taxas">Taxas</h2>
+      <p class="alerta-estimado" id="alerta-estimado">Estes valores são <strong>estimados</strong> (faixa de entrada das
+        maquininhas e valores mais citados do iFood). Confira no seu contrato e marque a caixa quando estiverem certos.</p>
+      <form class="grade-campos" id="form-taxas" novalidate>
+        <div class="campo"><label for="tx-debito">Maquininha · débito (%)</label><input id="tx-debito" inputmode="decimal" autocomplete="off"></div>
+        <div class="campo"><label for="tx-credito">Maquininha · crédito (%)</label><input id="tx-credito" inputmode="decimal" autocomplete="off"></div>
+        <div class="campo"><label for="tx-pixmaq">Maquininha · PIX (%)</label><input id="tx-pixmaq" inputmode="decimal" autocomplete="off"></div>
+        <div class="campo"><label for="tx-pixchave">PIX na chave da conta (%)</label><input id="tx-pixchave" inputmode="decimal" autocomplete="off"></div>
+        <div class="campo"><label for="tx-comissao">Comissão do iFood (%)</label><input id="tx-comissao" inputmode="decimal" autocomplete="off"></div>
+        <div class="campo"><label for="tx-online">Pagamento online no iFood (%)</label><input id="tx-online" inputmode="decimal" autocomplete="off"></div>
+        <label class="caixa campo-largo">
+          <input type="checkbox" id="tx-confirmado">
+          <span>Conferi esses valores no meu contrato</span>
+        </label>
+        <p class="erro campo-largo" id="erro-taxas" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- 4) Resultado do dia -->
+    <section class="bloco bloco-resultado" aria-labelledby="titulo-resultado">
+      <h2 id="titulo-resultado">Como foi o dia</h2>
+      <ol class="resumo-dia" id="resumo-dia" aria-live="polite"></ol>
+      <div class="tabela-rolagem" tabindex="0" aria-label="Vendas por canal">
+        <table class="tabela-canais">
+          <thead><tr><th scope="col">Canal</th><th scope="col">Vendas</th><th scope="col">Taxa</th><th scope="col">Ficou</th></tr></thead>
+          <tbody id="tabela-canais"></tbody>
+          <tfoot id="tabela-total"></tfoot>
+        </table>
+      </div>
+      <p class="ajuda" id="fora-da-conta"></p>
+      <div class="acoes">
+        <button type="button" class="botao" id="botao-salvar-dia">Salvar fechamento do dia</button>
+      </div>
+      <p class="ajuda" id="status-salvo" role="status"></p>
+    </section>
+
+    <!-- 5) Conferência mensal do iFood -->
+    <section class="bloco" aria-labelledby="titulo-conferencia">
+      <h2 id="titulo-conferencia">Conferir o mês do iFood</h2>
+      <p>O iFood manda o relatório do mês 2 a 3 semanas depois. Envie aqui para comparar com o que foi estimado nos dias.</p>
+      <div class="grade-campos">
+        <div class="campo">
+          <label for="mes">Mês</label>
+          <input id="mes" type="month">
+        </div>
+        <div class="campo">
+          <label for="arquivo-ifood">Relatório do iFood (.xlsx ou .csv)</label>
+          <input id="arquivo-ifood" type="file" accept=".xlsx,.csv">
+        </div>
+      </div>
+      <form class="mapeamento" id="mapa-ifood" hidden novalidate>
+        <h3>Em qual coluna está cada informação?</h3>
+        <div class="grade-campos" id="mapa-ifood-campos"></div>
+        <p class="erro" id="mapa-ifood-erro" role="alert"></p>
+        <div class="acoes"><button type="submit" class="botao">Usar estas colunas</button></div>
+      </form>
+      <div class="conferencia" id="conferencia" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Versão de teste da Fornada. Nada é enviado para a internet: os dados ficam no navegador deste aparelho.</p>
+  </footer>
+
+  <noscript><p class="sem-js">Ative o JavaScript para usar o app.</p></noscript>
+
+  <script defer src="../js/preco-minimo.js"></script>
+  <script defer src="dados/taxas-padrao.js"></script>
+  <script defer src="js/armazenamento.js"></script>
+  <script defer src="js/valores.js"></script>
+  <script defer src="js/ler-csv.js"></script>
+  <script defer src="js/ler-ofx.js"></script>
+  <script defer src="js/ler-xlsx.js"></script>
+  <script defer src="js/mapeamento.js"></script>
+  <script defer src="js/fechamento.js"></script>
+  <script defer src="js/resumo.js"></script>
+  <script defer src="js/tela-fechamento.js"></script>
+</body>
+</html>

@@ -22,5 +22,14 @@
     exemplos: "PIX na chave 0%; na faixa de entrada, débito ~1,99% e crédito ~4,98%",
     fonte: "Mercado Pago, PagBank e Cielo (páginas de taxas, 2026)"
   },
+  // Maquininha (fechamento do dia): faixa de entrada, recebendo na hora. Cada loja troca pela taxa do seu contrato.
+  maquininha: {
+    debito: "1,99",
+    credito: "4,98",
+    pix: "0,49",
+    fonte: "Mercado Pago, PagBank, Cielo, InfinitePay e SumUp (páginas de taxas, 2026)"
+  },
+  // PIX recebido direto na chave da conta: 0% (regras do Banco Central para conta PJ podem ter tarifa; o dono informa).
+  pixChave: "0",
   margemMinima: "30"
 });

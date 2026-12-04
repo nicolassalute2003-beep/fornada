@@ -1,0 +1,7 @@
+Data da venda;Hora;Forma de pagamento;Bandeira;Valor da venda;Nome no cartão
+04/12/2026;08:15;Débito;Visa;18,50;CLIENTE EXEMPLO A
+04/12/2026;09:40;Crédito à vista;Master;120,00;CLIENTE EXEMPLO B
+04/12/2026;10:05;Débito;Elo;42,00;CLIENTE EXEMPLO C
+04/12/2026;11:30;Pix;-;22,00;CLIENTE EXEMPLO D
+04/12/2026;14:10;Crédito à vista;Visa;35,00;CLIENTE EXEMPLO E
+04/12/2026;16:45;Débito;Master;9,50;CLIENTE EXEMPLO F

@@ -14,9 +14,11 @@ Este repositório é a **landing page**: mostra o que o app vai fazer (com núme
 ## O que tem na página
 
 - Topo com o lucro real como destaque e uma prévia do painel financeiro (lucro de uma venda no iFood, no PIX e no balcão, com números de exemplo).
-- Painel do app com 4 abas (Financeiro, Encomendas e estoque, Atendimento, Motoboys), que funcionam por toque e pelo teclado (setas, Home, End). Na aba Atendimento, você faz o papel da cliente de uma doceria fictícia e fecha uma encomenda com botões de resposta rápida; na aba Motoboys, uma conversa de exemplo da IA com um entregador.
+- Painel do app com 4 abas (Financeiro, Encomendas e estoque, Atendimento, Motoboys), que funcionam por toque e pelo teclado (setas, Home, End). Na aba Atendimento, você faz o papel da cliente de uma doceria fictícia e fecha uma encomenda com botões de resposta rápida; na aba Motoboys, você faz o papel do motoboy próprio da padaria numa conversa com a IA de entregas (não vale para entregador do iFood).
 - "Tudo em um só lugar": as 4 partes em cartões (o Financeiro é o maior), com o Administrativo detalhado nos 6 itens.
 - "Faturar não é lucrar": o mesmo bolo no iFood e no balcão, com faturamento e lucro lado a lado (números de exemplo).
+- Calculadora grátis do preço mínimo no iFood: custo + custos fixos ÷ (1 − taxas − margem), com as taxas editáveis.
+- "Avisos para o dono": exemplos dos 4 avisos que o app vai dar (fechamento do dia, lucro por produto, sinal por PIX, desconto com teto).
 - Dúvidas, convite final e formulário da lista de espera. A página não mostra preço nem plano: só a oferta da lista ("usa antes de todo mundo e ganha o primeiro mês grátis").
 - Animações de entrada ao rolar, todas desligadas quando o sistema está com "reduzir movimento".
 
@@ -54,9 +56,20 @@ js/cardapio.js        cardápio e regras da doceria fictícia da demo
 js/motor.js           motor de encomendas: funções puras (total, sinal, agenda, resumo, conversa)
 js/demo.js            interface do chat da demo
 js/lista.js           formulário da lista de espera
-tests/motor.test.js   testes do motor
+js/preco-minimo.js    fórmula única do preço mínimo (calculadora e app)
+js/calculadora.js     calculadora da landing
+js/motor-entregas.js  conversa do agente de motoboys (funções puras) e js/demo-moto.js (interface)
+app/                  app em versão de teste (fechamento do dia e lucro por produto)
+tests/                testes (node --test)
 scripts/check-site.mjs verificação estática da página
 ```
+
+## App (versão de teste, em `app/`)
+
+Ainda sem link na landing e fora do Google (`noindex`). Roda só no navegador: os arquivos são lidos no aparelho e os dados ficam no `localStorage`.
+
+- `app/fechamento.html`: fechamento do dia. Lê CSV, OFX e XLSX (leitor próprio, sem biblioteca), pergunta as colunas uma vez por tipo de arquivo, conta só o PIX recebido do extrato como venda e mostra o iFood como **estimado** no dia e **conferido** quando chega o relatório do mês. Use "Usar arquivos de exemplo" (arquivos inventados em `app/amostras-ficticias/`).
+- `app/index.html`: lucro real por produto no iFood e no balcão, com avisos de prejuízo e de margem baixa.
 
 ## Como rodar
 
@@ -79,7 +92,7 @@ O contato do rodapé (`contato` no mesmo arquivo) só aparece se for preenchido.
 ## Próximos passos (fora desta fase)
 
 1. **Validar com 5 a 10 padarias e docerias**: o que mais querem resolver primeiro (a lista de espera já pergunta) e quanto pagariam. O valor ainda não foi definido.
-2. **Financeiro primeiro**: depende de um relatório real exportado do Portal do Parceiro iFood (com os dados de clientes apagados) e de fichas técnicas de verdade.
+2. **Financeiro primeiro**: o fechamento do dia e o lucro por produto já existem em versão de teste; falta testar com arquivos reais (maquininha, banco e relatório do iFood, com os dados de clientes apagados).
 3. **Atendimento e motoboys** depois, só se a lista de espera mostrar interesse.
 
 ---

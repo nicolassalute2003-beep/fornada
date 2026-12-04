@@ -1,3 +1,7 @@
 # Material interno: fica só no computador, não vai para o GitHub (repositório público).
 docs/
 CLAUDE.md
+
+# Arquivos reais de padarias (fase 2): nunca no repositório
+amostras-reais/
+app/amostras-reais/

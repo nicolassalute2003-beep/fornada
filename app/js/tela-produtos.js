@@ -69,7 +69,8 @@
   }
 
   function salvarConfig() {
-    configTexto = { plano: campoPlano.value, confirmado: $("#cfg-confirmado").checked };
+    // Junta com o que já está salvo: a tela do fechamento guarda as taxas da maquininha no mesmo lugar.
+    configTexto = Object.assign({}, Armazenamento.ler("config", {}), { plano: campoPlano.value, confirmado: $("#cfg-confirmado").checked });
     Object.keys(camposConfig).forEach(function (k) { configTexto[k] = camposConfig[k].value; });
     Armazenamento.gravar("config", configTexto);
     atualizarAvisoConfig();
