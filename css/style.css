@@ -2181,3 +2181,95 @@ footer a {
     padding: var(--esp-5);
   }
 }
+
+/* ==========================================================================
+   Acabamento visual (04/12/2026)
+   1) Textura de papel  2) Faixas de cor  3) Ilustrações  4) Cartões com profundidade
+   ========================================================================== */
+
+/* 1) Grão de papel no fundo: ruído SVG (feTurbulence) num quadrado de 180px que se repete.
+      Fica dentro do CSS (sem baixar imagem) e escurece o creme só 3% em média. */
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .14 0 0 0 0 .09 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* 2) Faixas pêssego-claro de ponta a ponta. A seção continua estreita (conteúdo centralizado);
+      a sombra enorme pinta a cor até as bordas da tela e o clip-path corta o que passaria em cima e embaixo. */
+#tudo,
+#lista-espera {
+  background-color: #FBEEE1;   /* texto suave 6,1:1, link 4,6:1 */
+  box-shadow: 0 0 0 100vmax #FBEEE1;
+  clip-path: inset(0 -100vmax);
+}
+
+/* 3) Ilustrações de traço no convite final: bolo à esquerda, pão e moto à direita */
+#cta-final {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate; /* as ilustrações ficam atrás do texto, dentro do cartão */
+}
+
+.ilustra {
+  position: absolute;
+  z-index: -1;
+  color: #FFF8F0;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.ilustra-bolo { left: 4%; bottom: 10%; width: 150px; }
+.ilustra-pao { right: 4%; bottom: 44%; width: 120px; }
+.ilustra-moto { right: 8%; bottom: 8%; width: 150px; }
+
+/* No celular, ilustrações menores e mais apagadas, para não disputar com o texto */
+@media (max-width: 700px) {
+  .ilustra { opacity: 0.1; }
+  .ilustra-bolo { width: 96px; left: 4px; bottom: 6%; }
+  .ilustra-pao { width: 90px; right: 4px; top: 4%; }
+  .ilustra-moto { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Flutuam devagar, cada uma num ritmo, para não parecerem coreografadas */
+  @keyframes flutuar {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-10px) rotate(-2deg); }
+  }
+
+  .ilustra-bolo { animation: flutuar 7s ease-in-out infinite; }
+  .ilustra-pao { animation: flutuar 8.5s ease-in-out -2s infinite; }
+  .ilustra-moto { animation: flutuar 6.5s ease-in-out -4s infinite; }
+}
+
+/* 4) Cartões com profundidade: só em aparelhos com mouse (hover: hover) e sem "reduzir movimento".
+      A sombra maior fica pronta num ::after invisível e só a opacidade muda (leve para o navegador).
+      A subida usa a propriedade "translate" (parte do transform), que não briga com a animação de entrada. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .modulo,
+  .canal-cartao {
+    position: relative;
+    transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .modulo::after,
+  .canal-cartao::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 24px 48px rgba(59, 36, 22, 0.18);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  .modulo:hover,
+  .canal-cartao:hover {
+    translate: 0 -6px;
+  }
+
+  .modulo:hover::after,
+  .canal-cartao:hover::after {
+    opacity: 1;
+  }
+}
