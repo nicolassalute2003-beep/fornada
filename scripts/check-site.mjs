@@ -235,6 +235,17 @@ conferir(Boolean(produto) && titulo.startsWith(produto) && html.includes('og:sit
 conferir(/type="checkbox" name="consentimento"[^>]*required/.test(html), "caixa de consentimento LGPD obrigatória");
 conferir(/name="_gotcha"/.test(html), "campo-armadilha (honeypot) no formulário");
 
+// 14) Página 404: existe, não entra no Google, não depende de caminho relativo e leva de volta à página principal
+const pagina404 = fs.existsSync(path.join(raiz, "404.html")) ? ler("404.html") : "";
+conferir(Boolean(pagina404), "404.html existe (o GitHub Pages mostra em endereço errado)");
+conferir(/<meta name="robots" content="noindex">/.test(pagina404) && /<html lang="pt-BR">/.test(pagina404), "404 com noindex e lang pt-BR");
+const caminhos404 = [...pagina404.matchAll(/(?:href|src)="([^"#][^"]*)"|url\("([^"]+)"\)/g)].map((m) => m[1] || m[2]);
+conferir(caminhos404.length > 0 && caminhos404.every((c) => c.startsWith("/fornada/")), "404 só com caminhos que começam em /fornada/",
+  caminhos404.filter((c) => !c.startsWith("/fornada/")).join(", "));
+conferir(caminhos404.every((c) => fs.existsSync(path.join(raiz, c.replace(/^\/fornada\//, "").split("#")[0] || "index.html"))),
+  "arquivos citados na 404 existem");
+conferir(!/<script/.test(pagina404) && /href="\/fornada\/"/.test(pagina404), "404 sem scripts e com link para a página principal");
+
 // Aviso (não reprova): endereço da lista de espera
 const endpoint = (config.match(/listaEsperaEndpoint:\s*"([^"]*)"/) || [])[1];
 console.log(endpoint

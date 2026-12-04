@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fornada · Página não encontrada</title>
+  <!-- noindex: o Google não guarda esta página nos resultados de busca -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3B2416">
+  <!-- O GitHub Pages mostra este arquivo em QUALQUER endereço errado (ex.: /fornada/a/b/c).
+       Por isso os caminhos começam em /fornada/ e o estilo fica aqui dentro, sem depender de css/style.css. -->
+  <link rel="icon" href="/fornada/img/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: "Fraunces";
+      src: url("/fornada/fonts/fraunces-700-latin.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #FFF8F0;
+      color: #3B2416;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+    /* Coluna centralizada que nunca passa da largura da tela */
+    main {
+      width: 100%;
+      max-width: 34rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .marca {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      color: #3B2416;
+      text-decoration: none;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .marca svg { width: 40px; height: 40px; }
+    .codigo {
+      margin: 32px 0 0;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #7A4511;           /* 6,5:1 no pêssego */
+      background: #FBE7D2;
+      display: inline-block;
+      padding: 2px 12px;
+      border-radius: 999px;
+    }
+    h1 {
+      margin: 12px 0 8px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.8rem, 1.3rem + 2.5vw, 2.6rem);
+      line-height: 1.15;
+    }
+    p { margin: 0 0 24px; color: #6B5546; } /* 6,6:1 no creme */
+    .botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .botao {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: 2px solid #A9561A;
+      background: #A9561A;      /* texto branco 5,2:1 */
+      color: #FFFFFF;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .botao.contorno { background: transparent; color: #A9561A; } /* 4,9:1 no creme */
+    a:focus-visible { outline: 3px solid #A9561A; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="marca" href="/fornada/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#3B2416"/><path d="M6 21.5C6 15.7 10.5 11 16 11s10 4.7 10 10.5v.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="#E8963F"/><path d="M11.5 15.5l2 3.2M15.5 13.8l2 3.6M19.5 15.5l2 3.2" fill="none" stroke="#3B2416" stroke-width="1.9" stroke-linecap="round"/></svg>
+      Fornada
+    </a>
+    <p class="codigo">Erro 404</p>
+    <h1>Essa fornada não saiu do forno</h1>
+    <p>A página que você procurou não existe ou mudou de lugar. A página principal mostra como a Fornada vai
+      calcular o lucro real de cada venda.</p>
+    <div class="botoes">
+      <a class="botao" href="/fornada/">Ir para a página principal</a>
+      <a class="botao contorno" href="/fornada/#lista-espera">Entrar na lista de espera</a>
+    </div>
+  </main>
+</body>
+</html>
