@@ -117,7 +117,8 @@
           cidade: dados.cidade.trim(),
           resolver_primeiro: dados.prioridade,
           consentimento_lgpd: "sim",
-          origem: "landing " + CONFIG.produto
+          // "landing Fornada · calculadora" quando a pessoa chegou pelo convite da calculadora de preço mínimo
+          origem: "landing " + CONFIG.produto + (document.documentElement.dataset.origem === "calculadora" ? " · calculadora" : "")
         })
       });
       if (!resposta.ok) throw new Error("HTTP " + resposta.status);

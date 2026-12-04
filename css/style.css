@@ -1238,182 +1238,6 @@ main:focus {
   background: var(--branco);
 }
 
-/* ---------- Aba Motoboys: o caminho de cada entrega ---------- */
-.entregas {
-  display: grid;
-  gap: var(--esp-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.entregas > li {
-  padding: var(--esp-3) var(--esp-4);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio-p);
-}
-
-.entrega-topo {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--esp-1) var(--esp-3);
-  margin: 0;
-  font-weight: 700;
-}
-
-.entrega-topo span {
-  font-weight: 400;
-  color: var(--texto-suave);
-}
-
-/* Etapas da entrega em linha: as concluídas ficam com um ✓ e a cor cheia */
-.etapas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--esp-2);
-  margin: var(--esp-2) 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--fs-xs);
-}
-
-.etapas li {
-  padding: 2px 10px;
-  border-radius: var(--raio-pilula);
-  background: #F1E6DA;
-  color: var(--texto-suave);
-}
-
-.etapas .feita {
-  background: var(--chocolate);
-  color: var(--branco);
-}
-
-.etapas .feita::before {
-  content: "✓ ";
-}
-
-/* ---------- Aba Motoboys: conversa da IA de entregas ao lado das entregas ---------- */
-.moto-grade {
-  display: grid;
-  gap: var(--esp-5);
-}
-
-@media (min-width: 860px) {
-  .moto-grade {
-    grid-template-columns: 1.2fr 1fr;
-    align-items: start;
-  }
-}
-
-/* "Rádio de entregas": fundo creme, sem bolhas e sem moldura de celular */
-.radio {
-  padding: var(--esp-4);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio-p);
-  background: var(--creme);
-}
-
-.radio-titulo {
-  display: flex;
-  align-items: center;
-  gap: var(--esp-2);
-  margin: 0 0 var(--esp-4);
-  font-weight: 700;
-}
-
-.radio-titulo svg {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-}
-
-/* Linha do tempo: uma linha vertical à esquerda e um ponto em cada mensagem */
-.radio-linha {
-  position: relative;
-  display: grid;
-  gap: var(--esp-3);
-  margin: 0;
-  padding: 0 0 0 var(--esp-5);
-  list-style: none;
-}
-
-.radio-linha::before {
-  content: "";
-  position: absolute;
-  top: 6px;
-  bottom: 6px;
-  left: 5px;
-  width: 2px;
-  background: #D9C3AE;
-}
-
-.radio-linha > li {
-  position: relative;
-}
-
-.radio-linha > li::before {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: calc(-1 * var(--esp-5) + 1px);
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--chocolate);
-}
-
-.radio-linha p {
-  margin: 0;
-}
-
-.radio-meta {
-  display: flex;
-  align-items: center;
-  gap: var(--esp-2);
-  margin-bottom: 2px;
-  font-size: var(--fs-xs);
-  color: var(--texto-suave);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Quem fala, numa etiqueta: IA (chocolate cheio), entregador (contorno), aviso para a loja (pêssego) */
-.radio .quem {
-  padding: 0 8px;
-  border-radius: var(--raio-pilula);
-  font-weight: 700;
-}
-
-.de-ia .quem {
-  background: var(--chocolate);
-  color: var(--branco);
-}
-
-.de-entregador .quem {
-  border: 1px solid var(--chocolate);
-  color: var(--chocolate);
-}
-
-.de-entregador::before {
-  background: var(--branco) !important;
-  border: 2px solid var(--chocolate);
-}
-
-.aviso-loja .quem {
-  background: var(--pessego);
-  color: var(--pessego-texto);
-}
-
-.aviso-loja::before {
-  background: var(--pessego-texto) !important;
-}
-
-/* A fala do entregador é curta e direta: em negrito, como resposta rápida */
-.de-entregador > p:last-child {
-  font-weight: 700;
-}
-
 /* No painel, a demo de conversa não precisa da margem de cima */
 .aba-painel .demo {
   margin-top: 0;
@@ -2401,4 +2225,276 @@ body {
 /* Selo do topo: quando quebra em duas linhas, o texto fica junto da bolinha */
 .selo-hero {
   text-align: left;
+}
+/* ==========================================================================
+   Fase 1 das automações (04/12/2026): calculadora, avisos para o dono e demo do agente de motoboys
+   ========================================================================== */
+
+/* ---------- Calculadora de preço mínimo no iFood ---------- */
+.calc-grade {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+@media (min-width: 900px) {
+  .calc-grade {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.calc {
+  display: grid;
+  gap: var(--esp-4);
+  padding: var(--esp-6);
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-g);
+  box-shadow: var(--sombra-1);
+}
+
+@media (min-width: 560px) {
+  .calc {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.calc-campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.calc-campo input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 var(--esp-4);
+  font: inherit;
+  font-size: var(--fs-md); /* 16px ou mais: o celular não dá zoom ao tocar */
+  font-variant-numeric: tabular-nums;
+  color: var(--chocolate);
+  background: var(--creme);
+  border: 2px solid #9C8170; /* 3,4:1 no creme: a borda do campo aparece bem */
+  border-radius: var(--raio-p);
+}
+
+.calc-campo input:focus-visible {
+  outline: 3px solid var(--caramelo-escuro);
+  outline-offset: 2px;
+}
+
+.calc-campo input[aria-invalid="true"] {
+  border-color: #9C3F2A;
+}
+
+.calc-ajuda,
+.calc-nota {
+  margin: 4px 0 0;
+  font-size: var(--fs-xs);
+  color: var(--texto-suave);
+}
+
+.calc-nota {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* Painel do resultado: chocolate, com o preço grande na fonte dos títulos */
+.calc-painel {
+  padding: var(--esp-6);
+  background: var(--chocolate);
+  color: var(--creme);
+  border-radius: var(--raio-g);
+}
+
+.calc-rotulo {
+  margin: 0;
+  color: #E6D3C2; /* 10:1 no chocolate */
+}
+
+.calc-preco {
+  margin: 4px 0 var(--esp-4);
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.5rem, 9vw, 3.5rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-detalhe {
+  display: grid;
+  gap: var(--esp-2);
+  margin: 0;
+}
+
+.calc-detalhe div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px var(--esp-3);
+  padding-top: var(--esp-2);
+  border-top: 1px solid rgba(255, 248, 240, 0.18);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-detalhe dt,
+.calc-detalhe dd {
+  margin: 0;
+}
+
+.calc-detalhe dd {
+  font-weight: 700;
+}
+
+.calc-sobra dd {
+  color: #9ED3A8; /* 8,5:1 no chocolate */
+}
+
+.calc-aviso {
+  margin: 0;
+  font-weight: 600;
+}
+
+.calc-formula {
+  margin: var(--esp-4) 0 0;
+  font-size: var(--fs-xs);
+  color: #E6D3C2;
+}
+
+.calc-convite {
+  display: grid;
+  gap: var(--esp-3);
+  margin: var(--esp-5) 0 0;
+  padding-top: var(--esp-5);
+  border-top: 1px solid rgba(255, 248, 240, 0.18);
+  font-weight: 700;
+}
+
+/* Mesmo botão do convite final: caramelo claro com letra chocolate (6,1:1) */
+.calc-convite .botao {
+  justify-self: start;
+  background: #E8963F;
+  border-color: #E8963F;
+  color: var(--chocolate);
+}
+
+.calc-convite .botao:hover {
+  background: #F2AA5C;
+  border-color: #F2AA5C;
+}
+
+/* ---------- Avisos para o dono ---------- */
+.avisos-grade {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+@media (min-width: 800px) {
+  .avisos-grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.aviso-cartao {
+  display: flex;
+  flex-direction: column;
+  padding: var(--esp-6);
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-g);
+}
+
+.aviso-cartao h3 {
+  margin: 0 0 var(--esp-2);
+  font-size: var(--fs-md);
+}
+
+.aviso-fluxo {
+  margin: 0 0 var(--esp-4);
+  color: var(--texto-suave);
+}
+
+/* O aviso em si, com cara de notificação do app: faixa colorida à esquerda conforme o tipo */
+.aviso-tela {
+  margin-top: auto;
+  padding: var(--esp-4);
+  background: var(--creme);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--caramelo-escuro);
+  border-radius: var(--raio-p);
+}
+
+.aviso-tela:has(.aviso-ruim) { border-left-color: #9C3F2A; }
+.aviso-tela:has(.aviso-bom) { border-left-color: #2E6B3A; }
+
+.aviso-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.aviso-selo {
+  padding: 2px 10px;
+  border-radius: var(--raio-pilula);
+}
+
+.aviso-ruim { background: #F8DED6; color: #8A3424; }               /* 6,3:1 */
+.aviso-atencao { background: var(--pessego); color: var(--pessego-texto); } /* 6,5:1 */
+.aviso-bom { background: #DCEFDF; color: #2E6B3A; }                 /* 5,3:1 */
+
+.aviso-linhas {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+.aviso-texto {
+  margin: 0 0 var(--esp-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.aviso-acao {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+/* ---------- Agente de IA para motoboys ---------- */
+.moto-aviso {
+  margin: 0 0 var(--esp-5);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-p);
+  background: var(--pessego);
+  color: var(--pessego-texto); /* 6,5:1 */
+}
+
+.demo-avatar-moto svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Aviso que vai para o dono, no meio da conversa (não é mensagem para o motoboy) */
+.aviso-dono {
+  align-self: center;
+  max-width: 92%;
+  margin: 2px 0;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--pessego);
+  color: var(--pessego-texto);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
+.aviso-dono strong {
+  display: block;
+  font-size: 0.75rem; /* 12px: etiqueta curta, como a hora das mensagens */
+  letter-spacing: 0.02em;
 }

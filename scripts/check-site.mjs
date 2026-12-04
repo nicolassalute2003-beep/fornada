@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ler = (arquivo) => fs.readFileSync(path.join(raiz, arquivo), "utf8");
@@ -23,7 +24,7 @@ const classes = [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split
 const contar = (nome) => classes.filter((c) => c === nome).length;
 
 // 1) As seções obrigatórias
-for (const id of ["hero", "painel", "tudo", "diferencial", "faq", "cta-final", "lista-espera"]) {
+for (const id of ["hero", "painel", "tudo", "diferencial", "calculadora", "avisos", "faq", "cta-final", "lista-espera"]) {
   conferir(new RegExp('id="' + id + '"').test(html), 'seção id="' + id + '"');
 }
 
@@ -64,14 +65,77 @@ conferir(modulos.length === 4 && modulos.every((m) => /class="icone"[^>]*><svg/.
 conferir(/"fin fin ate"\s*"fin fin mot"/.test(css), "Financeiro é o maior cartão (2 colunas × 2 linhas no computador)");
 conferir(!/como-funciona|class="(celular|tela|passo)\b/.test(html), "sem o celular fixo que troca de tela na rolagem");
 
-// 3b2) Motoboys: conversa própria, com visual diferente do chat das clientes (sem .bolha e sem moldura .demo)
-const radio = (html.match(/<div class="radio">[\s\S]*?<\/ol>/) || [""])[0];
-const falas = (radio.match(/<li class="(de-ia|de-entregador|aviso-loja)">/g) || []).join(" ");
-conferir(/de-ia/.test(falas) && /de-entregador/.test(falas) && /aviso-loja/.test(falas) && !/bolha|class="demo/.test(radio),
-  "conversa dos motoboys (IA, entregador e aviso para a loja), sem as bolhas do chat das clientes");
-conferir(/id="painel-motoboys"[\s\S]*?<div class="radio">/.test(html) && !/IA de entregas[^<]*[A-Z][a-z]+ \(/.test(radio),
-  "conversa dentro da aba Motoboys e a IA sem nome próprio");
+// 3b2) Agente de IA para motoboys: demo de conversa como a do atendimento, só para motoboy próprio da padaria
+const painelMoto = (html.match(/id="painel-motoboys"[\s\S]*?<\/section>/) || [""])[0];
+conferir(/id="demo-moto" class="demo demo-moto"/.test(painelMoto) && /class="demo-mensagens" role="log"/.test(painelMoto),
+  "aba Motoboys com a demo de conversa (mesmo visual do atendimento)");
+conferir(/motoboy próprio/.test(painelMoto) && /Entregadores do iFood/.test(painelMoto) && /não os do iFood/.test(tudo),
+  "deixa claro que vale para motoboy próprio, não para entregador do iFood");
+const motorMoto = ler("js/motor-entregas.js");
+conferir(!/(Eu sou a|Me chamo|Meu nome é)/.test(motorMoto) && /IA de entregas/.test(motorMoto), "IA de entregas sem nome próprio");
+const ordemScripts = tagsScriptOrdem();
+conferir(ordemScripts.indexOf("js/motor-entregas.js") > -1 && ordemScripts.indexOf("js/motor-entregas.js") < ordemScripts.indexOf("js/demo-moto.js"),
+  "motor-entregas.js carrega antes de demo-moto.js");
 
+// 3b2.1) Calculadora de preço mínimo e avisos para o dono, entre o diferencial e as dúvidas
+const posicao = (id) => html.indexOf('<section id="' + id + '"');
+conferir(posicao("diferencial") < posicao("calculadora") && posicao("calculadora") < posicao("avisos") && posicao("avisos") < posicao("faq"),
+  "ordem: diferencial → calculadora → avisos → dúvidas");
+const calc = (html.match(/<section id="calculadora">[\s\S]*?<\/section>/) || [""])[0];
+const camposCalc = ["calc-custo", "calc-fixos", "calc-comissao", "calc-online", "calc-margem"];
+conferir(camposCalc.every((id) => new RegExp('<label for="' + id + '">').test(calc) && new RegExp('<input id="' + id + '"').test(calc)),
+  "calculadora: 5 campos, cada um com <label>");
+conferir(/class="calc-resultado" aria-live="polite"/.test(calc), "calculadora: resultado anunciado para leitor de tela (aria-live)");
+conferir(/class="calc-convite"[\s\S]*?href="#lista-espera"/.test(calc), "calculadora: convite leva para a lista de espera");
+const jsCalc = ler("js/calculadora.js").replace(/\/\/.*$/gm, "");
+// Taxa com cara de taxa: porcentagem escrita (fora o "100%" do aviso) ou os valores conhecidos do iFood
+const taxaNoCodigo = jsCalc.replace(/100%/g, "").match(/\d+([.,]\d+)?\s*%|\b(12|23|26)\b|\b3[.,][25]\b|0[.,](12|23|032|035)\b/);
+conferir(!taxaNoCodigo, "calculadora.js sem nenhum número de taxa (valores vêm do config)", taxaNoCodigo && taxaNoCodigo[0]);
+conferir(/calculadora:\s*\{[\s\S]*comissaoIfood:\s*\{\s*valor:[\s\S]*fonte:/.test(ler("js/config.js")), "taxas da calculadora no config, com fonte");
+conferir(ordemScripts.indexOf("js/preco-minimo.js") > -1 && ordemScripts.indexOf("js/preco-minimo.js") < ordemScripts.indexOf("js/calculadora.js"),
+  "preco-minimo.js carrega antes de calculadora.js");
+conferir(/dataset\.origem === "calculadora"/.test(ler("js/lista.js")), "lista.js marca quem veio da calculadora");
+
+const avisos = (html.match(/<section id="avisos">[\s\S]*?<\/section>/) || [""])[0];
+const cartoesAviso = [...avisos.matchAll(/<article class="aviso-cartao" data-aviso="([^"]+)">([\s\S]*?)<\/article>/g)];
+conferir(cartoesAviso.map((m) => m[1]).join(" | ") === "fechamento | lucro-produto | sinal-pix | desconto-teto",
+  "avisos: 4 cartões na ordem aprovada", cartoesAviso.map((m) => m[1]).join(" | "));
+conferir(cartoesAviso.every((m) => /data-exemplo/.test(m[2]) && /Exemplo ilustrativo/.test(m[2])), "cada aviso tem exemplo marcado");
+const semIntegracao = /integra|conecta|automaticamente do iFood|\bAPI\b|Stone|Cielo|Mercado Pago|Asaas|\bEfí\b|AbacatePay|n8n/i;
+conferir(!semIntegracao.test(avisos + calc), "avisos e calculadora não prometem integração nem citam provedor",
+  ((avisos + calc).match(semIntegracao) || [""])[0]);
+
+// Contas dos avisos: refaz cada data-conta com a mesma fórmula do app e confere os valores escritos no texto
+const P = createRequire(import.meta.url)("../js/preco-minimo.js");
+const contas = {};
+for (const m of cartoesAviso) {
+  const conta = Object.fromEntries(((m[2].match(/data-conta="([^"]+)"/) || [])[1] || "").split(" ").filter(Boolean)
+    .map((par) => par.split("=")).map(([k, v]) => [k, Number(v)]));
+  contas[m[1]] = { conta, texto: m[2].replace(/&nbsp;/g, " ") };
+}
+const mostra = (aviso, centavos) => contas[aviso] && contas[aviso].texto.includes(P.formatarReais(centavos));
+const taxa = (preco, bp) => Math.round(preco * bp / 10000);
+{
+  const f = (contas.fechamento || {}).conta || {};
+  const taxas = taxa(f.ifood, f.taxa_ifood) + taxa(f.cartao, f.taxa_cartao);
+  conferir(f.ifood + f.cartao + f.pix + f.dinheiro === f.bruto && taxas === f.taxas && f.bruto - f.taxas === f.liquido &&
+    [f.bruto, f.taxas, f.liquido, taxa(f.ifood, f.taxa_ifood)].every((v) => mostra("fechamento", v)),
+    "aviso de fechamento: bruto − taxas = líquido, e o texto mostra esses valores");
+  const l = (contas["lucro-produto"] || {}).conta || {};
+  const recebe = l.preco - taxa(l.preco, l.taxa);
+  const minimo = P.calcular({ custo: l.custo, custosFixos: l.fixos, taxaCanal: l.taxa, margem: 0 });
+  conferir(recebe === l.recebe && recebe - l.custo - l.fixos === l.resultado && minimo.preco === l.minimo &&
+    [l.preco, l.recebe, -l.resultado, l.minimo].every((v) => mostra("lucro-produto", v)),
+    "aviso de lucro por produto: recebe, prejuízo e preço mínimo batem com a fórmula");
+  const s = (contas["sinal-pix"] || {}).conta || {};
+  conferir(taxa(s.total, s.sinal_pct) === s.sinal && mostra("sinal-pix", s.sinal) && mostra("sinal-pix", s.total),
+    "aviso de sinal: sinal = total × porcentagem");
+  const d = (contas["desconto-teto"] || {}).conta || {};
+  const teto = P.descontoMaximo(d.preco, { custo: d.custo, custosFixos: d.fixos, taxaCanal: d.taxa, margem: d.margem });
+  const folga = d.preco - taxa(d.preco, d.taxa) - d.custo - d.fixos - Math.ceil(d.preco * d.margem / 10000);
+  conferir(teto.desconto === d.desconto && folga === d.brinde && [d.preco, d.desconto, d.brinde].every((v) => mostra("desconto-teto", v)),
+    "aviso de desconto: teto e brinde respeitam a margem mínima");
+}
 // 3b3) Honestidade: a página diz que o app ainda não existe e que os números são exemplos
 conferir(/class="rodape-aviso"[^>]*>[\s\S]*?ainda não está disponível[\s\S]*?exemplos ilustrativos/.test(html),
   "rodapé avisa que o app não está disponível e que os números são exemplos");
@@ -127,6 +191,9 @@ const animamTopo = regrasCss.filter((r) => /(#hero h1|\.hero-texto|^h1)(?![\w-])
 conferir(animamTopo.length === 0, "título do topo sem animação de entrada (efeito só na faixa atrás das letras)", animamTopo.map((r) => r.sel).join(", "));
 conferir(/<h1>[^<]*<span class="destaque">[^<]+<\/span>[^<]*<\/h1>/.test(html), 'marca-texto ("destaque") no título principal');
 
+function tagsScriptOrdem() {
+  return [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]);
+}
 const tagsScript = html.match(/<script\b[^>]*\bsrc=[^>]*>/g) || [];
 conferir(tagsScript.length > 0 && tagsScript.every((t) => /\bdefer\b/.test(t)), "todo <script src> com defer (não segura a primeira pintura)",
   tagsScript.filter((t) => !/\bdefer\b/.test(t)).join(" "));
@@ -161,7 +228,8 @@ function blocosDataExemplo(texto) {
   return blocos;
 }
 const blocosExemplo = blocosDataExemplo(html);
-const foraDosExemplos = blocosExemplo.reduce((t, b) => t.replace(b, ""), html);
+// A calculadora mostra "R$" nos rótulos e no exemplo sem JavaScript: é ferramenta, não preço da Fornada.
+const foraDosExemplos = blocosExemplo.reduce((t, b) => t.replace(b, ""), html).replace(/<section id="calculadora">[\s\S]*?<\/section>/, "");
 const valoresFora = foraDosExemplos.match(/R\$(\s|&nbsp;)*\d[\d.,]*/g) || [];
 conferir(valoresFora.length === 0, 'valores em "R$" só dentro de blocos data-exemplo', valoresFora.join(", "));
 const termosDePreco = (html.match(/\/m[êe]s|Fundador|<h2>Planos|id="precos"|mensalidade/gi) || []);

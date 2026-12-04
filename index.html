@@ -198,76 +198,42 @@
           </div>
         </div>
 
-        <!-- 4) Motoboys: a IA própria dos entregadores (a conversa completa vem numa seção própria) -->
-        <div class="aba-painel" role="tabpanel" id="painel-motoboys" aria-labelledby="aba-motoboys" tabindex="0" data-exemplo>
+        <!-- 4) Motoboys: agente de IA que conversa com os motoboys PRÓPRIOS da padaria (nunca com o entregador do iFood) -->
+        <div class="aba-painel" role="tabpanel" id="painel-motoboys" aria-labelledby="aba-motoboys" tabindex="0">
           <div class="aba-cabecalho">
             <div>
-              <h3 class="aba-titulo">Motoboys</h3>
-              <p>Uma IA só para os entregadores: vai passar o pedido e o endereço, confirmar a retirada e a entrega e
-                avisar a loja a cada passo.</p>
+              <h3 class="aba-titulo">Agente de IA para motoboys</h3>
+              <p>A IA de entregas vai conversar pelo WhatsApp com os motoboys da sua padaria e resolver o dia a dia da
+                entrega. Teste a conversa de exemplo: aqui você faz o papel do motoboy.</p>
             </div>
-            <span class="etiqueta-exemplo">Exemplo ilustrativo</span>
           </div>
-          <div class="moto-grade">
-          <!-- Conversa de exemplo da IA de entregas com um entregador (pedido 127, do início ao fim).
-               Visual de "rádio de entregas": linha do tempo com horário e quem fala, sem bolhas nem moldura de
-               celular, para não se confundir com a conversa das clientes. -->
-          <div class="radio">
-            <p class="radio-titulo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="7" width="12" height="15" rx="2"/><path d="M9 3l6 4M9.5 12h5M9.5 16h5"/></svg>
-              Canal de entregas · pedido 127</p>
-            <ol class="radio-linha" aria-label="Conversa de exemplo entre a IA de entregas e um entregador">
-              <li class="de-ia">
-                <p class="radio-meta"><time>14:02</time> <span class="quem">IA de entregas</span></p>
-                <p>Nova entrega: pedido 127, 100 docinhos. Retirar na loja até 14h20. Destino: Av. Brasil, 45.
-                  Caixa frágil, levar na horizontal.</p>
-              </li>
-              <li class="de-entregador">
-                <p class="radio-meta"><time>14:03</time> <span class="quem">Entregador</span></p>
-                <p>Aceito. Chego em 10 minutos.</p>
-              </li>
-              <li class="de-entregador">
-                <p class="radio-meta"><time>14:14</time> <span class="quem">Entregador</span></p>
-                <p>Retirei.</p>
-              </li>
-              <li class="aviso-loja">
-                <p class="radio-meta"><time>14:14</time> <span class="quem">Aviso para a loja</span></p>
-                <p>Pedido 127 saiu para entrega.</p>
-              </li>
-              <li class="de-entregador">
-                <p class="radio-meta"><time>14:29</time> <span class="quem">Entregador</span></p>
-                <p>Entreguei.</p>
-              </li>
-              <li class="de-ia">
-                <p class="radio-meta"><time>14:29</time> <span class="quem">IA de entregas</span></p>
-                <p>Entrega confirmada. Obrigado! A próxima entrega chega por aqui.</p>
-              </li>
-              <li class="aviso-loja">
-                <p class="radio-meta"><time>14:29</time> <span class="quem">Aviso para a loja</span></p>
-                <p>Pedido 127 entregue em 27 minutos.</p>
-              </li>
-            </ol>
-          </div>
-          <ul class="entregas" aria-label="Entregas do dia">
-            <li>
-              <p class="entrega-topo">Pedido 128 · bolo de 2 kg <span>Rua das Laranjeiras, 120</span></p>
-              <ol class="etapas" aria-label="Etapas da entrega">
-                <li class="feita">Pedido passado</li>
-                <li class="feita">Retirada confirmada</li>
-                <li class="feita">A caminho</li>
-                <li>Entregue</li>
+          <p class="moto-aviso"><strong>Só para motoboy próprio da padaria.</strong> Entregadores do iFood seguem o app do
+            iFood e não conversam com a <span data-config="produto">Fornada</span>.</p>
+          <div class="atend-grade">
+            <div class="atend-lado">
+              <p class="atend-titulo">O que ela vai fazer</p>
+              <ol class="atend-passos">
+                <li><strong>Avisar que o pedido está pronto</strong> para o motoboy vir buscar.</li>
+                <li><strong>Passar endereço e observações</strong>, como "caixa frágil" ou o ponto de referência.</li>
+                <li><strong>Confirmar a retirada e a entrega</strong>, com o horário de cada uma.</li>
+                <li><strong>Avisar você de atraso</strong> ou de problema no caminho, sem você precisar ligar.</li>
               </ol>
-            </li>
-            <li>
-              <p class="entrega-topo">Pedido 127 · 100 docinhos <span>Av. Brasil, 45</span></p>
-              <ol class="etapas" aria-label="Etapas da entrega">
-                <li class="feita">Pedido passado</li>
-                <li class="feita">Retirada confirmada</li>
-                <li class="feita">A caminho</li>
-                <li class="feita">Entregue</li>
-              </ol>
-            </li>
-          </ul>
+              <p class="atend-nota">Cada passo vira um aviso para você. Na conversa de exemplo, eles aparecem na faixa
+                "Aviso para o dono".</p>
+            </div>
+            <div id="demo-moto" class="demo demo-moto">
+              <div class="demo-topo">
+                <span class="demo-avatar demo-avatar-moto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h7l2-6h-4l-2 3H5.5M15 6h3l2 5"/></svg></span>
+                <div class="demo-nome">
+                  <strong>IA de entregas</strong>
+                  <small>Canal dos motoboys · <span data-doceria>Doceria Dona Glacê</span></small>
+                </div>
+                <button type="button" class="demo-recomecar" aria-label="Recomeçar a conversa dos motoboys" title="Recomeçar a conversa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+              </div>
+              <div class="demo-mensagens" role="log" aria-live="polite" aria-label="Conversa de exemplo com o motoboy"></div>
+              <div class="demo-opcoes" aria-label="Respostas do motoboy"></div>
+              <noscript><p class="demo-aviso">Ative o JavaScript para testar a conversa.</p></noscript>
+            </div>
           </div>
         </div>
       </div>
@@ -353,9 +319,9 @@
             <span class="selo selo-breve">Em breve</span>
           </div>
           <h3>Motoboys</h3>
-          <p>Uma IA só para os entregadores: vai passar o pedido e o endereço, confirmar a retirada e a entrega e
-            avisar a loja a cada passo.</p>
-          <a class="modulo-link" href="#painel-motoboys" data-abrir-aba="aba-motoboys">Ver a conversa de exemplo</a>
+          <p>Uma IA só para os motoboys da sua padaria (não os do iFood): vai avisar que o pedido está pronto, passar
+            endereço e observações, confirmar retirada e entrega e avisar você de atraso.</p>
+          <a class="modulo-link" href="#painel-motoboys" data-abrir-aba="aba-motoboys">Testar a conversa de exemplo</a>
         </article>
       </div>
     </section>
@@ -403,6 +369,112 @@
       </div>
     </section>
 
+    <!-- Calculadora de preço mínimo no iFood: isca para a lista de espera. A conta roda no navegador
+         (js/calculadora.js + js/preco-minimo.js); os valores iniciais vêm de js/config.js. -->
+    <section id="calculadora">
+      <p class="sobretitulo">Calculadora grátis</p>
+      <h2>Qual o preço mínimo <span class="destaque">no iFood</span>?</h2>
+      <p class="intro">Descubra o menor preço que paga o custo, as taxas e ainda deixa a margem que você quer. A conta é
+        feita aqui no seu aparelho: nada é enviado.</p>
+      <div class="calc-grade">
+        <form class="calc" novalidate>
+          <div class="calc-campo">
+            <label for="calc-custo">Custo do produto (R$)</label>
+            <input id="calc-custo" name="custo" inputmode="decimal" autocomplete="off" placeholder="9,20">
+            <p class="calc-ajuda">Ingredientes de uma unidade.</p>
+          </div>
+          <div class="calc-campo">
+            <label for="calc-fixos">Custos fixos da venda (R$)</label>
+            <input id="calc-fixos" name="fixos" inputmode="decimal" autocomplete="off" placeholder="0,80">
+            <p class="calc-ajuda">Embalagem, etiqueta, entrega que você paga.</p>
+          </div>
+          <div class="calc-campo">
+            <label for="calc-comissao">Comissão do iFood (%)</label>
+            <input id="calc-comissao" name="comissao" inputmode="decimal" autocomplete="off" placeholder="23">
+          </div>
+          <div class="calc-campo">
+            <label for="calc-online">Taxa de pagamento online (%)</label>
+            <input id="calc-online" name="online" inputmode="decimal" autocomplete="off" placeholder="3,2">
+          </div>
+          <div class="calc-campo">
+            <label for="calc-margem">Margem que você quer (%)</label>
+            <input id="calc-margem" name="margem" inputmode="decimal" autocomplete="off" placeholder="30">
+            <p class="calc-ajuda">O que precisa sobrar de cada venda.</p>
+          </div>
+          <p class="calc-nota">Comissão e taxa vêm preenchidas com os valores mais citados em 2026: o iFood não publica
+            uma tabela oficial. Confira no seu contrato e troque se for diferente.</p>
+        </form>
+        <div class="calc-painel">
+          <div class="calc-resultado" aria-live="polite">
+            <noscript><p class="calc-aviso">Ative o JavaScript para usar a calculadora. Exemplo: custo de R$&nbsp;9,20,
+              custos fixos de R$&nbsp;0,80, taxas de 26,2% e margem de 30% dão um preço mínimo de R$&nbsp;22,84.</p></noscript>
+          </div>
+          <p class="calc-formula">Conta: preço mínimo = (custo + custos fixos) ÷ (1 − taxas − margem), arredondado para cima.</p>
+          <p class="calc-convite">Quer essa conta para o cardápio inteiro, com as suas vendas de verdade?
+            <a class="botao" href="#lista-espera">Quero entrar na lista</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avisos para o dono: as 4 automações aprovadas, no formato "acontece → olha → decide → avisa".
+         Números de exemplo; o scripts/check-site.mjs refaz as contas de cada data-conta. -->
+    <section id="avisos">
+      <p class="sobretitulo">Avisos para o dono</p>
+      <h2>A <span data-config="produto">Fornada</span> vai olhar <span class="destaque">seus números</span></h2>
+      <p class="intro">E avisar você antes de o prejuízo aparecer no fim do mês. Os avisos são para você: nada vai para a
+        sua cliente sem você decidir.</p>
+      <div class="avisos-grade">
+        <article class="aviso-cartao" data-aviso="fechamento">
+          <h3>Fechamento do dia</h3>
+          <p class="aviso-fluxo">Você envia os arquivos do dia (maquininha, banco, vendas do iFood) → a
+            <span data-config="produto">Fornada</span> soma por canal e desconta as taxas → explica o dia em 3 linhas.</p>
+          <div class="aviso-tela" data-exemplo data-conta="ifood=42000 taxa_ifood=2600 cartao=38000 taxa_cartao=380 pix=29000 dinheiro=15000 bruto=124000 taxas=12364 liquido=111636">
+            <p class="aviso-topo"><span>Fechamento de hoje</span> <span class="etiqueta-exemplo">Exemplo ilustrativo</span></p>
+            <ol class="aviso-linhas">
+              <li>Hoje entraram <strong>R$&nbsp;1.240,00</strong> em vendas.</li>
+              <li>As taxas levaram R$&nbsp;123,64, sendo R$&nbsp;109,20 no iFood (estimado até chegar o relatório do mês).</li>
+              <li>Ficaram <strong>R$&nbsp;1.116,36</strong> antes do custo dos produtos. PIX e dinheiro não pagaram taxa.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="aviso-cartao" data-aviso="lucro-produto">
+          <h3>Lucro real por produto</h3>
+          <p class="aviso-fluxo">Você cadastra o preço e o custo → a <span data-config="produto">Fornada</span> desconta
+            as taxas do iFood → avisa quando um produto dá prejuízo ou fica abaixo da sua margem.</p>
+          <div class="aviso-tela" data-exemplo data-conta="preco=1200 custo=920 fixos=80 taxa=2600 recebe=888 resultado=-112 minimo=1352">
+            <p class="aviso-topo"><span class="aviso-selo aviso-ruim">Prejuízo</span> <span class="etiqueta-exemplo">Exemplo ilustrativo</span></p>
+            <p class="aviso-texto"><strong>Torta de limão no iFood a R$&nbsp;12,00.</strong> Você recebe R$&nbsp;8,88 e
+              gasta R$&nbsp;10,00 para fazer e embalar: perde <strong>R$&nbsp;1,12</strong> por fatia.</p>
+            <p class="aviso-acao">Para não ter prejuízo, o preço mínimo é R$&nbsp;13,52.</p>
+          </div>
+        </article>
+
+        <article class="aviso-cartao" data-aviso="sinal-pix">
+          <h3>Sinal da encomenda por PIX</h3>
+          <p class="aviso-fluxo">Você registra a encomenda → a <span data-config="produto">Fornada</span> gera a
+            cobrança PIX do sinal e acompanha o pagamento → se o prazo vencer, avisa você e deixa o lembrete pronto.</p>
+          <div class="aviso-tela" data-exemplo data-conta="total=12000 sinal_pct=5000 sinal=6000">
+            <p class="aviso-topo"><span class="aviso-selo aviso-atencao">Sinal pendente</span> <span class="etiqueta-exemplo">Exemplo ilustrativo</span></p>
+            <p class="aviso-texto"><strong>Encomenda 31 · sábado, 14h.</strong> O sinal de R$&nbsp;60,00 (50% de
+              R$&nbsp;120,00) não foi pago em 24 horas.</p>
+            <p class="aviso-acao">O lembrete fica pronto para você enviar do WhatsApp da sua padaria.</p>
+          </div>
+        </article>
+
+        <article class="aviso-cartao" data-aviso="desconto-teto">
+          <h3>Desconto com teto</h3>
+          <p class="aviso-fluxo">Sobrou produto no fim do dia → a <span data-config="produto">Fornada</span> calcula o
+            maior desconto que ainda respeita sua margem → sugere desconto ou brinde, só nos canais da sua padaria.</p>
+          <div class="aviso-tela" data-exemplo data-conta="preco=1800 custo=900 fixos=100 taxa=0 margem=3500 desconto=261 brinde=170">
+            <p class="aviso-topo"><span class="aviso-selo aviso-bom">Sobras do dia</span> <span class="etiqueta-exemplo">Exemplo ilustrativo</span></p>
+            <p class="aviso-texto"><strong>Sobraram 8 bolos de pote de R$&nbsp;18,00.</strong> Com margem mínima de 35%,
+              o desconto pode ser de até <strong>R$&nbsp;2,61</strong> por bolo, ou um brinde que custe até R$&nbsp;1,70.</p>
+            <p class="aviso-acao">Nunca no iFood, e cada cliente recebe no máximo 1 oferta a cada 30 dias.</p>
+          </div>
+        </article>
+      </div>
+    </section>
     <section id="faq">
       <div class="secao-cabeca">
         <p class="sobretitulo">Antes de entrar</p>
@@ -424,9 +496,11 @@
       </details>
       <details>
         <summary>Vou ter que digitar cada venda à mão?</summary>
-        <p>A ideia é que não. O plano é usar o relatório de vendas que o iFood já deixa você baixar e registrar as vendas do
-          balcão e do PIX em poucos toques. A <span data-config="produto">Fornada</span> não tem parceria com o iFood nem
-          com bancos: o jeito exato de cada ligação ainda vai ser definido com quem estiver na lista.</p>
+        <p>A ideia é que não. Você vai enviar os arquivos que já consegue baixar: o relatório do iFood, o extrato da
+          maquininha e o do banco. As vendas do balcão e do PIX na chave entram em poucos toques. Como o relatório do iFood
+          só sai uma vez por mês, o dia mostra o iFood como estimado e a conta é conferida quando o relatório chega. A
+          <span data-config="produto">Fornada</span> não tem parceria com o iFood nem com bancos e não pede a senha de
+          nenhum deles.</p>
       </details>
       <details>
         <summary>Quanto vai custar?</summary>
@@ -566,6 +640,10 @@
   <script defer src="js/cardapio.js"></script>
   <script defer src="js/motor.js"></script>
   <script defer src="js/demo.js"></script>
+  <script defer src="js/motor-entregas.js"></script>
+  <script defer src="js/demo-moto.js"></script>
+  <script defer src="js/preco-minimo.js"></script>
+  <script defer src="js/calculadora.js"></script>
   <script defer src="js/lista.js"></script>
 </body>
 </html>
