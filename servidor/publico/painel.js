@@ -50,7 +50,18 @@
 
   let demo = false;
   async function iniciar() {
-    const r = await api("GET", "/api/eu");
+    let r;
+    try { r = await api("GET", "/api/eu"); } catch { r = { status: 0 }; }
+    // Sem o servidor da Fornada (ex.: página aberta no GitHub Pages), a API não existe: avisa em vez de pedir login.
+    if (r.status !== 200 && r.status !== 401) {
+      $("#tela-entrar").hidden = true;
+      $("#tela-painel").hidden = true;
+      const aviso = el("section", "bloco");
+      aviso.append(el("h1", "", "Painel fora do ar"),
+        el("p", "", "Este painel só funciona com o servidor da Fornada rodando. Ele ainda está em teste e não foi publicado."));
+      document.querySelector("main").replaceChildren(aviso);
+      return;
+    }
     const logado = r.status === 200;
     $("#tela-entrar").hidden = logado;
     $("#tela-painel").hidden = !logado;
