@@ -1,0 +1,138 @@
+/* App da Fornada (versão de teste): mesma identidade da landing.
+   Paleta de forno (creme, caramelo, chocolate), título em serif e texto na fonte do sistema. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../../fonts/fraunces-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --creme: #FBF4EC;
+  --papel: #FFFFFF;
+  --chocolate: #3B2416;
+  --texto: #4A3527;
+  --caramelo: #A8561F;
+  --borda: #9C8170;
+  --linha: #EADCCD;
+  --destaque: #E8963F;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--texto);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3 { color: var(--chocolate); line-height: 1.2; margin: 0; }
+h1, h2 { font-family: "Fraunces", Georgia, serif; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); }
+h2 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+h3 { font-size: 1.05rem; }
+
+/* Topo com a marca e o selo de versão de teste */
+.topo {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.9rem clamp(1rem, 4vw, 2rem);
+  border-bottom: 1px solid var(--linha);
+}
+.marca {
+  display: flex; align-items: center; gap: 0.5rem;
+  color: var(--chocolate); text-decoration: none;
+  font: 700 1.3rem "Fraunces", Georgia, serif;
+}
+.marca svg { width: 32px; height: 32px; }
+.selo-teste {
+  margin: 0; padding: 0.2rem 0.7rem; border-radius: 999px;
+  background: #FBE7C8; color: #6E3F0C; font-size: 0.85rem; font-weight: 600;
+}
+
+main { max-width: 860px; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2rem) 3rem; }
+.cabeca p { max-width: 62ch; }
+
+/* Blocos brancos (taxas, produto, lista) */
+.bloco {
+  background: var(--papel); border: 1px solid var(--linha); border-radius: 20px;
+  padding: clamp(1.1rem, 4vw, 1.75rem); margin-top: 1.25rem;
+}
+
+.grade-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.campo-largo { grid-column: 1 / -1; }
+.campo label { display: block; font-weight: 600; color: var(--chocolate); margin-bottom: 0.3rem; }
+.campo input, .campo select {
+  width: 100%; min-height: 48px; padding: 0.6rem 0.8rem;
+  font: inherit; color: var(--chocolate);
+  background: #FFFBF6; border: 2px solid var(--borda); border-radius: 12px;
+}
+.campo input:focus-visible, .campo select:focus-visible, button:focus-visible, .caixa input:focus-visible {
+  outline: 3px solid var(--caramelo); outline-offset: 2px;
+}
+.campo input[aria-invalid="true"] { border-color: #8A3424; background: #FDF1EE; }
+.ajuda, .nota { margin: 0.3rem 0 0; font-size: 0.875rem; color: #5E4636; }
+.erro { margin: 0; color: #8A3424; font-weight: 600; }
+.erro:empty { display: none; }
+
+.caixa { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--chocolate); min-height: 44px; }
+.caixa input { width: 22px; height: 22px; accent-color: var(--caramelo); }
+
+.alerta-estimado {
+  margin: 0 0 1rem; padding: 0.75rem 1rem; border-radius: 12px;
+  background: #FBE7C8; color: #5A3410;
+}
+
+/* Botões */
+.acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.botao, .botao-secundario {
+  min-height: 48px; padding: 0.6rem 1.4rem; border-radius: 999px;
+  font: 700 1rem system-ui, sans-serif; cursor: pointer;
+}
+.botao { background: var(--chocolate); color: #FFF7EE; border: 2px solid var(--chocolate); }
+.botao-secundario { background: transparent; color: var(--chocolate); border: 2px solid var(--chocolate); }
+.botao-link {
+  min-height: 44px; padding: 0 0.6rem; background: none; border: 0;
+  color: var(--caramelo); font: 600 0.95rem system-ui, sans-serif; text-decoration: underline; cursor: pointer;
+}
+
+/* Lista de produtos */
+.lista-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.resumo { margin: 0 0 0.75rem; font-weight: 600; color: var(--chocolate); }
+.vazio p { margin-top: 0; }
+.produtos, .canais { list-style: none; margin: 0; padding: 0; }
+.produto { border-top: 1px solid var(--linha); padding: 1rem 0; }
+.produto:first-child { border-top: 0; }
+.produto-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; }
+.produto-botoes { display: flex; }
+.produto-custo { margin: 0.15rem 0 0.6rem; font-size: 0.9rem; color: #5E4636; }
+
+.canal {
+  border-left: 4px solid #2E6B3A; border-radius: 10px;
+  background: #FFFBF6; padding: 0.6rem 0.9rem; margin-top: 0.5rem;
+}
+.canal-prejuizo { border-left-color: #8A3424; }
+.canal-abaixo { border-left-color: #B26A12; }
+.canal p { margin: 0; }
+.canal-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem 0.75rem; color: var(--chocolate); }
+.canal-conta { font-size: 0.95rem; }
+.canal-dica { font-size: 0.9rem; font-weight: 600; color: var(--chocolate); margin-top: 0.2rem !important; }
+
+.selo { padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.selo-prejuizo { background: #F8DED6; color: #8A3424; }
+.selo-abaixo { background: #FBE7C8; color: #6E3F0C; }
+.selo-ok { background: #DCEFDF; color: #2E6B3A; }
+
+.rodape { text-align: center; padding: 1.5rem 1rem 2.5rem; font-size: 0.875rem; color: #5E4636; }
+.rodape p { margin: 0 auto; max-width: 60ch; }
+.sem-js { text-align: center; font-weight: 600; }
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .botao, .botao-secundario { transition: transform 0.15s ease; }
+  .botao:active, .botao-secundario:active { transform: scale(0.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}

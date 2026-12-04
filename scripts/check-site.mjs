@@ -136,6 +136,13 @@ const taxa = (preco, bp) => Math.round(preco * bp / 10000);
   conferir(teto.desconto === d.desconto && folga === d.brinde && [d.preco, d.desconto, d.brinde].every((v) => mostra("desconto-teto", v)),
     "aviso de desconto: teto e brinde respeitam a margem mínima");
 }
+// 3b2.2) App em app/ (fase 3): fora do Google, sem link na landing até ficar pronto, taxas só na configuração
+const appHtml = ler("app/index.html");
+conferir(/<meta name="robots" content="noindex, nofollow">/.test(appHtml), "app/ fora do Google (noindex)");
+conferir(!/href="[^"]*app\//.test(html), "landing sem link para o app (decisão: só quando ficar pronto)");
+const scriptsApp = [...appHtml.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]);
+conferir(scriptsApp.length > 0 && scriptsApp.every((s) => fs.existsSync(path.join(raiz, "app", s))), "scripts do app existem", scriptsApp.join(", "));
+conferir(/Versão de teste/.test(appHtml) && /estimados/.test(appHtml), 'app avisa que é versão de teste e que as taxas são estimadas');
 // 3b3) Honestidade: a página diz que o app ainda não existe e que os números são exemplos
 conferir(/class="rodape-aviso"[^>]*>[\s\S]*?ainda não está disponível[\s\S]*?exemplos ilustrativos/.test(html),
   "rodapé avisa que o app não está disponível e que os números são exemplos");
