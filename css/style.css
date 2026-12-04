@@ -2329,3 +2329,76 @@ body {
     max-width: none;
   }
 }
+/* Aba Atendimento: lista do que a atendente vai fazer ao lado do celular da demo */
+.atend-titulo {
+  margin: 0 0 var(--esp-3);
+  font-weight: 700;
+}
+
+.atend-passos {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+.atend-passos li {
+  position: relative;
+  padding-left: 44px;
+  color: var(--texto-suave);
+  counter-increment: passo;
+}
+
+/* Número do passo num círculo pêssego */
+.atend-passos li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--pessego);
+  color: var(--pessego-texto);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+}
+
+.atend-passos strong {
+  color: var(--chocolate);
+}
+
+.atend-nota {
+  margin: var(--esp-5) 0 0;
+  padding: var(--esp-3) var(--esp-4);
+  border-left: 3px solid var(--caramelo-escuro);
+  background: var(--creme);
+  border-radius: 0 var(--raio-p) var(--raio-p) 0;
+  color: var(--chocolate);
+}
+
+.atend-grade .demo {
+  margin-top: var(--esp-6);
+}
+
+@media (min-width: 900px) {
+  .atend-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: var(--esp-8);
+    align-items: center;
+  }
+
+  .atend-grade .demo {
+    margin-top: 0;
+  }
+}
+
+/* Selo do topo: quando quebra em duas linhas, o texto fica junto da bolinha */
+.selo-hero {
+  text-align: left;
+}
