@@ -71,6 +71,21 @@ Ainda sem link na landing e fora do Google (`noindex`). Roda só no navegador: o
 - `app/fechamento.html`: fechamento do dia. Lê CSV, OFX e XLSX (leitor próprio, sem biblioteca), pergunta as colunas uma vez por tipo de arquivo, conta só o PIX recebido do extrato como venda e mostra o iFood como **estimado** no dia e **conferido** quando chega o relatório do mês. Use "Usar arquivos de exemplo" (arquivos inventados em `app/amostras-ficticias/`).
 - `app/index.html`: lucro real por produto no iFood e no balcão, com avisos de prejuízo e de margem baixa.
 
+## Servidor (versão de teste, em `servidor/`)
+
+Encomenda com sinal por PIX e desconto com teto (fases 4 e 5). Usa só o Node (`node:http` e o SQLite embutido `node:sqlite`, Node 22.5 ou mais novo), sem pacotes. Ainda não está publicado em lugar nenhum: o GitHub Pages só mostra páginas, não roda servidor.
+
+- Sinal: o dono registra a encomenda, o servidor gera o PIX do sinal (por enquanto num **provedor de mentira**), recebe o aviso de pagamento assinado e, se o prazo vencer, avisa o dono. Com o aceite da cliente, deixa pronto um lembrete que abre no WhatsApp da padaria (link wa.me, sem API do WhatsApp).
+- Desconto: calcula o maior desconto que respeita a margem, nunca no iFood. A oferta só sai para quem aceitou receber, no máximo 1 vez a cada 30 dias, sempre com "Responda SAIR". O telefone das ofertas não é guardado (só um código embaralhado).
+
+Para testar no computador:
+
+```
+node servidor/iniciar.mjs
+```
+
+Depois abra http://localhost:8080, crie uma conta e use o botão "Simular pagamento (teste)". Segredos e banco vêm de variáveis de ambiente (veja o começo de `servidor/iniciar.mjs`); o banco fica em `servidor/dados/`, fora do Git.
+
 ## Como rodar
 
 1. Baixe ou clone o repositório.

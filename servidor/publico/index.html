@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fornada · Encomendas e ofertas (versão de teste)</title>
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="marca">Fornada</p>
+    <p class="selo-teste">Versão de teste · PIX de mentira</p>
+    <p class="loja" id="loja" hidden></p>
+    <button type="button" class="botao-link" id="botao-sair" hidden>Sair</button>
+  </header>
+
+  <main>
+    <!-- Entrar ou criar conta -->
+    <section class="bloco" id="tela-entrar" hidden aria-labelledby="titulo-entrar">
+      <h1 id="titulo-entrar">Entrar</h1>
+      <form id="form-entrar" class="grade" novalidate>
+        <div class="campo campo-largo" id="campo-loja" hidden>
+          <label for="ent-loja">Nome da loja</label>
+          <input id="ent-loja" autocomplete="organization">
+        </div>
+        <div class="campo"><label for="ent-email">E-mail</label><input id="ent-email" type="email" autocomplete="email"></div>
+        <div class="campo"><label for="ent-senha">Senha (8 ou mais caracteres)</label><input id="ent-senha" type="password" autocomplete="current-password"></div>
+        <p class="erro campo-largo" id="erro-entrar" role="alert"></p>
+        <div class="acoes campo-largo">
+          <button type="submit" class="botao" id="botao-entrar">Entrar</button>
+          <button type="button" class="botao-secundario" id="botao-trocar">Criar conta</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="tela-painel" hidden>
+      <!-- Fase 4: encomenda com sinal -->
+      <section class="bloco" aria-labelledby="titulo-nova">
+        <h1 id="titulo-nova">Nova encomenda com sinal</h1>
+        <form id="form-encomenda" class="grade" novalidate>
+          <div class="campo campo-largo"><label for="enc-descricao">O que foi encomendado</label><input id="enc-descricao" autocomplete="off" placeholder="Ex.: bolo de chocolate 2 kg"></div>
+          <div class="campo"><label for="enc-retirada">Dia da retirada</label><input id="enc-retirada" type="date"></div>
+          <div class="campo"><label for="enc-total">Total (R$)</label><input id="enc-total" inputmode="decimal" autocomplete="off" placeholder="120,00"></div>
+          <div class="campo"><label for="enc-pct">Sinal (%)</label><input id="enc-pct" inputmode="decimal" value="50" autocomplete="off"></div>
+          <div class="campo"><label for="enc-prazo">Prazo para pagar o sinal (horas)</label><input id="enc-prazo" inputmode="numeric" value="24" autocomplete="off"></div>
+          <div class="campo"><label for="enc-telefone">WhatsApp da cliente (opcional)</label><input id="enc-telefone" type="tel" autocomplete="off" placeholder="(15) 99999-0000"></div>
+          <label class="caixa campo-largo"><input type="checkbox" id="enc-aceite"><span>A cliente aceitou receber avisos deste pedido pelo WhatsApp</span></label>
+          <p class="erro campo-largo" id="erro-encomenda" role="alert"></p>
+          <div class="acoes campo-largo"><button type="submit" class="botao">Registrar e gerar o PIX do sinal</button></div>
+        </form>
+      </section>
+
+      <section class="bloco" aria-labelledby="titulo-avisos">
+        <h2 id="titulo-avisos">Avisos</h2>
+        <ul class="lista" id="avisos" aria-live="polite"></ul>
+      </section>
+
+      <section class="bloco" aria-labelledby="titulo-encomendas">
+        <h2 id="titulo-encomendas">Encomendas</h2>
+        <ul class="lista" id="encomendas"></ul>
+      </section>
+
+      <!-- Fase 5: desconto com teto e ofertas -->
+      <section class="bloco" aria-labelledby="titulo-sobras">
+        <h2 id="titulo-sobras">Sobras do dia: desconto com teto</h2>
+        <form id="form-desconto" class="grade" novalidate>
+          <div class="campo"><label for="des-produto">Produto</label><input id="des-produto" autocomplete="off" placeholder="bolo de pote"></div>
+          <div class="campo"><label for="des-preco">Preço normal (R$)</label><input id="des-preco" inputmode="decimal" autocomplete="off" placeholder="18,00"></div>
+          <div class="campo"><label for="des-custo">Custo (R$)</label><input id="des-custo" inputmode="decimal" autocomplete="off" placeholder="9,00"></div>
+          <div class="campo"><label for="des-fixos">Custos fixos da venda (R$)</label><input id="des-fixos" inputmode="decimal" autocomplete="off" placeholder="1,00"></div>
+          <div class="campo">
+            <label for="des-canal">Canal</label>
+            <select id="des-canal">
+              <option value="balcao">Balcão</option><option value="pix" selected>PIX</option>
+              <option value="whatsapp">WhatsApp da padaria</option><option value="ifood">iFood</option>
+            </select>
+          </div>
+          <div class="campo"><label for="des-taxa">Taxa do canal (%)</label><input id="des-taxa" inputmode="decimal" value="0" autocomplete="off"></div>
+          <div class="campo"><label for="des-margem">Margem mínima (%)</label><input id="des-margem" inputmode="decimal" value="35" autocomplete="off"></div>
+          <div class="campo"><label for="des-pedido">Desconto que você quer dar (%)</label><input id="des-pedido" inputmode="decimal" autocomplete="off" placeholder="em branco = o máximo"></div>
+          <p class="resultado campo-largo" id="resultado-desconto" aria-live="polite"></p>
+        </form>
+
+        <h3>Mandar a oferta para uma cliente</h3>
+        <p class="ajuda">Só para quem aceitou receber ofertas, no máximo 1 vez a cada 30 dias, sempre com "Responda SAIR".
+          A mensagem sai do WhatsApp da sua padaria: o app abre a conversa com o texto pronto e você envia.</p>
+        <form id="form-oferta" class="grade" novalidate>
+          <div class="campo"><label for="ofe-telefone">WhatsApp da cliente</label><input id="ofe-telefone" type="tel" autocomplete="off"></div>
+          <div class="acoes campo-largo">
+            <button type="submit" class="botao">Gerar oferta</button>
+            <button type="button" class="botao-secundario" id="botao-aceite">Registrar que ela aceitou ofertas</button>
+            <button type="button" class="botao-secundario" id="botao-saiu">Ela pediu para sair</button>
+          </div>
+          <p class="resultado campo-largo" id="resultado-oferta" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script defer src="painel.js"></script>
+</body>
+</html>

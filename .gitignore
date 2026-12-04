@@ -5,3 +5,7 @@ CLAUDE.md
 # Arquivos reais de padarias (fase 2): nunca no repositório
 amostras-reais/
 app/amostras-reais/
+
+# Banco do servidor (dados das lojas): nunca no repositório
+servidor/dados/
+*.db

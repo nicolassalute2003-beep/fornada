@@ -1,0 +1,51 @@
+/* Painel do servidor (versão de teste): mesma paleta de forno do site, título em serif e texto na fonte do sistema. */
+:root { --creme: #FBF4EC; --chocolate: #3B2416; --texto: #4A3527; --caramelo: #A8561F; --borda: #9C8170; --linha: #EADCCD; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--creme); color: var(--texto); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3 { color: var(--chocolate); line-height: 1.2; margin: 0 0 0.75rem; }
+h1, h2, .marca { font-family: Georgia, "Times New Roman", serif; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.35rem; } h3 { font-size: 1.05rem; margin-top: 1.5rem; }
+
+.topo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.8rem clamp(1rem, 4vw, 2rem); border-bottom: 1px solid var(--linha); }
+.marca { margin: 0; font-size: 1.3rem; font-weight: 700; color: var(--chocolate); }
+.selo-teste { margin: 0; padding: 0.15rem 0.7rem; border-radius: 999px; background: #FBE7C8; color: #6E3F0C; font-size: 0.85rem; font-weight: 600; }
+.loja { margin: 0 0 0 auto; font-weight: 600; color: var(--chocolate); }
+
+main { max-width: 860px; margin: 0 auto; padding: 1.25rem clamp(1rem, 4vw, 2rem) 3rem; }
+.bloco { background: #fff; border: 1px solid var(--linha); border-radius: 20px; padding: clamp(1.1rem, 4vw, 1.75rem); margin-top: 1.25rem; }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.campo-largo { grid-column: 1 / -1; }
+.campo label { display: block; font-weight: 600; color: var(--chocolate); margin-bottom: 0.3rem; }
+.campo input, .campo select { width: 100%; min-height: 48px; padding: 0.6rem 0.8rem; font: inherit; color: var(--chocolate); background: #FFFBF6; border: 2px solid var(--borda); border-radius: 12px; }
+.campo input[aria-invalid="true"] { border-color: #8A3424; background: #FDF1EE; }
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--caramelo); outline-offset: 2px; }
+.caixa { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--chocolate); min-height: 44px; }
+.caixa input { width: 22px; height: 22px; accent-color: var(--caramelo); flex: none; }
+.ajuda { font-size: 0.9rem; color: #5E4636; }
+.erro { margin: 0; color: #8A3424; font-weight: 600; }
+.erro:empty, .resultado:empty { display: none; }
+.resultado { margin: 0; padding: 0.75rem 1rem; border-radius: 12px; background: #FFF6E8; color: var(--chocolate); }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.botao, .botao-secundario, .botao-whats { display: inline-flex; align-items: center; min-height: 48px; padding: 0.6rem 1.3rem; border-radius: 999px; font: 700 1rem system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+.botao { background: var(--chocolate); color: #FFF7EE; border: 2px solid var(--chocolate); }
+.botao-secundario { background: transparent; color: var(--chocolate); border: 2px solid var(--chocolate); }
+.botao-whats { background: #2E6B3A; color: #fff; border: 2px solid #2E6B3A; }
+.botao-link { min-height: 44px; padding: 0 0.5rem; background: none; border: 0; color: var(--caramelo); font: 600 0.95rem system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
+
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista > li { padding: 0.9rem 0; border-top: 1px solid var(--linha); }
+.lista > li:first-child { border-top: 0; }
+.lista p { margin: 0.15rem 0; }
+.vazio { color: #5E4636; }
+.chip { display: inline-block; padding: 0 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.chip-pendente { background: #FBE7C8; color: #6E3F0C; }
+.chip-pago { background: #DCEFDF; color: #2E6B3A; }
+.copia { display: block; overflow-wrap: anywhere; font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; background: #F6EEE6; padding: 0.4rem 0.6rem; border-radius: 8px; margin: 0.4rem 0; }
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .botao, .botao-secundario, .botao-whats { transition: transform 0.15s ease; }
+  .botao:active, .botao-secundario:active, .botao-whats:active { transform: scale(0.97); }
+}
