@@ -96,22 +96,26 @@
       <p class="intro">As 4 partes da <span data-config="produto">Fornada</span>, num painel só. Toque nas abas.
         Os números são de exemplo: o app está em desenvolvimento.</p>
 
+      <!-- Palco: a janela do app fica parada (sticky) e os textos das 4 partes passam ao lado.
+           Cada texto, ao cruzar o meio da tela, troca a aba (js/painel.js, com IntersectionObserver). -->
+      <div class="painel-palco">
       <div class="painel-app">
+        <!-- Barra de cima da janela: marca e quanto do painel já foi visto (decoração) -->
+        <div class="painel-barra" aria-hidden="true">
+          <span class="painel-marca"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#3B2416"/><path d="M5 22.5C5 15.6 9.9 10 16 10s11 5.6 11 12.5v.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="#E8963F"/><path d="M11.5 21v-2.6M16 21v-4.8M20.5 21v-7" fill="none" stroke="#3B2416" stroke-width="2.3" stroke-linecap="round"/></svg><span data-config="produto">Fornada</span></span>
+          <span class="painel-progresso" hidden><span class="progresso-trilho"><span></span></span><span class="progresso-texto">1 de 4</span></span>
+        </div>
         <!-- Abas: escondidas sem JavaScript (aí os 4 painéis aparecem em sequência).
              role="tablist"/"tab"/"tabpanel" dizem ao leitor de tela que isto é um conjunto de abas. -->
         <div class="abas" role="tablist" aria-label="Partes do app" hidden>
           <button type="button" class="aba" role="tab" id="aba-financeiro" aria-controls="painel-financeiro" aria-selected="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>
-            Financeiro</button>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><span class="aba-nome">Financeiro</span></button>
           <button type="button" class="aba" role="tab" id="aba-administrativo" aria-controls="painel-administrativo" aria-selected="false" tabindex="-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>
-            Encomendas e estoque</button>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg><span class="aba-nome">Encomendas e estoque</span></button>
           <button type="button" class="aba" role="tab" id="aba-atendimento" aria-controls="painel-atendimento" aria-selected="false" tabindex="-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l-1.5 3.5L8 20a9 9 0 1 0-3-2z"/></svg>
-            Atendimento</button>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l-1.5 3.5L8 20a9 9 0 1 0-3-2z"/></svg><span class="aba-nome">Atendimento</span></button>
           <button type="button" class="aba" role="tab" id="aba-motoboys" aria-controls="painel-motoboys" aria-selected="false" tabindex="-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h7l2-6h-4l-2 3H5.5M15 6h3l2 5"/></svg>
-            Motoboys</button>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h7l2-6h-4l-2 3H5.5M15 6h3l2 5"/></svg><span class="aba-nome">Motoboys</span></button>
         </div>
 
         <!-- 1) Financeiro: aberto por padrão -->
@@ -173,17 +177,6 @@
               <p>A atendente vai responder as clientes e anotar as encomendas. Teste a conversa de exemplo, com uma doceria fictícia.</p>
             </div>
           </div>
-          <div class="atend-grade">
-            <div class="atend-lado">
-              <p class="atend-titulo">O que ela vai fazer</p>
-              <ol class="atend-passos">
-                <li><strong>Montar a encomenda</strong> numa conversa guiada: sabor, tamanho e data.</li>
-                <li><strong>Conferir a vaga do dia</strong> antes de aceitar o pedido.</li>
-                <li><strong>Calcular o total e o sinal</strong> e cobrar o sinal por PIX.</li>
-                <li><strong>Chamar você</strong> quando a cliente pedir para falar com uma pessoa.</li>
-              </ol>
-              <p class="atend-nota">A encomenda anotada vai entrar na produção do dia, no estoque e no lucro.</p>
-            </div>
       <div id="demo" class="demo">
         <div class="demo-topo">
           <span class="demo-avatar" aria-hidden="true">DG</span>
@@ -198,7 +191,6 @@
         <button type="button" class="demo-humano">Falar com uma pessoa</button>
         <noscript><p class="demo-aviso">Ative o JavaScript para testar a demo.</p></noscript>
       </div>
-          </div>
         </div>
 
         <!-- 4) Motoboys: agente de IA que conversa com os motoboys PRÓPRIOS da padaria (nunca com o entregador do iFood) -->
@@ -210,20 +202,6 @@
                 entrega. Teste a conversa de exemplo: aqui você faz o papel do motoboy.</p>
             </div>
           </div>
-          <p class="moto-aviso"><strong>Só para motoboy próprio da padaria.</strong> Entregadores do iFood seguem o app do
-            iFood e não conversam com a <span data-config="produto">Fornada</span>.</p>
-          <div class="atend-grade">
-            <div class="atend-lado">
-              <p class="atend-titulo">O que ela vai fazer</p>
-              <ol class="atend-passos">
-                <li><strong>Avisar que o pedido está pronto</strong> para o motoboy vir buscar.</li>
-                <li><strong>Passar endereço e observações</strong>, como "caixa frágil" ou o ponto de referência.</li>
-                <li><strong>Confirmar a retirada e a entrega</strong>, com o horário de cada uma.</li>
-                <li><strong>Avisar você de atraso</strong> ou de problema no caminho, sem você precisar ligar.</li>
-              </ol>
-              <p class="atend-nota">Cada passo vira um aviso para você. Na conversa de exemplo, eles aparecem na faixa
-                "Aviso para o dono".</p>
-            </div>
             <div id="demo-moto" class="demo demo-moto">
               <div class="demo-topo">
                 <span class="demo-avatar demo-avatar-moto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h7l2-6h-4l-2 3H5.5M15 6h3l2 5"/></svg></span>
@@ -237,8 +215,65 @@
               <div class="demo-opcoes" aria-label="Respostas do motoboy"></div>
               <noscript><p class="demo-aviso">Ative o JavaScript para testar a conversa.</p></noscript>
             </div>
-          </div>
         </div>
+      </div>
+
+      <!-- Os textos das 4 partes, na ordem das abas. data-aba diz qual aba cada um abre. -->
+      <div class="painel-partes">
+        <article class="parte" data-aba="0">
+          <div class="parte-cabeca">
+            <span class="parte-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></span>
+            <h3>Financeiro</h3>
+          </div>
+          <p>Uma venda, do preço até o lucro que fica com você.</p>
+          <ul class="parte-lista">
+            <li>Lucro de cada venda, canal por canal</li>
+            <li>Lucro e margem de cada produto</li>
+            <li>Taxas do iFood, do PIX e da maquininha descontadas</li>
+            <li>Custo de produção puxado da ficha técnica</li>
+          </ul>
+        </article>
+        <article class="parte" data-aba="1">
+          <div class="parte-cabeca">
+            <span class="parte-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span>
+            <h3>Encomendas e estoque</h3>
+          </div>
+          <p>O administrativo da padaria, da encomenda ao caixa.</p>
+          <p class="parte-nota"><strong>Ficha técnica dos produtos</strong>: o custo de cada receita, que o Financeiro usa
+            para calcular o lucro real.</p>
+        </article>
+        <article class="parte" data-aba="2">
+          <div class="parte-cabeca">
+            <span class="parte-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l-1.5 3.5L8 20a9 9 0 1 0-3-2z"/></svg></span>
+            <h3>Atendimento no WhatsApp</h3>
+          </div>
+          <p class="atend-titulo">O que ela vai fazer</p>
+          <ol class="atend-passos">
+            <li><strong>Montar a encomenda</strong> numa conversa guiada: sabor, tamanho e data.</li>
+            <li><strong>Conferir a vaga do dia</strong> antes de aceitar o pedido.</li>
+            <li><strong>Calcular o total e o sinal</strong> e cobrar o sinal por PIX.</li>
+            <li><strong>Chamar você</strong> quando a cliente pedir para falar com uma pessoa.</li>
+          </ol>
+          <p class="atend-nota">A encomenda anotada vai entrar na produção do dia, no estoque e no lucro.</p>
+        </article>
+        <article class="parte" data-aba="3">
+          <div class="parte-cabeca">
+            <span class="parte-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h7l2-6h-4l-2 3H5.5M15 6h3l2 5"/></svg></span>
+            <h3>Agente de IA para motoboys</h3>
+          </div>
+          <p class="moto-aviso"><strong>Só para motoboy próprio da padaria.</strong> Entregadores do iFood seguem o app do
+            iFood e não conversam com a <span data-config="produto">Fornada</span>.</p>
+          <p class="atend-titulo">O que ela vai fazer</p>
+          <ol class="atend-passos">
+            <li><strong>Avisar que o pedido está pronto</strong> para o motoboy vir buscar.</li>
+            <li><strong>Passar endereço e observações</strong>, como "caixa frágil" ou o ponto de referência.</li>
+            <li><strong>Confirmar a retirada e a entrega</strong>, com o horário de cada uma.</li>
+            <li><strong>Avisar você de atraso</strong> ou de problema no caminho, sem você precisar ligar.</li>
+          </ol>
+          <p class="atend-nota">Cada passo vira um aviso para você. Na conversa de exemplo, eles aparecem na faixa
+            "Aviso para o dono".</p>
+        </article>
+      </div>
       </div>
     </section>
 

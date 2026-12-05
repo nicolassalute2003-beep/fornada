@@ -2805,3 +2805,280 @@ header {
   border-color: var(--chocolate-claro);
   box-shadow: 0 0 0 1px var(--chocolate-claro), 0 30px 60px rgba(59, 36, 22, 0.16), var(--sombra-2);
 }
+
+/* ==========================================================================
+   Redesenho, fase 2: painel parado (sticky) com troca de aba pela rolagem
+   A janela do app fica parada e os textos das 4 partes (.parte) passam ao lado.
+   Só com a classe .com-rolagem (posta pelo js/painel.js): sem JS, tudo aparece em sequência.
+   ========================================================================== */
+
+/* Barra de cima da janela: marca + quanto do painel já foi visto */
+.painel-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  border-bottom: 1px solid var(--borda-suave);
+  background: var(--branco);
+}
+
+.painel-marca {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  color: var(--chocolate);
+}
+
+.painel-marca svg {
+  width: 22px;
+  height: 22px;
+}
+
+.painel-progresso {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-size: var(--fs-xs);
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.painel-progresso[hidden] {
+  display: none;
+}
+
+.progresso-trilho {
+  width: 72px;
+  height: 6px;
+  border-radius: var(--raio-pilula);
+  background: var(--trilho);
+  overflow: hidden;
+}
+
+.progresso-trilho span {
+  display: block;
+  height: 100%;
+  background: var(--caramelo-vivo);
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0.25));
+}
+
+/* Textos das 4 partes, no fundo chocolate */
+.painel-partes {
+  display: grid;
+  gap: var(--esp-5);
+  margin-top: var(--esp-6);
+}
+
+.parte {
+  display: grid;
+  gap: var(--esp-3);
+  align-content: start;
+  padding: var(--esp-5);
+  border-radius: var(--raio-m);
+  background: var(--chocolate-medio);
+  border: 1px solid var(--chocolate-claro);
+  color: var(--areia-no-escuro);            /* 8,3:1 no chocolate-médio */
+}
+
+.parte p {
+  margin: 0;
+}
+
+.parte-cabeca {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.parte-icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--chocolate-claro);
+  color: var(--caramelo-claro);
+}
+
+.parte-icone svg {
+  width: 22px;
+  height: 22px;
+}
+
+.parte h3 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-lg);
+  line-height: 1.15;
+  color: var(--creme);
+}
+
+.parte strong {
+  color: var(--creme);
+}
+
+.parte-lista {
+  display: grid;
+  gap: var(--esp-2);
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.parte-lista li::marker {
+  color: var(--caramelo-vivo);
+}
+
+.parte-nota,
+.parte .atend-nota {
+  margin: 0;
+  padding: var(--esp-3) var(--esp-4);
+  border: 1px dashed var(--chocolate-claro);
+  border-radius: var(--raio-p);
+  background: var(--chocolate);
+  color: var(--areia-no-escuro);
+}
+
+.parte .atend-titulo {
+  margin: 0;
+  color: var(--creme);
+}
+
+.parte .atend-passos li {
+  color: var(--areia-no-escuro);
+}
+
+.parte .atend-passos li::before {
+  background: var(--caramelo-vivo);
+  color: var(--chocolate);                  /* 5,8:1 */
+}
+
+.parte .moto-aviso {
+  margin: 0;
+}
+
+/* A demo dentro da janela: sem a moldura grossa de celular */
+.aba-painel .demo {
+  max-width: none;
+  margin: 0;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-m);
+  box-shadow: none;
+}
+
+/* ---- Com JS: palco com janela parada ---- */
+.com-rolagem .painel-app {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.com-rolagem .abas {
+  flex: none;
+  display: flex;
+}
+
+.com-rolagem .aba {
+  flex: 1 1 0;
+}
+
+/* Só o painel aberto cresce e rola por dentro, se não couber */
+.com-rolagem .aba-painel:not([hidden]) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Computador: textos à esquerda, janela parada à direita */
+@media (min-width: 900px) {
+  .painel-palco.com-rolagem {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 4vw, 64px);
+    margin-top: var(--esp-6);
+  }
+
+  .com-rolagem .painel-app {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 96px;
+    height: min(680px, calc(100vh - 120px));
+    max-width: none;
+    margin: 0;
+  }
+
+  .com-rolagem .painel-partes {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 0;
+    margin: 0;
+    padding: 16vh 0 22vh;
+  }
+
+  .com-rolagem .parte {
+    min-height: 62vh;
+    align-content: center;
+    padding: var(--esp-5) 0;
+    background: transparent;
+    border: 0;
+  }
+}
+
+/* Celular e tablet: janela parada no alto, textos passam por baixo dela */
+@media (max-width: 899px) {
+  .com-rolagem .painel-app {
+    position: sticky;
+    top: 72px;
+    z-index: 2;
+    height: min(60svh, 540px);
+    margin-top: var(--esp-5);
+    /* a sombra chocolate em cima tapa a fresta entre o topo fixo e a janela */
+    box-shadow: 0 -14px 0 0 var(--chocolate), 0 0 0 1px var(--chocolate-claro), var(--sombra-2);
+  }
+
+  .com-rolagem .painel-partes {
+    gap: 0;
+    margin-top: 0;
+    padding-bottom: 6svh;
+  }
+
+  .com-rolagem .parte {
+    position: relative;
+    z-index: 1;
+    margin-top: 30svh;
+  }
+
+  .com-rolagem .parte:first-child {
+    margin-top: 22svh;
+  }
+
+  .com-rolagem .aba-painel {
+    padding: var(--esp-4);
+  }
+
+  .com-rolagem .demo-mensagens {
+    height: 260px;
+  }
+}
+
+/* A parte que está na janela: ícone aceso; as outras um pouco apagadas (texto continua acima de 4,5:1) */
+.com-rolagem .parte {
+  opacity: 0.72;
+}
+
+.com-rolagem .parte.ativa {
+  opacity: 1;
+}
+
+.com-rolagem .parte.ativa .parte-icone {
+  background: var(--caramelo-vivo);
+  border-color: var(--caramelo-vivo);
+  color: var(--chocolate);
+}

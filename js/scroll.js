@@ -49,7 +49,7 @@
   const barra = document.querySelector(".barra-acao");
   if (barra && temObservador) {
     const linkBarra = barra.querySelector("a");
-    const vigiados = [".hero-botoes", "#lista-espera", "footer"]
+    const vigiados = [".hero-botoes", "#painel", "#lista-espera", "footer"]
       .map(function (seletor) { return document.querySelector(seletor); })
       .filter(Boolean);
     const naTela = new Set();

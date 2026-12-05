@@ -63,7 +63,12 @@ conferir(titulosModulos.join(" | ") === "Financeiro | Administrativo | Atendimen
 conferir(modulos.length === 4 && modulos.every((m) => /class="icone"[^>]*><svg/.test(m) && /selo-breve">Em breve</.test(m)),
   'cada parte tem ícone SVG e o selo "Em breve"');
 conferir(/"fin fin ate"\s*"fin fin mot"/.test(css), "Financeiro é o maior cartão (2 colunas × 2 linhas no computador)");
-conferir(!/como-funciona|class="(celular|tela|passo)\b/.test(html), "sem o celular fixo que troca de tela na rolagem");
+// Redesenho (05/12/2026): o painel fica parado e troca de aba pela rolagem, mas sem moldura de celular
+conferir(!/como-funciona|class="celular\b/.test(html), "sem moldura de celular");
+const partesPainel = [...html.matchAll(/<article class="parte" data-aba="(\d)"/g)].map((m) => m[1]).join("");
+conferir(/class="painel-palco"/.test(html) && partesPainel === "0123", "painel parado com os textos das 4 partes, na ordem das abas", partesPainel);
+conferir(/new IntersectionObserver\(/.test(js) && /\.com-rolagem \.painel-app\s*\{[^}]*position:\s*sticky/.test(css),
+  "troca de aba pela rolagem (IntersectionObserver) e janela sticky só com JS");
 
 // 3b2) Agente de IA para motoboys: demo de conversa como a do atendimento, só para motoboy próprio da padaria
 const painelMoto = (html.match(/id="painel-motoboys"[\s\S]*?<\/section>/) || [""])[0];
