@@ -214,3 +214,45 @@ main { max-width: 860px; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2rem) 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }
 }
+
+/* ==========================================================================
+   Encomendas e ofertas (app/encomendas.html) e cópia de segurança
+   ========================================================================== */
+.visualmente-oculto {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.subtitulo { margin-top: 1.5rem; }
+.resultado { margin: 0; font-weight: 600; color: var(--chocolate); }
+.resultado:empty { display: none; }
+.vazio[hidden] { display: none; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+.filtro {
+  min-height: 44px; padding: 0 1rem; border-radius: 999px; cursor: pointer;
+  font: inherit; font-weight: 600; color: var(--chocolate);
+  background: transparent; border: 2px solid var(--linha);
+}
+.filtro[aria-pressed="true"] { background: var(--chocolate); border-color: var(--chocolate); color: #FFF7EE; }
+
+.selo-neutro { background: #F1E7DD; color: #5E4636; }
+.nota-alerta { color: #8A3424; font-weight: 600; }
+.encomenda h3 { overflow-wrap: anywhere; }
+.acoes-encomenda { margin-top: 0.75rem; align-items: center; }
+.acoes-encomenda a { text-decoration: none; display: inline-flex; align-items: center; }
+
+/* Código PIX: fica fechado até a pessoa abrir; dá para selecionar e copiar */
+.pix-caixa { margin-top: 0.5rem; }
+.pix-caixa summary { cursor: pointer; font-weight: 600; color: var(--chocolate); min-height: 44px; display: flex; align-items: center; }
+.pix-codigo {
+  width: 100%; padding: 0.6rem 0.8rem; resize: vertical;
+  font: 0.85rem/1.4 ui-monospace, Consolas, monospace; color: var(--chocolate);
+  background: #FFFBF6; border: 2px dashed var(--borda); border-radius: 12px; overflow-wrap: anywhere;
+}
+
+.lista-avisos { list-style: none; margin: 0; padding: 0; }
+.aviso-item { padding: 0.75rem 1rem; margin-top: 0.5rem; border-radius: 12px; background: #FDF1EE; color: #8A3424; font-weight: 600; }
+.aviso-vazio { color: #5E4636; }
+
+.botao-arquivo { display: inline-flex; align-items: center; cursor: pointer; }
+.botao-arquivo:focus-within { outline: 3px solid var(--caramelo); outline-offset: 2px; }

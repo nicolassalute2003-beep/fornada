@@ -22,6 +22,7 @@
   <nav class="menu-app" aria-label="Partes do app">
     <a href="fechamento.html" aria-current="page">Fechamento do dia</a>
     <a href="index.html">Lucro por produto</a>
+    <a href="encomendas.html">Encomendas e ofertas</a>
   </nav>
 
   <main id="conteudo">
@@ -162,6 +163,19 @@
       </form>
       <div class="conferencia" id="conferencia" aria-live="polite"></div>
     </section>
+    <!-- Cópia de segurança: os dados vivem só neste navegador (js/copia-seguranca.js) -->
+    <section class="bloco" aria-labelledby="titulo-copia">
+      <h2 id="titulo-copia">Cópia de segurança</h2>
+      <p class="ajuda">Seus dados ficam só neste navegador. Baixe uma cópia de vez em quando (e guarde no Drive ou no
+        WhatsApp para você mesmo): se trocar de celular ou limpar o navegador, é só restaurar. A cópia leva tudo:
+        produtos, fechamentos, encomendas e ofertas.</p>
+      <div class="acoes">
+        <button type="button" class="botao-secundario" id="botao-baixar-copia">Baixar cópia dos dados</button>
+        <label class="botao-secundario botao-arquivo" for="arquivo-copia">Restaurar uma cópia</label>
+        <input type="file" id="arquivo-copia" accept=".json,application/json" class="visualmente-oculto">
+      </div>
+      <p class="nota" id="status-copia" role="status"></p>
+    </section>
   </main>
 
   <footer class="rodape">
@@ -173,6 +187,7 @@
   <script defer src="../js/preco-minimo.js"></script>
   <script defer src="dados/taxas-padrao.js"></script>
   <script defer src="js/armazenamento.js"></script>
+  <script defer src="js/copia-seguranca.js"></script>
   <script defer src="js/valores.js"></script>
   <script defer src="js/ler-csv.js"></script>
   <script defer src="js/ler-ofx.js"></script>
