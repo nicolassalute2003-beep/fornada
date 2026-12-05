@@ -158,6 +158,7 @@
     item.textContent = nome + ": " + doDia.length + (doDia.length === 1 ? " lançamento" : " lançamentos") + " de " +
       dataBr(campoDia.value) + " (" + (escolha.origem === "banco" ? "extrato do banco" : "maquininha") + ")" +
       (outrosDias ? "; " + outrosDias + " de outros dias ficaram de fora" : "") +
+      (res.naoVendas ? "; " + res.naoVendas + " linhas que não são venda (saldo, saque, devolução) ficaram de fora" : "") +
       (res.ignoradas ? "; " + res.ignoradas + " linhas sem data ou valor foram puladas" : "") + ".";
     desenharExtrato();
     desenhar();

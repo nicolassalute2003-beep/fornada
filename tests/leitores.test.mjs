@@ -128,3 +128,23 @@ test("classificação do extrato: só PIX recebido conta como venda", () => {
   assert.equal(M.classificar("DEPOSITO", 1000), "outro");
   assert.equal(M.normalizarForma("Crédito parcelado 3x"), "credito");
 });
+
+test("relatório de liberações do Mercado Pago (fictício): só release/payment conta, com data da venda e tipo de pagamento", () => {
+  const tab = lerCsv(amostra("mercadopago-liberacoes.csv"));
+  const mapa = M.sugerir(tab.cabecalho);
+  assert.equal(tab.cabecalho[mapa.data], "TRANSACTION_DATE"); // data da venda, não a da liberação (DATE)
+  assert.equal(tab.cabecalho[mapa.valor], "GROSS_AMOUNT");
+  assert.equal(tab.cabecalho[mapa.liquido], "NET_CREDIT_AMOUNT");
+  assert.equal(tab.cabecalho[mapa.forma], "PAYMENT_METHOD_TYPE");
+  assert.ok(M.completo(mapa, "maquininha"));
+  const res = M.aplicar(tab, mapa, "maquininha");
+  assert.equal(res.naoVendas, 3); // saldo inicial, devolução e saque
+  assert.deepEqual(res.lancamentos.map((l) => [l.forma, l.valor, l.liquido]),
+    [["debito", 2400, 2348], ["pix", 1500, 1493], ["credito", 8950, 8505]]);
+});
+
+test("o filtro do Mercado Pago não atinge outras maquininhas nem o extrato", () => {
+  const res = M.aplicar(lerCsv(amostra("maquininha.csv")), M.sugerir(lerCsv(amostra("maquininha.csv")).cabecalho), "maquininha");
+  assert.equal(res.naoVendas, 0);
+  assert.ok(res.lancamentos.length > 0);
+});

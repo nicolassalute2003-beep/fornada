@@ -68,7 +68,7 @@ scripts/check-site.mjs verificação estática da página
 
 Ainda sem link na landing e fora do Google (`noindex`). Roda só no navegador: os arquivos são lidos no aparelho e os dados ficam no `localStorage`.
 
-- `app/fechamento.html`: fechamento do dia. Lê CSV, OFX e XLSX (leitor próprio, sem biblioteca), pergunta as colunas uma vez por tipo de arquivo, conta só o PIX recebido do extrato como venda e mostra o iFood como **estimado** no dia e **conferido** quando chega o relatório do mês. Use "Usar arquivos de exemplo" (arquivos inventados em `app/amostras-ficticias/`).
+- `app/fechamento.html`: fechamento do dia. Lê CSV, OFX e XLSX (leitor próprio, sem biblioteca), pergunta as colunas uma vez por tipo de arquivo, conta só o PIX recebido do extrato como venda e mostra o iFood como **estimado** no dia e **conferido** quando chega o relatório do mês. Use "Usar arquivos de exemplo" (arquivos inventados em `app/amostras-ficticias/`). Também reconhece o **relatório de liberações do Mercado Pago** (colunas da documentação oficial): conta só as linhas de venda (`release` + `payment`), usa a data da venda (`TRANSACTION_DATE`) e deixa de fora saldo, saque e devolução. Exemplo inventado: `app/amostras-ficticias/mercadopago-liberacoes.csv`.
 - `app/index.html`: lucro real por produto no iFood e no balcão, com avisos de prejuízo e de margem baixa.
 
 ## Servidor (versão de teste, em `servidor/`)

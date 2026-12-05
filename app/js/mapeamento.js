@@ -18,22 +18,27 @@
     liquido: "Valor líquido / repasse", descricao: "Descrição / histórico"
   };
 
-  // Palpites pelo nome da coluna (sem acento, minúsculas). A ordem importa: "valor liquido" antes de "valor".
+  // Palpites pelo nome da coluna (sem acento, minúsculas). Cada campo tem uma lista de regras em ordem de
+  // preferência: a primeira regra que achar uma coluna ganha. A ordem dos campos importa: "valor liquido" antes de "valor".
+  // As regras exatas em inglês são do "Relatório de liberações" do Mercado Pago (colunas da documentação oficial):
+  // a data da VENDA é TRANSACTION_DATE (DATE é o dia em que o dinheiro foi liberado, que pode ser outro dia).
   const PALPITES = [
-    ["liquido", /liquid|repasse|a receber|valor recebido/],
-    ["data", /^data|^dt\b|data da venda|data do pedido/],
-    ["valor", /bruto|^valor( da venda| total| do pedido)?$|^total|valor transa|^valor/],
-    ["forma", /forma|modalidade|tipo de (pagamento|transa)|produto|bandeira|meio/],
-    ["descricao", /descri|histor|lancamento|memo/]
+    ["liquido", [/^net_credit_amount$/, /liquid|repasse|a receber|valor recebido/]],
+    ["data", [/^transaction_date$/, /^data|^dt\b|data da venda|data do pedido/, /^date$/]],
+    ["valor", [/^gross_amount$/, /bruto|^valor( da venda| total| do pedido)?$|^total|valor transa|^valor/]],
+    ["forma", [/^payment_method_type$/, /forma|modalidade|tipo de (pagamento|transa)|produto|bandeira|meio/]],
+    ["descricao", [/descri|histor|lancamento|memo/]]
   ];
 
   // Sugere um mapa { campo: índice da coluna } a partir do cabeçalho.
   function sugerir(cabecalho) {
     const mapa = {};
     const usadas = new Set();
-    for (const [campo, regra] of PALPITES) {
-      const i = cabecalho.findIndex((nome, idx) => !usadas.has(idx) && regra.test(V.normalizar(nome)));
-      if (i > -1) { mapa[campo] = i; usadas.add(i); }
+    for (const [campo, regras] of PALPITES) {
+      for (const regra of regras) {
+        const i = cabecalho.findIndex((nome, idx) => !usadas.has(idx) && regra.test(V.normalizar(nome)));
+        if (i > -1) { mapa[campo] = i; usadas.add(i); break; }
+      }
     }
     return mapa;
   }
@@ -49,11 +54,12 @@
   }
 
   // "Cartão de Débito" → "debito"; "Crédito à vista" / "Parcelado" → "credito"; "Pix" → "pix".
+  // Também entende os tipos do Mercado Pago: debit_card, credit_card e bank_transfer (o PIX).
   function normalizarForma(texto) {
     const t = V.normalizar(texto);
-    if (/pix/.test(t)) return "pix";
-    if (/debito/.test(t)) return "debito";
-    if (/credito|parcelad|a vista/.test(t)) return "credito";
+    if (/pix|bank_transfer/.test(t)) return "pix";
+    if (/debito|debit/.test(t)) return "debito";
+    if (/credito|credit|parcelad|a vista/.test(t)) return "credito";
     return "outro";
   }
 
@@ -81,11 +87,22 @@
   // Aplica o mapa: devolve só os campos que o fechamento usa. Linhas sem data ou valor válidos vão para "ignoradas".
   // "descricoes" (só do extrato) vem numa lista à parte, na mesma ordem: a tela mostra para o dono conferir
   // a classificação, mas ela nunca entra nos lançamentos que são salvos.
+  // Relatório do Mercado Pago: o mesmo arquivo traz saldo inicial, saques, devoluções e vendas.
+  // Só as linhas RECORD_TYPE "release" com DESCRIPTION "payment" são vendas; as outras contam em "naoVendas".
+  function filtroMercadoPago(cabecalho) {
+    const nomes = cabecalho.map(V.normalizar);
+    const tipo = nomes.indexOf("record_type"), desc = nomes.indexOf("description");
+    if (tipo < 0 || desc < 0) return null;
+    return (linha) => V.normalizar(linha[tipo]) === "release" && V.normalizar(linha[desc]) === "payment";
+  }
+
   function aplicar(tabela, mapa, origem) {
     const lancamentos = [];
     const descricoes = [];
-    let ignoradas = 0;
+    let ignoradas = 0, naoVendas = 0;
+    const ehVenda = origem === "maquininha" ? filtroMercadoPago(tabela.cabecalho) : null;
     tabela.linhas.forEach((linha) => {
+      if (ehVenda && !ehVenda(linha)) { naoVendas++; return; }
       const data = V.lerData(linha[mapa.data]);
       const valor = V.lerValor(linha[mapa.valor]);
       if (!data || Number.isNaN(valor)) { ignoradas++; return; }
@@ -101,7 +118,7 @@
       }
       lancamentos.push(item);
     });
-    return { lancamentos: lancamentos, ignoradas: ignoradas, descricoes: descricoes };
+    return { lancamentos: lancamentos, ignoradas: ignoradas, naoVendas: naoVendas, descricoes: descricoes };
   }
 
   return {
