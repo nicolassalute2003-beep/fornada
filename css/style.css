@@ -509,9 +509,12 @@ nav a {
   left: 16px;
   top: -60px;
   z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque); /* 48 px: alvo de toque confortável */
   background: var(--chocolate);
-  color: white;
-  padding: 10px 16px;
+  color: var(--branco);
+  padding: 0 16px;
   border-radius: 10px;
   font-weight: 700;
 }
@@ -1788,7 +1791,7 @@ section {
    ========================================================================== */
 .lista-form {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* minmax(0, …): o select largo não estica a coluna */
   gap: var(--esp-4) var(--esp-5);
   max-width: 720px;
   background: var(--branco);
@@ -1864,6 +1867,7 @@ section {
   border-radius: var(--raio-p);
   background: var(--creme);
   color: var(--chocolate);
+  width: 100%;
   min-width: 0;
 }
 
@@ -2103,7 +2107,7 @@ footer a {
   }
 
   .lista-form {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: var(--esp-5);
   }
 }
