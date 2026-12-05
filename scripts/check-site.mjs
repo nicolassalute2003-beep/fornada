@@ -62,7 +62,8 @@ conferir(titulosModulos.join(" | ") === "Financeiro | Administrativo | Atendimen
   "grade com as 4 partes na ordem do briefing", titulosModulos.join(" | "));
 conferir(modulos.length === 4 && modulos.every((m) => /class="icone"[^>]*><svg/.test(m) && /selo-breve">Em breve</.test(m)),
   'cada parte tem ícone SVG e o selo "Em breve"');
-conferir(/"fin fin ate"\s*"fin fin mot"/.test(css), "Financeiro é o maior cartão (2 colunas × 2 linhas no computador)");
+conferir(/grid-template-areas:\s*"fin fin"\s*"adm adm"\s*"ate mot"/.test(css) && /\.modulo-financeiro \.fin-exemplo \{\s*grid-column: 2;/.test(css),
+  "Financeiro é o maior cartão (de ponta a ponta no alto, com o exemplo ao lado no computador)");
 // Redesenho (05/12/2026): o painel fica parado e troca de aba pela rolagem, mas sem moldura de celular
 conferir(!/como-funciona|class="celular\b/.test(html), "sem moldura de celular");
 const partesPainel = [...html.matchAll(/<article class="parte" data-aba="(\d)"/g)].map((m) => m[1]).join("");

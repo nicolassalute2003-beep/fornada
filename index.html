@@ -325,6 +325,7 @@
             <span class="selo selo-breve">Em breve</span>
           </div>
           <h3>Financeiro: o lucro real</h3>
+          <p class="modulo-beneficio">Você vai ver, venda por venda, quanto fica no seu bolso.</p>
           <p>Quanto sobra de cada venda e de cada produto, depois da taxa do iFood (cerca de 26%), do PIX, da maquininha
             e do custo de produção.</p>
           <!-- Barras empilhadas: a mesma venda no iFood e no PIX, dividida em taxa, custo e lucro (larguras = % do preço) -->
@@ -363,6 +364,7 @@
             <span class="selo selo-breve">Em breve</span>
           </div>
           <h3>Administrativo</h3>
+          <p class="modulo-beneficio">A encomenda anotada vira produção, baixa o estoque e entra no caixa, sem caderno.</p>
           <p>Vai organizar a rotina da padaria, da encomenda ao caixa.</p>
           <ul class="adm-itens">
             <li><strong>Encomendas</strong> com data, sabor e sinal</li>
@@ -373,6 +375,15 @@
             <li><strong>Contas a pagar</strong> com vencimento</li>
             <li><strong>Fluxo de caixa</strong>: entradas e saídas da semana</li>
           </ul>
+          <!-- Mini-tela de exemplo: a agenda puxa a produção e a produção baixa o estoque -->
+          <div class="mini-tela mini-adm" data-exemplo>
+            <p class="mini-topo"><span>Sábado · encomendas</span> <span class="etiqueta-exemplo">Exemplo ilustrativo</span></p>
+            <ol class="mini-agenda">
+              <li><span class="mini-hora">14h</span><span>Bolo de 2 kg, brigadeiro com morango</span><span class="mini-selo mini-ok">sinal pago</span></li>
+              <li><span class="mini-hora">16h</span><span>100 docinhos</span><span class="mini-selo mini-pendente">sinal pendente</span></li>
+            </ol>
+            <p class="mini-estoque"><span>Leite condensado</span><span class="mini-trilho" aria-hidden="true"><span style="--w: 22%"></span></span><span>acaba na quinta</span></p>
+          </div>
         </article>
 
         <article class="modulo">
@@ -381,8 +392,15 @@
             <span class="selo selo-breve">Em breve</span>
           </div>
           <h3>Atendimento no WhatsApp</h3>
+          <p class="modulo-beneficio">Menos encomenda perdida no meio do chat, mesmo com a mão na massa.</p>
           <p>Uma IA vai responder as clientes, montar a encomenda, conferir a vaga do dia e cobrar o sinal por PIX.
             Quando precisar, ela chama você.</p>
+          <div class="mini-tela mini-chat" data-exemplo>
+            <p class="mini-topo"><span>WhatsApp da doceria</span> <span class="etiqueta-exemplo">Exemplo ilustrativo</span></p>
+            <p class="mini-bolha mini-cliente">Oi! Tem bolo para sábado?</p>
+            <p class="mini-bolha">Tenho vaga às 14h. Qual sabor você prefere?</p>
+            <p class="mini-status">Encomenda anotada · sinal por PIX</p>
+          </div>
           <a class="modulo-link" href="#painel-atendimento" data-abrir-aba="aba-atendimento">Testar a conversa de exemplo</a>
         </article>
 
@@ -392,8 +410,17 @@
             <span class="selo selo-breve">Em breve</span>
           </div>
           <h3>Motoboys</h3>
+          <p class="modulo-beneficio">Você vai saber onde está cada entrega sem precisar ligar.</p>
           <p>Uma IA só para os motoboys da sua padaria (não os do iFood): vai avisar que o pedido está pronto, passar
             endereço e observações, confirmar retirada e entrega e avisar você de atraso.</p>
+          <div class="mini-tela mini-entrega" data-exemplo>
+            <p class="mini-topo"><span>Pedido 127 · 100 docinhos</span> <span class="etiqueta-exemplo">Exemplo ilustrativo</span></p>
+            <ol class="mini-linha">
+              <li class="feito"><span>Pronto</span><span>14:20</span></li>
+              <li class="feito"><span>Retirado</span><span>14:26</span></li>
+              <li class="agora"><span>A caminho</span><span>chega 14:50</span></li>
+            </ol>
+          </div>
           <a class="modulo-link" href="#painel-motoboys" data-abrir-aba="aba-motoboys">Testar a conversa de exemplo</a>
         </article>
       </div>
@@ -502,6 +529,7 @@
           <p class="aviso-fluxo">Você envia os arquivos do dia (maquininha, banco, vendas do iFood) → a
             <span data-config="produto">Fornada</span> soma por canal e desconta as taxas → explica o dia em 3 linhas.</p>
           <div class="aviso-tela" data-exemplo data-conta="ifood=42000 taxa_ifood=2600 cartao=38000 taxa_cartao=380 pix=29000 dinheiro=15000 bruto=124000 taxas=12364 liquido=111636">
+            <p class="aviso-remetente"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--chocolate)"/><path d="M6 21.5C6 15.7 10.5 11 16 11s10 4.7 10 10.5v.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="var(--caramelo-vivo)"/><path d="M11.5 21v-2.6M16 21v-4.8M20.5 21v-7" fill="none" stroke="var(--chocolate)" stroke-width="2.3" stroke-linecap="round"/></svg>Aviso da Fornada para você</p>
             <p class="aviso-topo"><span>Fechamento de hoje</span> <span class="etiqueta-exemplo">Exemplo ilustrativo</span></p>
             <ol class="aviso-linhas">
               <li>Hoje entraram <strong>R$&nbsp;1.240,00</strong> em vendas.</li>
@@ -516,6 +544,7 @@
           <p class="aviso-fluxo">Você cadastra o preço e o custo → a <span data-config="produto">Fornada</span> desconta
             as taxas do iFood → avisa quando um produto dá prejuízo ou fica abaixo da sua margem.</p>
           <div class="aviso-tela" data-exemplo data-conta="preco=1200 custo=920 fixos=80 taxa=2600 recebe=888 resultado=-112 minimo=1352">
+            <p class="aviso-remetente"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--chocolate)"/><path d="M6 21.5C6 15.7 10.5 11 16 11s10 4.7 10 10.5v.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="var(--caramelo-vivo)"/><path d="M11.5 21v-2.6M16 21v-4.8M20.5 21v-7" fill="none" stroke="var(--chocolate)" stroke-width="2.3" stroke-linecap="round"/></svg>Aviso da Fornada para você</p>
             <p class="aviso-topo"><span class="aviso-selo aviso-ruim">Prejuízo</span> <span class="etiqueta-exemplo">Exemplo ilustrativo</span></p>
             <p class="aviso-texto"><strong>Torta de limão no iFood a R$&nbsp;12,00.</strong> Você recebe R$&nbsp;8,88 e
               gasta R$&nbsp;10,00 para fazer e embalar: perde <strong>R$&nbsp;1,12</strong> por fatia.</p>
@@ -528,6 +557,7 @@
           <p class="aviso-fluxo">Você registra a encomenda → a <span data-config="produto">Fornada</span> gera a
             cobrança PIX do sinal e acompanha o pagamento → se o prazo vencer, avisa você e deixa o lembrete pronto.</p>
           <div class="aviso-tela" data-exemplo data-conta="total=12000 sinal_pct=5000 sinal=6000">
+            <p class="aviso-remetente"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--chocolate)"/><path d="M6 21.5C6 15.7 10.5 11 16 11s10 4.7 10 10.5v.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="var(--caramelo-vivo)"/><path d="M11.5 21v-2.6M16 21v-4.8M20.5 21v-7" fill="none" stroke="var(--chocolate)" stroke-width="2.3" stroke-linecap="round"/></svg>Aviso da Fornada para você</p>
             <p class="aviso-topo"><span class="aviso-selo aviso-atencao">Sinal pendente</span> <span class="etiqueta-exemplo">Exemplo ilustrativo</span></p>
             <p class="aviso-texto"><strong>Encomenda 31 · sábado, 14h.</strong> O sinal de R$&nbsp;60,00 (50% de
               R$&nbsp;120,00) não foi pago em 24 horas.</p>
@@ -540,6 +570,7 @@
           <p class="aviso-fluxo">Sobrou produto no fim do dia → a <span data-config="produto">Fornada</span> calcula o
             maior desconto que ainda respeita sua margem → sugere desconto ou brinde, só nos canais da sua padaria.</p>
           <div class="aviso-tela" data-exemplo data-conta="preco=1800 custo=900 fixos=100 taxa=0 margem=3500 desconto=261 brinde=170">
+            <p class="aviso-remetente"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--chocolate)"/><path d="M6 21.5C6 15.7 10.5 11 16 11s10 4.7 10 10.5v.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="var(--caramelo-vivo)"/><path d="M11.5 21v-2.6M16 21v-4.8M20.5 21v-7" fill="none" stroke="var(--chocolate)" stroke-width="2.3" stroke-linecap="round"/></svg>Aviso da Fornada para você</p>
             <p class="aviso-topo"><span class="aviso-selo aviso-bom">Sobras do dia</span> <span class="etiqueta-exemplo">Exemplo ilustrativo</span></p>
             <p class="aviso-texto"><strong>Sobraram 8 bolos de pote de R$&nbsp;18,00.</strong> Com margem mínima de 35%,
               o desconto pode ser de até <strong>R$&nbsp;2,61</strong> por bolo, ou um brinde que custe até R$&nbsp;1,70.</p>

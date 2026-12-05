@@ -588,13 +588,21 @@ main:focus {
   }
 }
 
+/* Computador (desde o polimento fase 2): Financeiro de ponta a ponta no alto, com o texto à esquerda e o
+   exemplo à direita; Atendimento e Motoboys ganharam mini-telas e ficaram altos demais para a coluna do lado */
 @media (min-width: 960px) {
-  .modulos {
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-areas:
-      "fin fin ate"
-      "fin fin mot"
-      "adm adm adm";
+  .modulos .modulo-financeiro {   /* .modulos na frente: vence o display: flex do .modulo, que vem depois */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    column-gap: var(--esp-7);
+    align-content: start;
+  }
+  .modulo-financeiro > * { grid-column: 1; }
+  .modulo-financeiro .fin-exemplo {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    align-self: center;
+    margin: 0;
   }
 }
 
@@ -3361,4 +3369,205 @@ body {
   }
 
   .dor-lucro .dor-incognita { animation-delay: -1.3s; }
+}
+
+/* ==========================================================================
+   Polimento fase 2: as 4 partes com benefício em uma frase e mini-tela própria
+   ========================================================================== */
+.modulo .modulo-beneficio {
+  margin: 0 0 var(--esp-2);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--chocolate);
+}
+
+.modulo-financeiro .modulo-beneficio { color: var(--creme); }
+
+/* Mini-tela: um pedaço do app, não um print inteiro */
+.mini-tela {
+  display: grid;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-4);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-p);
+  background: var(--creme);
+  border: 1px solid var(--borda-suave);
+  box-shadow: inset 0 1px 0 var(--branco);
+  font-size: var(--fs-xs);
+}
+
+.modulo .mini-tela p { margin: 0; }
+
+.modulo .mini-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--esp-1) var(--esp-2);
+  font-weight: 700;
+  color: var(--chocolate);
+}
+
+.mini-tela ol {
+  display: grid;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Administrativo: agenda + estoque, lado a lado no computador */
+.mini-adm { margin: var(--esp-4) 0 0; }
+
+.mini-agenda li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px var(--esp-3);
+  align-items: center;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--raio-p);
+  background: var(--branco);
+  color: var(--chocolate);
+}
+
+.mini-hora {
+  grid-row: span 2;
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-selo {
+  justify-self: start;
+  padding: 1px 10px;
+  border-radius: var(--raio-pilula);
+  font-weight: 700;
+}
+
+.mini-ok { background: var(--verde-fundo); color: var(--verde-pago); }              /* 5,3:1 */
+.mini-pendente { background: var(--pessego); color: var(--pessego-texto); }         /* 6,5:1 */
+
+.modulo .mini-estoque {
+  display: grid;
+  grid-template-columns: auto minmax(60px, 1fr) auto;
+  gap: var(--esp-3);
+  align-items: center;
+  color: var(--texto-suave);
+}
+
+.mini-estoque > span:first-child { font-weight: 700; color: var(--chocolate); }
+
+.mini-trilho {
+  display: block;
+  height: 10px;
+  border-radius: var(--raio-pilula);
+  background: var(--trilho);
+  overflow: hidden;
+}
+
+.mini-trilho span {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--erro);
+}
+
+@media (min-width: 960px) {
+  .mini-adm {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--esp-5);
+    align-items: start;
+  }
+  .mini-adm .mini-topo { grid-column: 1 / -1; }
+  .mini-adm .mini-estoque { align-self: center; }
+}
+
+/* Atendimento: duas bolhas e o resultado */
+.modulo .mini-bolha {
+  max-width: 88%;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--raio-p) var(--raio-p) var(--raio-p) 4px;
+  background: var(--branco);
+  color: var(--chocolate);
+  font-size: var(--fs-base);
+  line-height: 1.4;
+  box-shadow: var(--sombra-1);
+}
+
+.modulo .mini-cliente {
+  justify-self: end;
+  border-radius: var(--raio-p) var(--raio-p) 4px var(--raio-p);
+  background: var(--bolha-cliente);
+}
+
+.modulo .mini-status {
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: var(--raio-pilula);
+  background: var(--verde-fundo);
+  color: var(--verde-pago);
+  font-weight: 700;
+}
+
+/* Motoboys: linha do tempo com bolinhas */
+.mini-linha li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding-left: 24px;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-linha li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--borda-campo);
+  background: var(--branco);
+}
+
+.mini-linha li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: calc(0.3em + 14px);
+  bottom: calc(var(--esp-2) * -1 - 0.3em + 2px);
+  width: 2px;
+  background: var(--borda-tracejada);
+}
+
+.mini-linha li.feito::before { background: var(--verde-pago); border-color: var(--verde-pago); }
+.mini-linha li.agora { color: var(--chocolate); font-weight: 700; }
+.mini-linha li.agora::before { background: var(--caramelo-vivo); border-color: var(--caramelo-escuro); }
+.mini-linha li > span:first-child { color: var(--chocolate); font-weight: 600; }
+
+/* Avisos: quem manda o aviso, como numa notificação do app */
+.aviso-remetente {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.aviso-remetente svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* O "A caminho" pulsa de leve: a única entrega que está acontecendo agora */
+  .mini-linha li.agora::before { animation: pulsar-anel 2.4s ease-in-out infinite; }
 }
