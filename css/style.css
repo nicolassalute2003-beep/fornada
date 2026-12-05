@@ -3082,3 +3082,76 @@ header {
   border-color: var(--caramelo-vivo);
   color: var(--chocolate);
 }
+
+/* ==========================================================================
+   Redesenho, fase 3: transições (tudo dentro de "sem reduzir movimento")
+   Troca de aba: o painel novo sobe e esmaece, e as peças de dentro entram em sequência curta
+   (opção A do mockup; a B, deslizar de lado, parecia carrossel e brigava com a rolagem vertical).
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes painel-entrar {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .aba-painel.entrando {
+    animation: painel-entrar 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .aba-painel.entrando .decomposicao > div,
+  .aba-painel.entrando .comparacao-canais tbody tr,
+  .aba-painel.entrando .adm-grade li {
+    animation: painel-entrar 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .aba-painel.entrando .decomposicao > div:nth-child(2),
+  .aba-painel.entrando .comparacao-canais tbody tr:nth-child(2),
+  .aba-painel.entrando .adm-grade li:nth-child(2) { animation-delay: 60ms; }
+  .aba-painel.entrando .decomposicao > div:nth-child(3),
+  .aba-painel.entrando .comparacao-canais tbody tr:nth-child(3),
+  .aba-painel.entrando .adm-grade li:nth-child(3) { animation-delay: 120ms; }
+  .aba-painel.entrando .decomposicao > div:nth-child(4),
+  .aba-painel.entrando .adm-grade li:nth-child(4) { animation-delay: 180ms; }
+  .aba-painel.entrando .adm-grade li:nth-child(5) { animation-delay: 240ms; }
+  .aba-painel.entrando .adm-grade li:nth-child(6) { animation-delay: 300ms; }
+
+  /* Barra de progresso, abas e textos das partes trocam de estado com suavidade */
+  .progresso-trilho span {
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .aba {
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+      flex-grow 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), flex-basis 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .com-rolagem .parte {
+    transition: opacity 0.4s ease;
+  }
+
+  .parte-icone {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Botões sobem 1px com o mouse */
+  .botao {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .botao:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Cartõezinhos do topo flutuam devagar, cada um num ritmo (não é entrada: já aparecem parados) */
+  .chip-taxa { animation: flutuar 7s ease-in-out infinite; }
+  .chip-ficha { animation: flutuar 8.5s ease-in-out -3s infinite; }
+
+  /* Bolinha "em desenvolvimento" pulsa no anel verde em vez de crescer */
+  @keyframes pulsar-anel {
+    50% { box-shadow: 0 0 0 7px var(--verde-fundo); }
+  }
+
+  .ponto {
+    animation: pulsar-anel 2.4s ease-in-out infinite;
+  }
+}
