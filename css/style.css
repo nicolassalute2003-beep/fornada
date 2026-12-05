@@ -2592,3 +2592,216 @@ body {
   font-size: 0.75rem; /* 12px: etiqueta curta, como a hora das mensagens */
   letter-spacing: 0.02em;
 }
+/* ==========================================================================
+   Redesenho, fase 1: direção de arte (05/12/2026; aprovada no mockup docs/mockup-redesenho)
+   Mais profundidade (camadas, sombras, serrilha de recibo), faixa chocolate no #painel
+   e cartõezinhos de app em volta do recibo do topo. Só tokens do :root.
+   ========================================================================== */
+
+/* Topo fixo translúcido: o conteúdo passa por baixo, desfocado */
+header {
+  background: color-mix(in srgb, var(--creme) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.botao {
+  box-shadow: 0 1px 0 var(--caramelo-escuro-hover), var(--sombra-1);
+}
+
+/* Título do topo mais apertado e mais forte */
+#hero h1 {
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+#hero::before {
+  width: 680px;
+  height: 680px;
+  top: -180px;
+  right: -140px;
+}
+
+.selo-hero {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra-1);
+}
+
+.ponto {
+  background: var(--verde-pago);
+  box-shadow: 0 0 0 4px var(--verde-fundo);
+}
+
+/* Recibo "Lucro real por canal": duas folhas atrás (pêssego e branca), serrilha embaixo */
+.painel-lucro {
+  position: relative;
+  border-radius: var(--raio-g) var(--raio-g) var(--raio-p) var(--raio-p);
+  padding-bottom: var(--esp-6);
+}
+
+.painel-lucro::before,
+.painel-lucro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: var(--raio-g);
+  pointer-events: none;
+}
+
+.painel-lucro::before {
+  background: var(--pessego);
+  transform: rotate(-5deg) translate(-14px, 10px);
+}
+
+.painel-lucro::after {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra-1);
+  transform: rotate(2.5deg) translate(10px, 6px);
+}
+
+/* Serrilha de bobina de recibo na borda de baixo (bolinhas da cor do fundo) */
+.painel-lucro figcaption::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -7px;
+  height: 14px;
+  background: radial-gradient(circle at 7px 7px, var(--creme) 5px, transparent 5.5px) 0 0 / 18px 14px repeat-x;
+}
+
+.painel-lucro-topo {
+  padding-bottom: var(--esp-4);
+  margin-bottom: var(--esp-4);
+  border-bottom: 2px dashed var(--borda-tracejada);
+}
+
+#painel-lucro-titulo strong {
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-lg);
+  letter-spacing: -0.01em;
+}
+
+.canal-barra {
+  height: 14px;
+}
+
+.canal-barra span {
+  background: linear-gradient(90deg, var(--chocolate-claro), var(--chocolate));
+}
+
+.canais li:nth-child(2) .canal-barra span {
+  background: var(--verde-pago);
+}
+
+.canal-valor {
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-md);
+  white-space: nowrap;
+}
+
+.painel-lucro figcaption {
+  padding: var(--esp-3) var(--esp-4);
+  border-top: 0;
+  border-radius: var(--raio-p);
+  background: var(--faixa-creme);
+}
+
+/* Cartõezinhos de app em volta do recibo: dão vida sem tirar o foco do título */
+.chip {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-3) var(--esp-2) var(--esp-2);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-p);
+  background: var(--branco);
+  box-shadow: var(--sombra-2);
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chip small {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--texto-suave);
+}
+
+.chip strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.chip-icone {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--pessego);
+  color: var(--pessego-texto);
+}
+
+.chip-icone svg {
+  width: 20px;
+  height: 20px;
+}
+
+.chip-taxa {
+  top: -26px;
+  left: -72px;
+}
+
+@media (min-width: 901px) {
+  #hero {
+    grid-template-columns: 1fr 440px;
+  }
+}
+
+.chip-taxa strong {
+  color: var(--aviso-ruim-texto);
+}
+
+.chip-ficha {
+  right: -40px;
+  bottom: -28px;
+}
+
+/* Sem espaço dos lados (telas menores que o recibo + cartõezinhos), eles ficam de fora */
+@media (max-width: 1180px) {
+  .chip-taxa { left: -24px; }
+}
+
+@media (max-width: 1040px) {
+  .chip { display: none; }
+}
+
+/* Painel numa faixa chocolate de ponta a ponta (mesmo truque do #tudo: sombra enorme + clip-path) */
+#painel {
+  background-color: var(--chocolate);
+  box-shadow: 0 0 0 100vmax var(--chocolate);
+  clip-path: inset(0 -100vmax);
+  color: var(--areia-no-escuro);          /* 10:1 no chocolate */
+}
+
+#painel > h2 {
+  color: var(--creme);
+}
+
+#painel > .sobretitulo {
+  color: var(--caramelo-claro);
+}
+
+#painel > .intro {
+  color: var(--areia-no-escuro);
+}
+
+#painel .painel-app {
+  border-color: var(--chocolate-claro);
+  box-shadow: 0 0 0 1px var(--chocolate-claro), 0 30px 60px rgba(59, 36, 22, 0.16), var(--sombra-2);
+}
