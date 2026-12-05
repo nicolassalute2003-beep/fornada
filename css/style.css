@@ -13,6 +13,20 @@
   font-display: swap;
 }
 
+/* Reserva com as medidas da Plus Jakarta Sans: enquanto ela carrega, os títulos aparecem em Arial/Helvetica
+   ajustada para ocupar o mesmo espaço. Sem isto, a troca de fonte empurrava o texto (CLS 0,16 no Lighthouse).
+   Medidas tiradas no navegador: largura 100,6% da Arial negrito, subida 104% e descida 22% do tamanho. */
+@font-face {
+  font-family: "Jakarta Reserva";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Helvetica-Bold"), local("Arial");
+  font-weight: 600 800;
+  size-adjust: 100.6%;
+  ascent-override: 104%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+  font-display: swap;
+}
+
 /* ==========================================================================
    Variáveis de design (tokens): toda cor, espaço, tamanho de letra, raio e sombra
    da página sai daqui. Mudou aqui, muda no site inteiro.
@@ -94,7 +108,7 @@
 
   /* Letras: clamp(mínimo, ideal, máximo) cresce suave do celular ao computador.
      Texto corrido nunca abaixo de 16px (--fs-base). --fs-xs (14px) só para rótulos e selos curtos. */
-  --fonte-titulo: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-titulo: "Plus Jakarta Sans", "Jakarta Reserva", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --fs-xs: 0.875rem;
   --fs-sm: 1rem;
