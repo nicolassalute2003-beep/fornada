@@ -13,12 +13,33 @@
       "main section > .sobretitulo, main section > h2, main section > .intro, .secao-cabeca > *, .canal-cartao, .modulo, .aviso-cartao, #faq details, #cta-final, .lista-form, .dor-dia, .dor-fatos li"
     );
 
+    // Números do exemplo contam de zero até o valor quando o cartão entra na tela.
+    // O valor final já está escrito no HTML (sem JavaScript, ou com "reduzir movimento", ele aparece parado);
+    // durante a contagem, o leitor de tela continua lendo o valor final pelo aria-label.
+    function contarAte(el) {
+      const texto = el.textContent;
+      const m = texto.match(/([\d.]+,\d{2})/);
+      if (!m) return;
+      const alvo = parseFloat(m[1].replace(/\./g, "").replace(",", "."));
+      el.setAttribute("aria-label", texto);
+      const inicio = performance.now(), duracao = 900;
+      function passo(agora) {
+        const t = Math.min(Math.max((agora - inicio) / duracao, 0), 1);
+        const v = alvo * (1 - Math.pow(1 - t, 3)); // começa rápido e freia no fim
+        el.textContent = texto.replace(m[1], v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+        if (t < 1) requestAnimationFrame(passo);
+        else { el.textContent = texto; el.removeAttribute("aria-label"); }
+      }
+      requestAnimationFrame(passo);
+    }
+
     // Avisa quando pelo menos 15% do bloco entrou na tela.
     const observadorEntrada = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (entrada) {
         if (entrada.isIntersecting) {
           entrada.target.classList.add("visivel");
           observadorEntrada.unobserve(entrada.target); // anima só uma vez
+          if (entrada.target.matches(".canal-cartao")) entrada.target.querySelectorAll(".par-barras strong").forEach(contarAte);
         }
       });
     }, { threshold: 0.15 });

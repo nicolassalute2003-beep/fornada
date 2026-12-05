@@ -202,6 +202,9 @@ conferir(/data-exemplo/.test(dif) && !/\b(Saipos|Anota ?Aí|Consumer|Goomer|Blin
 
 // 4) IntersectionObserver em js/scroll.js
 conferir(/new IntersectionObserver\(/.test(ler("js/scroll.js")), "IntersectionObserver em js/scroll.js");
+const scrollJs = ler("js/scroll.js");
+conferir(/function contarAte/.test(scrollJs) && /else \{ el\.textContent = texto;/.test(scrollJs) && /!reduzirMovimento/.test(scrollJs),
+  "números que contam: só sem 'reduzir movimento' e sempre terminam no valor escrito no HTML");
 
 // 5) Bloco de "reduzir movimento" no CSS
 conferir(/@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/.test(css), "@media (prefers-reduced-motion: reduce) em css/style.css");

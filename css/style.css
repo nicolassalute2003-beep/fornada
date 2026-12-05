@@ -3571,3 +3571,83 @@ body {
   /* O "A caminho" pulsa de leve: a única entrega que está acontecendo agora */
   .mini-linha li.agora::before { animation: pulsar-anel 2.4s ease-in-out infinite; }
 }
+
+/* ==========================================================================
+   Polimento fase 3: acabamento do rascunho trazido para o site
+   Tudo que mexe fica dentro de prefers-reduced-motion: no-preference.
+   ========================================================================== */
+
+/* Dúvida aberta: borda caramelo e sombra mais funda, para saber qual está aberta de longe */
+#faq details[open] {
+  border-color: var(--caramelo-vivo);
+  box-shadow: var(--sombra-2);
+}
+
+#faq summary:hover::after {
+  background: var(--caramelo-vivo);
+  color: var(--chocolate);
+}
+
+/* Cartões de aviso com a mesma profundidade dos módulos */
+.aviso-cartao {
+  box-shadow: var(--sombra-1), 0 12px 32px rgba(59, 36, 22, 0.06);
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  /* Brilho que atravessa o botão ao passar o mouse (só a posição do degradê muda) */
+  .botao {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .botao::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+
+  .botao:hover::before {
+    transform: translateX(120%);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .botao:active {
+    translate: 0 1px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #faq details {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  /* Convite final: o botão dá um pulinho logo depois que o bloco entra */
+  @keyframes saltar {
+    0%   { transform: scale(0.92); }
+    60%  { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+
+  #cta-final.visivel .botao {
+    animation: saltar 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;
+  }
+
+  #cta-final.revelar:not(.visivel) .botao {
+    transform: scale(0.92);
+  }
+
+  /* Dúvida que abre: o texto desce de leve */
+  @keyframes abrir-duvida {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  #faq details[open] p {
+    animation: abrir-duvida 0.3s ease-out;
+  }
+}
