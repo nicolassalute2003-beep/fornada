@@ -3155,3 +3155,58 @@ header {
     animation: pulsar-anel 2.4s ease-in-out infinite;
   }
 }
+
+/* ==========================================================================
+   Redesenho, fase 4: celular
+   Na janela parada, as 4 abas cabem numa linha: em tela estreita só a aba escolhida mostra o nome
+   (as outras ficam com o ícone; o nome continua para leitor de tela).
+   ========================================================================== */
+@media (max-width: 559px) {
+  .com-rolagem .abas {
+    gap: var(--esp-1);
+    padding: var(--esp-2);
+  }
+
+  .com-rolagem .aba {
+    flex: 0 0 var(--toque);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .com-rolagem .aba[aria-selected="true"] {
+    flex: 1 1 0;
+    padding: 0 var(--esp-2);
+  }
+
+  .com-rolagem .aba:not([aria-selected="true"]) .aba-nome {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .painel-barra {
+    padding: var(--esp-2) var(--esp-4);
+  }
+
+  /* Recibo do topo: sem as folhas tortas (economiza largura em 320 px) */
+  .painel-lucro::before {
+    transform: rotate(-3deg) translate(-6px, 8px);
+  }
+
+  .painel-lucro::after {
+    transform: rotate(1.5deg) translate(4px, 4px);
+  }
+}
+
+/* Dentro da janela clara e do aviso pêssego, o texto volta às cores de fundo claro
+   (sem isto herdariam a areia do fundo chocolate do #painel) */
+#painel .painel-app {
+  color: var(--chocolate);
+}
+
+.parte .moto-aviso strong {
+  color: var(--pessego-texto);
+}
