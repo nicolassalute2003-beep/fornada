@@ -1,8 +1,8 @@
 /* App da Fornada (versão de teste): mesma identidade da landing.
    Paleta de forno (creme, caramelo, chocolate), título em serif e texto na fonte do sistema. */
 @font-face {
-  font-family: "Fraunces";
-  src: url("../../fonts/fraunces-700-latin.woff2") format("woff2");
+  font-family: "Plus Jakarta Sans";
+  src: url("../../fonts/plus-jakarta-sans-600-800-latin.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
@@ -28,7 +28,7 @@ body {
 }
 
 h1, h2, h3 { color: var(--chocolate); line-height: 1.2; margin: 0; }
-h1, h2 { font-family: "Fraunces", Georgia, serif; }
+h1, h2 { font-family: "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -0.025em; }
 h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); }
 h2 { font-size: 1.35rem; margin-bottom: 0.75rem; }
 h3 { font-size: 1.05rem; }
@@ -42,7 +42,7 @@ h3 { font-size: 1.05rem; }
 .marca {
   display: flex; align-items: center; gap: 0.5rem;
   color: var(--chocolate); text-decoration: none;
-  font: 700 1.3rem "Fraunces", Georgia, serif;
+  font: 700 1.3rem "Plus Jakarta Sans", system-ui, sans-serif;
 }
 .marca svg { width: 32px; height: 32px; }
 .selo-teste {

@@ -1,13 +1,14 @@
 /* ==========================================================================
-   Fonte dos títulos: Fraunces (licença livre OFL, arquivo dentro do projeto em fonts/),
+   Fonte dos títulos: Plus Jakarta Sans (licença livre OFL, arquivo dentro do projeto em fonts/, pesos 600 a 800
+   num arquivo só), trocada pela Fraunces em 05/12/2026 para um visual mais profissional,
    com <link rel="preload"> no index.html. O texto usa a fonte do próprio aparelho
    (Roboto no Android, San Francisco no iPhone, Segoe no Windows): zero bytes a baixar.
-   font-display: swap mostra o texto na fonte do sistema enquanto a Fraunces carrega.
+   font-display: swap mostra o texto na fonte do sistema enquanto a Plus Jakarta Sans carrega.
    ========================================================================== */
 @font-face {
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces-700-latin.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/plus-jakarta-sans-600-800-latin.woff2") format("woff2");
+  font-weight: 600 800;
   font-style: normal;
   font-display: swap;
 }
@@ -36,7 +37,9 @@
   --marca-texto: #F5C48F;          /* faixa atrás da palavra .destaque; texto chocolate por cima 9,1:1 */
   --caramelo-vivo: #E8963F;        /* sublinhado e botão do #cta-final (fundo chocolate) */
   --caramelo-vivo-hover: #F2AA5C;  /* botão do #cta-final e da calculadora com o mouse em cima */
-  --caramelo-claro: #F6C08A;       /* texto da oferta no #cta-final (fundo chocolate) */
+  --caramelo-claro: #F6C08A;
+  --verde-especiaria: #24493F;     /* segundo fundo escuro (selo do topo, folha do recibo, faixa dos canais) */
+  --creme-no-verde: #F4EBDD;       /* texto no verde-especiaria: 8,5:1 (verde-claro no verde: 5,9:1) */       /* texto da oferta no #cta-final (fundo chocolate) */
   --brilho-topo: #FCE6CF;          /* brilho redondo atrás do topo (#hero) */
 
   /* Fundos claros e faixas */
@@ -91,7 +94,7 @@
 
   /* Letras: clamp(mínimo, ideal, máximo) cresce suave do celular ao computador.
      Texto corrido nunca abaixo de 16px (--fs-base). --fs-xs (14px) só para rótulos e selos curtos. */
-  --fonte-titulo: "Fraunces", Georgia, "Times New Roman", serif;
+  --fonte-titulo: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --fs-xs: 0.875rem;
   --fs-sm: 1rem;
@@ -137,6 +140,8 @@
     --caramelo-vivo: oklch(74.1% 0.14 63.8);
     --caramelo-vivo-hover: oklch(79.2% 0.127 66.3);
     --caramelo-claro: oklch(84.4% 0.093 66);
+    --verde-especiaria: oklch(37.4% 0.046 174.1);
+    --creme-no-verde: oklch(94.3% 0.021 79.1);
     --brilho-topo: oklch(93.7% 0.039 68.6);
 
     /* Fundos claros e faixas */
@@ -208,10 +213,10 @@ h2,
 h3 {
   font-family: var(--fonte-titulo);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em; /* a Plus Jakarta Sans fica mais elegante um pouco apertada */
 }
 
-/* Fraunces só para títulos grandes; h3 pequenos ficam na fonte do texto, mais legível */
+/* Fonte de título só nos títulos grandes; h3 pequenos ficam na fonte do texto, mais legível */
 h3 {
   font-family: var(--fonte-texto);
   letter-spacing: 0;
@@ -2617,7 +2622,8 @@ body {
 /* Título do topo mais apertado e mais forte */
 #hero h1 {
   line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
 #hero::before {
@@ -3653,5 +3659,125 @@ body {
 
   #faq details[open] p {
     animation: abrir-duvida 0.3s ease-out;
+  }
+}
+
+/* ==========================================================================
+   Site mais vivo (05/12/2026, do design aprovado pelo Nicolas): verde-especiaria como segundo fundo
+   escuro e partes que se mexem em repetição, como um GIF. Tudo que mexe fica dentro de
+   prefers-reduced-motion: no-preference; parado, a página continua completa.
+   ========================================================================== */
+
+/* Selo do topo em verde, com a bolinha verde-clara */
+.selo-hero {
+  background: var(--verde-especiaria);
+  border-color: var(--verde-especiaria);
+  color: var(--creme-no-verde);
+}
+
+.selo-hero .ponto {
+  background: var(--verde-claro);
+  box-shadow: 0 0 0 4px rgba(158, 211, 168, 0.25);
+}
+
+/* A folha de trás do recibo vira verde */
+.painel-lucro::before {
+  background: var(--verde-especiaria);
+}
+
+/* Faixa dos canais: inclinada, de ponta a ponta (o main corta o que passa da lateral) */
+.faixa-canais {
+  margin: var(--esp-5) -24px var(--esp-6);
+  padding: var(--esp-4) 0;
+  background: var(--verde-especiaria);
+  color: var(--creme-no-verde);
+  transform: rotate(-1.2deg);
+  overflow: hidden;
+}
+
+.faixa-trilho {
+  display: flex;
+  width: max-content;
+}
+
+.faixa-trilho p {
+  display: flex;
+  gap: var(--esp-6);
+  margin: 0;
+  padding-right: var(--esp-6);
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.15rem, 0.9rem + 1vw, 1.5rem);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.faixa-estrela {
+  color: var(--caramelo-vivo); /* enfeite (aria-hidden): 4,2:1 no verde */
+}
+
+/* Convite final: uma bolha verde no canto de cima (os desenhos do bolo, do pão e da moto ficam nos outros cantos) */
+#cta-final {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#cta-final::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -80px;
+  top: -110px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: var(--verde-especiaria);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes boiar {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -10px; }
+  }
+
+  @keyframes balancar {
+    0%, 100% { rotate: 0deg; }
+    50%      { rotate: 4deg; }
+  }
+
+  @keyframes vagar {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: -30px 24px; }
+  }
+
+  @keyframes correr {
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes chamar {
+    0%   { box-shadow: 0 0 0 0 rgba(232, 150, 63, 0.55); }
+    100% { box-shadow: 0 0 0 18px rgba(232, 150, 63, 0); }
+  }
+
+  /* Recibo do topo flutua (translate: não briga com o transform das folhas nem conta para o LCP) */
+  .painel-lucro { animation: boiar 6s ease-in-out infinite; }
+
+  /* Cartõezinhos: além de flutuar, o da taxa balança */
+  .chip-taxa { animation: flutuar 7s ease-in-out infinite, balancar 3.2s ease-in-out infinite; }
+
+  /* Brilho redondo atrás do topo passeia devagar */
+  #hero::before { animation: vagar 14s ease-in-out infinite; }
+
+  /* Letreiro dos canais */
+  .faixa-trilho { animation: correr 32s linear infinite; }
+
+  /* Convite final: a bolha verde boia e o botão solta uma onda caramelo, depois do pulinho de entrada */
+  #cta-final::after { animation: boiar 7s ease-in-out infinite; }
+  #cta-final .botao { animation: chamar 2.4s ease-out 1.2s infinite; }
+  #cta-final.visivel .botao {
+    animation: saltar 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both, chamar 2.4s ease-out 1.2s infinite;
   }
 }
