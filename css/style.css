@@ -3191,3 +3191,174 @@ body {
 .parte .moto-aviso strong {
   color: var(--pessego-texto);
 }
+
+/* ==========================================================================
+   Narrativa da dor (fase 1 do polimento, 05/12/2026): #dor logo depois do topo.
+   O dia de exemplo é uma conta com dois "?" no fim: entrou, taxas, custo ?, sobrou ?
+   ========================================================================== */
+.dor-dia {
+  margin-top: var(--esp-6);
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--raio-g);
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra-2);
+}
+
+.dor-dia-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--esp-2) var(--esp-3);
+  padding-bottom: var(--esp-4);
+  margin-bottom: var(--esp-5);
+  border-bottom: 2px dashed var(--borda-tracejada);
+  font-weight: 700;
+}
+
+.dor-conta {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dor-passo {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  padding: var(--esp-4);
+  border-radius: var(--raio-m);
+  background: var(--creme);
+  border: 1px solid var(--borda-suave);
+}
+
+.dor-rotulo {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.dor-valor {
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-lg);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dor-nota {
+  font-size: var(--fs-xs);
+  color: var(--texto-suave);
+}
+
+/* Os dois "?": caixa tracejada e o ponto de interrogação em caramelo (5,2:1 no creme) */
+.dor-passo:has(.dor-incognita) {
+  border: 2px dashed var(--borda-tracejada);
+}
+
+.dor-incognita {
+  font-size: var(--fs-xl);
+  line-height: 1;
+  color: var(--caramelo-escuro);
+}
+
+/* "Quanto sobrou": a caixa que importa, em chocolate */
+.dor-passo.dor-lucro {
+  background: var(--chocolate);
+  border-color: var(--chocolate);
+}
+
+.dor-lucro .dor-rotulo,
+.dor-lucro .dor-nota { color: var(--areia-no-escuro); }   /* 10:1 no chocolate */
+.dor-lucro .dor-incognita { color: var(--caramelo-claro); } /* 8,4:1 no chocolate */
+
+.dor-solucao {
+  margin-top: var(--esp-5);
+  padding: var(--esp-4) var(--esp-5);
+  border-radius: var(--raio-m);
+  background: var(--pessego);
+  color: var(--pessego-texto);
+  font-size: var(--fs-md);
+}
+
+.dor-solucao strong { color: var(--chocolate); }
+
+.dor-link {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  min-height: var(--toque);
+  font-weight: 700;
+  color: var(--caramelo-escuro-hover);   /* 5,6:1 no pêssego */
+}
+
+.dor-link::after { content: " →"; white-space: pre; }
+
+.dor-fatos {
+  display: grid;
+  gap: var(--esp-3);
+  margin: var(--esp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dor-fatos li {
+  padding: var(--esp-4) var(--esp-5);
+  border-left: 3px solid var(--caramelo-vivo);
+  border-radius: 0 var(--raio-p) var(--raio-p) 0;
+  background: var(--faixa-creme);
+  color: var(--texto-suave);
+}
+
+.dor-fatos strong { color: var(--chocolate); }
+
+.dor-fatos small {
+  display: block;
+  margin-top: var(--esp-1);
+  font-size: var(--fs-xs);
+}
+
+/* Telas médias: a conta em 2 × 2; computador: em linha, com os sinais entre as caixas */
+@media (min-width: 600px) {
+  .dor-conta { grid-template-columns: 1fr 1fr; }
+  .dor-fatos { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 960px) {
+  .dor-conta {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--esp-5);
+  }
+
+  .dor-passo { position: relative; }
+
+  .dor-passo + .dor-passo::before {
+    content: "−";
+    position: absolute;
+    left: calc(var(--esp-5) / -2);
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--fonte-titulo);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    color: var(--texto-suave);
+  }
+
+  .dor-passo.dor-lucro::before { content: "="; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Os "?" piscam de leve, como uma conta esperando resposta */
+  @keyframes duvida {
+    50% { opacity: 0.45; }
+  }
+
+  .dor-incognita {
+    display: inline-block;
+    animation: duvida 2.6s ease-in-out infinite;
+  }
+
+  .dor-lucro .dor-incognita { animation-delay: -1.3s; }
+}

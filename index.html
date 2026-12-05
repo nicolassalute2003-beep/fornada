@@ -46,8 +46,8 @@
       <div class="hero-texto">
         <p class="selo-hero"><span class="ponto" aria-hidden="true"></span> Em desenvolvimento: entre na lista para usar primeiro</p>
         <h1>Saiba quanto sua padaria lucra <span class="destaque">de verdade</span> em cada venda</h1>
-        <p class="hero-sub">Financeiro, administrativo, atendimento no WhatsApp e motoboys num app só,
-          feito para padarias e docerias.</p>
+        <p class="hero-sub">O caixa mostra quanto entrou, não quanto sobrou. A <span data-config="produto">Fornada</span>
+          vai mostrar o lucro de cada venda, com financeiro, encomendas, WhatsApp e motoboys num app só.</p>
         <!-- Um único botão principal no topo: a pessoa nunca fica em dúvida sobre onde tocar -->
         <div class="hero-botoes">
           <a href="#lista-espera" class="botao">Quero entrar na lista</a>
@@ -90,10 +90,45 @@
       </figure>
     </section>
 
+    <!-- A dor, logo depois do topo: o dia que fecha "no azul" sem ninguém saber quanto sobrou.
+         Mesmos números do aviso de fechamento (#avisos); o check-site confere que batem. -->
+    <section id="dor">
+      <p class="sobretitulo">O problema</p>
+      <h2>Entrou dinheiro. Mas quanto <span class="destaque">sobrou</span>?</h2>
+      <p class="intro">No fim do dia, o caixa mostra quanto entrou. A taxa de cada canal e o custo de cada produto ficam
+        no meio do caminho, e o lucro de verdade fica sem resposta.</p>
+
+      <div class="dor-dia" data-exemplo data-conta="bruto=124000 taxas=12364">
+        <p class="dor-dia-topo"><span>Um dia de vendas numa doceria</span> <span class="etiqueta-exemplo">Exemplo ilustrativo</span></p>
+        <ol class="dor-conta">
+          <li class="dor-passo"><span class="dor-rotulo">Entrou no caixa</span><strong class="dor-valor">R$&nbsp;1.240,00</strong>
+            <span class="dor-nota">iFood, maquininha, PIX e dinheiro</span></li>
+          <li class="dor-passo"><span class="dor-rotulo">As taxas levaram</span><strong class="dor-valor">− R$&nbsp;123,64</strong>
+            <span class="dor-nota">cada canal cobra um valor diferente</span></li>
+          <li class="dor-passo"><span class="dor-rotulo">O custo dos produtos</span><strong class="dor-valor dor-incognita">?</strong>
+            <span class="dor-nota">está na ficha técnica, quando ela existe</span></li>
+          <li class="dor-passo dor-lucro"><span class="dor-rotulo">Quanto sobrou</span><strong class="dor-valor dor-incognita">?</strong>
+            <span class="dor-nota">ninguém sabe ao certo</span></li>
+        </ol>
+        <p class="dor-solucao"><strong>A <span data-config="produto">Fornada</span> vai fechar essa conta:</strong> o custo
+          vem da ficha técnica e o lucro aparece venda por venda, canal por canal.
+          <a href="#painel" class="dor-link">Ver o app por dentro</a></p>
+      </div>
+
+      <ul class="dor-fatos">
+        <li><strong>O cacau subiu 189%</strong> em 12 meses, em 2025. Com o custo
+          mudando tão rápido, uma ficha técnica de poucas semanas já pode estar errada.
+          <small>Fonte: Mercado&amp;Consumo, abril de 2025.</small></li>
+        <li><strong>61% dos pequenos negócios</strong> pagam despesas da empresa com a conta pessoal. Com tudo misturado,
+          fica difícil ver o que é lucro. <small>Fonte: Agência Sebrae, janeiro de 2026.</small></li>
+      </ul>
+    </section>
+
     <section id="painel">
       <p class="sobretitulo">As 4 partes</p>
       <h2>Veja o app <span class="destaque">por dentro</span></h2>
-      <p class="intro">As 4 partes da <span data-config="produto">Fornada</span>, num painel só. Toque nas abas.
+      <p class="intro">As 4 partes da <span data-config="produto">Fornada</span>, num painel só, para você saber quanto
+        sobra de cada venda. Toque nas abas.
         Os números são de exemplo: o app está em desenvolvimento.</p>
 
       <!-- Palco: a janela do app fica parada (sticky) e os textos das 4 partes passam ao lado.

@@ -24,7 +24,7 @@ const classes = [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split
 const contar = (nome) => classes.filter((c) => c === nome).length;
 
 // 1) As seções obrigatórias
-for (const id of ["hero", "painel", "tudo", "diferencial", "calculadora", "avisos", "faq", "cta-final", "lista-espera"]) {
+for (const id of ["hero", "dor", "painel", "tudo", "diferencial", "calculadora", "avisos", "faq", "cta-final", "lista-espera"]) {
   conferir(new RegExp('id="' + id + '"').test(html), 'seção id="' + id + '"');
 }
 
@@ -82,6 +82,15 @@ const ordemScripts = tagsScriptOrdem();
 conferir(ordemScripts.indexOf("js/motor-entregas.js") > -1 && ordemScripts.indexOf("js/motor-entregas.js") < ordemScripts.indexOf("js/demo-moto.js"),
   "motor-entregas.js carrega antes de demo-moto.js");
 
+// 3b1.9) A dor logo depois do topo (05/12/2026): #dor entre #hero e #painel, com o dia de exemplo marcado
+const dor = (html.match(/<section id="dor">[\s\S]*?<\/section>/) || [""])[0];
+conferir(html.indexOf('<section id="hero"') < html.indexOf('<section id="dor"') && html.indexOf('<section id="dor"') < html.indexOf('<section id="painel"'),
+  "ordem: topo → dor → painel");
+conferir(/class="dor-dia" data-exemplo/.test(dor) && /Exemplo ilustrativo/.test(dor) && /href="#painel"/.test(dor),
+  "dor: dia de exemplo marcado e link para o painel");
+conferir((dor.match(/Fonte:/g) || []).length === (dor.match(/<li>/g) || []).length && /Fonte:/.test(dor),
+  "dor: cada dado público tem a fonte escrita");
+
 // 3b2.1) Calculadora de preço mínimo e avisos para o dono, entre o diferencial e as dúvidas
 const posicao = (id) => html.indexOf('<section id="' + id + '"');
 conferir(posicao("diferencial") < posicao("calculadora") && posicao("calculadora") < posicao("avisos") && posicao("avisos") < posicao("faq"),
@@ -126,6 +135,12 @@ const taxa = (preco, bp) => Math.round(preco * bp / 10000);
   conferir(f.ifood + f.cartao + f.pix + f.dinheiro === f.bruto && taxas === f.taxas && f.bruto - f.taxas === f.liquido &&
     [f.bruto, f.taxas, f.liquido, taxa(f.ifood, f.taxa_ifood)].every((v) => mostra("fechamento", v)),
     "aviso de fechamento: bruto − taxas = líquido, e o texto mostra esses valores");
+  const contaDor = Object.fromEntries(((dor.match(/data-conta="([^"]+)"/) || [])[1] || "").split(" ").filter(Boolean)
+    .map((par) => par.split("=")).map(([k, v]) => [k, Number(v)]));
+  const textoDor = dor.replace(/&nbsp;/g, " ");
+  conferir(contaDor.bruto === f.bruto && contaDor.taxas === f.taxas &&
+    textoDor.includes(P.formatarReais(f.bruto)) && textoDor.includes(P.formatarReais(f.taxas)),
+    "dor: o dia de exemplo usa os mesmos números do aviso de fechamento");
   const l = (contas["lucro-produto"] || {}).conta || {};
   const recebe = l.preco - taxa(l.preco, l.taxa);
   const minimo = P.calcular({ custo: l.custo, custosFixos: l.fixos, taxaCanal: l.taxa, margem: 0 });
