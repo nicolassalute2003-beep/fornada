@@ -125,7 +125,7 @@
     --creme: oklch(98.2% 0.013 71.3);
     --chocolate: oklch(28.6% 0.042 51.7);
     --caramelo-escuro: oklch(54.5% 0.129 51.2);
-    --caramelo-escuro-hover: oklch(47.5% 0.116 50);
+    --caramelo-escuro-hover: oklch(47.53% 0.1156 50.02);
     --texto-suave: oklch(46.8% 0.037 55.9);
     --pessego: oklch(93.9% 0.035 68.7);
     --pessego-texto: oklch(44.5% 0.096 59.3);
@@ -261,7 +261,7 @@ nav a {
   width: 560px;
   height: 560px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--brilho-topo) 0%, rgba(252, 230, 207, 0) 70%);
+  background: radial-gradient(circle, var(--brilho-topo) 0%, transparent 70%);
   pointer-events: none;
 }
 
