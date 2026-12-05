@@ -55,7 +55,7 @@
       camposConfig[nomes[k]].setAttribute("aria-invalid", String(ruim));
       if (ruim) ok = false;
     });
-    $("#erro-config").textContent = ok ? "" : "Confira os campos marcados: use só números, como 23 ou 3,2.";
+    $("#erro-config").textContent = ok ? "" : "Confira os campos marcados: use números de 0 a 100, como 23 ou 3,2.";
     return ok ? c : null;
   }
 
@@ -125,6 +125,15 @@
     if (!r.ok) {
       $("#erro-produto").textContent = "Confira os campos marcados. Preencha o nome, o custo e o preço de pelo menos um canal.";
       camposProduto[r.erros[0]].focus();
+      return;
+    }
+    // Dois produtos com o mesmo nome confundem a lista (qual dos dois dá prejuízo?): pede outro nome.
+    const nomeNovo = r.produto.nome.trim().toLocaleLowerCase("pt-BR");
+    const repetido = produtos.some(function (p) { return p.id !== editando && p.nome.trim().toLocaleLowerCase("pt-BR") === nomeNovo; });
+    camposProduto.nome.setAttribute("aria-invalid", String(repetido));
+    if (repetido) {
+      $("#erro-produto").textContent = "Já existe um produto com esse nome. Edite o da lista ou diferencie o nome, por exemplo com o tamanho ou o sabor.";
+      camposProduto.nome.focus();
       return;
     }
     if (editando) {

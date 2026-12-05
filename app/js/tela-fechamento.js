@@ -44,7 +44,7 @@
       if (Number.isNaN(v)) ok = false;
       bp[k] = v;
     });
-    $("#erro-taxas").textContent = ok ? "" : "Confira os campos marcados: use só números, como 4,98.";
+    $("#erro-taxas").textContent = ok ? "" : "Confira os campos marcados: use números de 0 a 100, como 4,98.";
     if (!ok) return null;
     return { debitoBp: bp.debito, creditoBp: bp.credito, pixMaquininhaBp: bp.pixMaq, pixChaveBp: bp.pixChave, ifoodBp: bp.comissao + bp.online };
   }
@@ -73,7 +73,7 @@
       campo.setAttribute("aria-invalid", String(Number.isNaN(v)));
       if (Number.isNaN(v)) ok = false; else man[k] = v;
     });
-    $("#erro-manuais").textContent = ok ? "" : "Confira os campos marcados: use só números, como 150,00.";
+    $("#erro-manuais").textContent = ok ? "" : "Confira os campos marcados: use valores de zero para cima, como 150,00.";
     return man;
   }
   $("#form-manuais").addEventListener("input", () => { estado.manuais = lerManuais(); desenhar(); });
