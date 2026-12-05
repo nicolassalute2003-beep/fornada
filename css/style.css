@@ -2598,13 +2598,6 @@ body {
    e cartõezinhos de app em volta do recibo do topo. Só tokens do :root.
    ========================================================================== */
 
-/* Topo fixo translúcido: o conteúdo passa por baixo, desfocado */
-header {
-  background: color-mix(in srgb, var(--creme) 88%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-
 .botao {
   box-shadow: 0 1px 0 var(--caramelo-escuro-hover), var(--sombra-1);
 }
@@ -3068,15 +3061,7 @@ header {
   }
 }
 
-/* A parte que está na janela: ícone aceso; as outras um pouco apagadas (texto continua acima de 4,5:1) */
-.com-rolagem .parte {
-  opacity: 0.72;
-}
-
-.com-rolagem .parte.ativa {
-  opacity: 1;
-}
-
+/* A parte que está na janela: ícone aceso (sem apagar as outras: o apagado derrubava o contraste do aviso pêssego) */
 .com-rolagem .parte.ativa .parte-icone {
   background: var(--caramelo-vivo);
   border-color: var(--caramelo-vivo);
@@ -3123,10 +3108,6 @@ header {
   .aba {
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
       flex-grow 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), flex-basis 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  .com-rolagem .parte {
-    transition: opacity 0.4s ease;
   }
 
   .parte-icone {
