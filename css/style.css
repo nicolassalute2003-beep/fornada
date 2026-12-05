@@ -32,6 +32,53 @@
   --erro: #9C3F2A;
   --branco: #FFFFFF;
 
+  /* Destaques quentes (no fundo creme, nenhum serve para texto) */
+  --marca-texto: #F5C48F;          /* faixa atrás da palavra .destaque; texto chocolate por cima 9,1:1 */
+  --caramelo-vivo: #E8963F;        /* sublinhado e botão do #cta-final (fundo chocolate) */
+  --caramelo-vivo-hover: #F2AA5C;  /* botão do #cta-final e da calculadora com o mouse em cima */
+  --caramelo-claro: #F6C08A;       /* texto da oferta no #cta-final (fundo chocolate) */
+  --brilho-topo: #FCE6CF;          /* brilho redondo atrás do topo (#hero) */
+
+  /* Fundos claros e faixas */
+  --faixa-creme: #FBEEE1;          /* faixa de ponta a ponta do #tudo e #lista-espera; texto suave 6,1:1, link 4,6:1 */
+  --trilho: #F1E6DA;               /* trilho das barras (canal e faturamento × lucro) */
+  --abas-fundo: #F6EDE3;           /* fundo da barra de abas do #painel */
+  --demo-fundo: #EFE6DC;           /* fundo da tela da conversa (demo) */
+  --bolha-cliente: #FCE3C8;        /* bolha da cliente na conversa */
+  --selo-fundo: #EFE7E1;           /* fundo do selo "em breve" */
+
+  /* Bordas */
+  --borda-suave: #F0E2D3;          /* linha do header e separadores discretos */
+  --borda-opcoes: #E5D5C5;         /* linha acima das opções da demo */
+  --borda-tracejada: #D9C3AE;      /* bordas tracejadas, contorno do select, aba com mouse e barra de custo */
+  --borda-hover: #C4A88F;          /* select da lista com o mouse em cima */
+  --borda-campo: #9C8170;          /* borda dos campos da calculadora: 3,4:1 no creme */
+
+  /* Textos secundários */
+  --selo-texto: #5C4A3E;           /* texto do selo "em breve" */
+  --texto-hora: #6E5848;           /* hora da mensagem: 5,4:1 na bolha da cliente */
+  --texto-placeholder: #7A6455;    /* exemplo dentro dos campos da lista: 5,3:1 no creme */
+  --pontos-digitando: #B9A391;     /* três pontinhos de "digitando" (decoração) */
+  --azul-lida: #2F7FB8;            /* risquinhos de mensagem lida */
+
+  /* Fundo escuro (chocolate): cartão Financeiro, quadro da calculadora e #cta-final */
+  --chocolate-medio: #4A3022;      /* caixa de exemplo dentro do cartão Financeiro */
+  --chocolate-claro: #5A3D2B;      /* selo "em breve" dentro do cartão Financeiro */
+  --bege-no-escuro: #EAD9C8;       /* texto no cartão Financeiro: 10,6:1 no chocolate */
+  --areia-no-escuro: #E6D3C2;      /* texto no quadro escuro: 8,3:1 no quadro, 10:1 no chocolate */
+  --verde-claro: #9ED3A8;          /* lucro no fundo escuro: 7,1:1 no quadro, 8,4:1 no chocolate; barra de lucro */
+
+  /* Gráficos (partes de gráfico pedem 3:1) */
+  --barra-taxa: #A9836B;           /* barra da taxa no cartão Financeiro */
+  --barra-faturamento: #8C6A55;    /* barra de faturamento: 4:1 no trilho */
+
+  /* Situações (bom e ruim) */
+  --verde-pago: #2E6B3A;           /* verde de "pago" e lucro: 6,4:1 no branco, 6,1:1 no creme */
+  --verde-fundo: #DCEFDF;          /* fundo do aviso bom; verde-pago por cima 5,3:1 */
+  --aviso-ruim-fundo: #F8DED6;     /* fundo do aviso ruim */
+  --aviso-ruim-texto: #8A3424;     /* texto do aviso ruim: 6,3:1 no seu fundo */
+  --erro-fundo: #FFF3EF;           /* fundo do campo com erro na lista */
+
   /* Espaços: escala de 4 em 4 até 16px, depois cresce mais rápido */
   --esp-1: 4px;
   --esp-2: 8px;
@@ -84,6 +131,53 @@
     --pessego-texto: oklch(44.5% 0.096 59.3);
     --borda: oklch(88.9% 0.034 68.8);
     --erro: oklch(49% 0.129 34.2);
+
+    /* Destaques quentes (no fundo creme, nenhum serve para texto) */
+    --marca-texto: oklch(85.15% 0.0885 68.39);
+    --caramelo-vivo: oklch(74.1% 0.14 63.8);
+    --caramelo-vivo-hover: oklch(79.2% 0.127 66.3);
+    --caramelo-claro: oklch(84.4% 0.093 66);
+    --brilho-topo: oklch(93.7% 0.039 68.6);
+
+    /* Fundos claros e faixas */
+    --faixa-creme: oklch(95.6% 0.022 67.6);
+    --trilho: oklch(93% 0.02 70);
+    --abas-fundo: oklch(95% 0.017 70.5);
+    --demo-fundo: oklch(92.9% 0.017 70.5);
+    --bolha-cliente: oklch(92.9% 0.045 69.4);
+    --selo-fundo: oklch(93.3% 0.012 59.6);
+
+    /* Bordas */
+    --borda-suave: oklch(92% 0.025 69.4);
+    --borda-opcoes: oklch(88.2% 0.028 67.5);
+    --borda-tracejada: oklch(83% 0.038 65.9);
+    --borda-hover: oklch(75% 0.048 63.8);
+    --borda-campo: oklch(62.4% 0.042 54);
+
+    /* Textos secundários */
+    --selo-texto: oklch(42.4% 0.031 55.4);
+    --texto-hora: oklch(47.8% 0.038 57.7);
+    --texto-placeholder: oklch(52.1% 0.036 56.1);
+    --pontos-digitando: oklch(73% 0.036 61.5);
+    --azul-lida: oklch(57.5% 0.117 243.7);
+
+    /* Fundo escuro (chocolate): cartão Financeiro, quadro da calculadora e #cta-final */
+    --chocolate-medio: oklch(33.7% 0.045 49);
+    --chocolate-claro: oklch(38.8% 0.05 52.6);
+    --bege-no-escuro: oklch(89.5% 0.03 67.4);
+    --areia-no-escuro: oklch(87.8% 0.031 64.3);
+    --verde-claro: oklch(81.8% 0.081 150);
+
+    /* Gráficos (partes de gráfico pedem 3:1) */
+    --barra-taxa: oklch(64% 0.058 53.7);
+    --barra-faturamento: oklch(55.3% 0.054 53);
+
+    /* Situações (bom e ruim) */
+    --verde-pago: oklch(47.4% 0.1 148);
+    --verde-fundo: oklch(93.4% 0.029 150.1);
+    --aviso-ruim-fundo: oklch(92% 0.031 37.8);
+    --aviso-ruim-texto: oklch(44.4% 0.121 32.5);
+    --erro-fundo: oklch(97.2% 0.014 39.4);
   }
 }
 
@@ -167,7 +261,7 @@ nav a {
   width: 560px;
   height: 560px;
   border-radius: 50%;
-  background: radial-gradient(circle, #FCE6CF 0%, rgba(252, 230, 207, 0) 70%);
+  background: radial-gradient(circle, var(--brilho-topo) 0%, rgba(252, 230, 207, 0) 70%);
   pointer-events: none;
 }
 
@@ -295,7 +389,7 @@ h2 {
   bottom: 0.06em;
   height: 0.42em;
   border-radius: 0.2em 0.35em 0.25em 0.4em; /* bordas irregulares, como pincel */
-  background: #F5C48F;                    /* texto chocolate por cima: 9,1:1 */
+  background: var(--marca-texto);                    /* texto chocolate por cima: 9,1:1 */
   transform: skewX(-8deg);
 }
 
@@ -303,7 +397,7 @@ h2 {
 #cta-final .destaque::after {
   height: 0.14em;
   bottom: -0.04em;
-  background: #E8963F;
+  background: var(--caramelo-vivo);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -554,7 +648,7 @@ main:focus {
 }
 
 .modulo-financeiro p {
-  color: #EAD9C8; /* 10,6:1 no chocolate */
+  color: var(--bege-no-escuro); /* 10,6:1 no chocolate */
   font-size: var(--fs-md);
 }
 
@@ -563,7 +657,7 @@ main:focus {
 }
 
 .modulo-financeiro .selo-breve {
-  background: #5A3D2B;
+  background: var(--chocolate-claro);
   color: var(--creme);
 }
 
@@ -573,7 +667,7 @@ main:focus {
   margin: auto 0;
   padding: var(--esp-4);
   border-radius: var(--raio-p);
-  background: #4A3022;
+  background: var(--chocolate-medio);
 }
 
 .fin-exemplo-topo {
@@ -600,9 +694,9 @@ main:focus {
   width: var(--p);
 }
 
-.b-taxa { background: #A9836B; }
-.b-custo { background: #D9C3AE; }
-.b-lucro { background: #9ED3A8; }
+.b-taxa { background: var(--barra-taxa); }
+.b-custo { background: var(--borda-tracejada); }
+.b-lucro { background: var(--verde-claro); }
 
 .legenda {
   display: flex;
@@ -731,8 +825,8 @@ main:focus {
 }
 
 .selo-breve {
-  background: #EFE7E1;
-  color: #5C4A3E;
+  background: var(--selo-fundo);
+  color: var(--selo-texto);
 }
 
 /* ==========================================================================
@@ -816,7 +910,7 @@ main:focus {
   grid-area: barra;
   height: 12px;
   border-radius: var(--raio-pilula);
-  background: #F1E6DA;
+  background: var(--trilho);
   overflow: hidden;
 }
 
@@ -926,20 +1020,20 @@ main:focus {
 
 .cta-oferta {
   font-weight: 700;
-  color: #F6C08A;
+  color: var(--caramelo-claro);
   margin-bottom: var(--esp-5) !important;
 }
 
 /* No fundo chocolate, o botão principal fica caramelo claro com letra chocolate (6,1:1) */
 #cta-final .botao {
-  background: #E8963F;
-  border-color: #E8963F;
+  background: var(--caramelo-vivo);
+  border-color: var(--caramelo-vivo);
   color: var(--chocolate);
 }
 
 #cta-final .botao:hover {
-  background: #F2AA5C;
-  border-color: #F2AA5C;
+  background: var(--caramelo-vivo-hover);
+  border-color: var(--caramelo-vivo-hover);
 }
 
 /* ==========================================================================
@@ -957,7 +1051,7 @@ main:focus {
 
 .bolha.cliente {
   align-self: flex-end;
-  background: #FCE3C8;
+  background: var(--bolha-cliente);
   border-bottom-right-radius: 4px;
 }
 
@@ -974,11 +1068,11 @@ main:focus {
   text-align: right;
   font-size: 0.65rem;
   line-height: 1;
-  color: #6E5848; /* 5,4:1 na bolha da cliente */
+  color: var(--texto-hora); /* 5,4:1 na bolha da cliente */
 }
 
 .lida {
-  color: #2F7FB8;
+  color: var(--azul-lida);
   margin-left: 2px;
 }
 
@@ -1005,7 +1099,7 @@ main:focus {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--esp-2);
   padding: var(--esp-2);
-  background: #F6EDE3;
+  background: var(--abas-fundo);
   border-bottom: 1px solid var(--borda);
 }
 
@@ -1055,7 +1149,7 @@ main:focus {
 }
 
 .aba:hover {
-  border-color: #D9C3AE;
+  border-color: var(--borda-tracejada);
 }
 
 /* Aba escolhida: o destaque caramelo (é algo que se toca) */
@@ -1129,7 +1223,7 @@ main:focus {
   justify-content: space-between;
   gap: var(--esp-3);
   padding: var(--esp-2) 0;
-  border-bottom: 1px dashed #D9C3AE;
+  border-bottom: 1px dashed var(--borda-tracejada);
 }
 
 .decomposicao dt {
@@ -1155,7 +1249,7 @@ main:focus {
 }
 
 .decomposicao > .lucro dd {
-  color: #2E6B3A; /* verde escuro, 6,4:1 no branco e 6,1:1 no creme */
+  color: var(--verde-pago); /* verde escuro, 6,4:1 no branco e 6,1:1 no creme */
 }
 
 .comparacao-canais {
@@ -1259,7 +1353,7 @@ header {
   top: 0;
   z-index: 10;
   background: var(--creme); /* sólido: o conteúdo que rola por baixo não aparece através do topo */
-  border-bottom: 1px solid #F0E2D3;
+  border-bottom: 1px solid var(--borda-suave);
 }
 
 /* Ao clicar no menu, a seção não fica escondida atrás do topo fixo */
@@ -1337,7 +1431,7 @@ section {
   grid-column: 1 / -1;
   height: 14px;
   border-radius: var(--raio-pilula);
-  background: #F1E6DA;
+  background: var(--trilho);
   overflow: hidden;
 }
 
@@ -1348,18 +1442,18 @@ section {
   border-radius: inherit;
 }
 
-.barra-faturamento { background: #8C6A55; } /* 4:1 no trilho (partes de gráfico pedem 3:1) */
-.barra-lucro { background: #2E6B3A; }
+.barra-faturamento { background: var(--barra-faturamento); } /* 4:1 no trilho (partes de gráfico pedem 3:1) */
+.barra-lucro { background: var(--verde-pago); }
 
 .par-barras .lucro strong {
-  color: #2E6B3A;
+  color: var(--verde-pago);
 }
 
 /* A conta por trás do lucro, em letra menor */
 .conta-canal {
   margin: 0;
   padding: var(--esp-3) 0 0;
-  border-top: 1px dashed #D9C3AE;
+  border-top: 1px dashed var(--borda-tracejada);
   list-style: none;
   font-size: var(--fs-xs);
   color: var(--texto-suave);
@@ -1385,14 +1479,14 @@ section {
 }
 
 .conclusao strong {
-  color: #9ED3A8; /* verde claro, 8,4:1 no chocolate */
+  color: var(--verde-claro); /* verde claro, 8,4:1 no chocolate */
 }
 
 .conclusao small {
   display: block;
   margin-top: var(--esp-2);
   font-size: var(--fs-xs);
-  color: #EAD9C8;
+  color: var(--bege-no-escuro);
 }
 
 /* Hero com a demo ao lado (computador) */
@@ -1426,7 +1520,7 @@ section {
   width: 100%;
   max-width: 380px;
   margin: var(--esp-7) auto 0;
-  background: #EFE6DC;
+  background: var(--demo-fundo);
   border: 10px solid var(--chocolate);
   border-radius: 34px;
   overflow: hidden;
@@ -1500,7 +1594,7 @@ section {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #B9A391;
+  background: var(--pontos-digitando);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1557,7 +1651,7 @@ section {
   height: 22px;
   padding: 3px;
   border-radius: 50%;
-  background: #2E6B3A; /* mesmo verde do "pago" */
+  background: var(--verde-pago); /* mesmo verde do "pago" */
   fill: none;
   stroke: var(--branco);
   stroke-width: 2.6;
@@ -1594,7 +1688,7 @@ section {
 }
 
 .pedido-anotado .pago dd {
-  color: #2E6B3A; /* verde de "pago": 6,4:1 no branco */
+  color: var(--verde-pago); /* verde de "pago": 6,4:1 no branco */
 }
 
 @keyframes chegar {
@@ -1610,7 +1704,7 @@ section {
   gap: var(--esp-2); /* 8px entre botões: o dedo não acerta o vizinho */
   padding: 10px 12px 4px;
   min-height: calc(var(--toque) + 2px);
-  border-top: 1px solid #E5D5C5;
+  border-top: 1px solid var(--borda-opcoes);
   background: white;
 }
 
@@ -1712,7 +1806,7 @@ section {
   min-height: 1.2em;
   font-size: var(--fs-base);
   font-weight: 600;
-  color: #9C3F2A;
+  color: var(--erro);
 }
 
 .campo-erro:empty {
@@ -1747,8 +1841,8 @@ section {
   margin: 0;
   padding: 12px 16px;
   border-radius: 12px;
-  background: #FBE7D2;
-  color: #7A4511;
+  background: var(--pessego);
+  color: var(--pessego-texto);
   font-weight: 600;
 }
 
@@ -1758,7 +1852,7 @@ section {
   font-weight: 400;
   min-height: 50px;
   padding: 0 var(--esp-4);
-  border: 2px solid #D9C3AE;
+  border: 2px solid var(--borda-tracejada);
   border-radius: var(--raio-p);
   background: var(--creme);
   color: var(--chocolate);
@@ -1766,17 +1860,17 @@ section {
 }
 
 .lista-form input::placeholder {
-  color: #7A6455; /* 5,3:1 no creme */
+  color: var(--texto-placeholder); /* 5,3:1 no creme */
 }
 
 .lista-form input:hover,
 .lista-form select:hover {
-  border-color: #C4A88F;
+  border-color: var(--borda-hover);
 }
 
 .lista-form [aria-invalid="true"] {
   border-color: var(--erro);
-  background: #FFF3EF;
+  background: var(--erro-fundo);
 }
 
 .lista-form .botao,
@@ -1798,7 +1892,7 @@ section {
 }
 
 .form-status.erro {
-  color: #9C3F2A;
+  color: var(--erro);
 }
 
 .form-sucesso {
@@ -1874,7 +1968,7 @@ footer {
   padding: var(--esp-6) var(--esp-5) var(--esp-7);
   font-size: var(--fs-sm);
   color: var(--texto-suave);
-  border-top: 1px solid #F0E2D3;
+  border-top: 1px solid var(--borda-suave);
 }
 
 footer p {
@@ -2021,8 +2115,8 @@ body {
       a sombra enorme pinta a cor até as bordas da tela e o clip-path corta o que passaria em cima e embaixo. */
 #tudo,
 #lista-espera {
-  background-color: #FBEEE1;   /* texto suave 6,1:1, link 4,6:1 */
-  box-shadow: 0 0 0 100vmax #FBEEE1;
+  background-color: var(--faixa-creme);   /* texto suave 6,1:1, link 4,6:1 */
+  box-shadow: 0 0 0 100vmax var(--faixa-creme);
   clip-path: inset(0 -100vmax);
 }
 
@@ -2036,7 +2130,7 @@ body {
 .ilustra {
   position: absolute;
   z-index: -1;
-  color: #FFF8F0;
+  color: var(--creme);
   opacity: 0.16;
   pointer-events: none;
 }
@@ -2113,7 +2207,7 @@ body {
   gap: 2px var(--esp-3);
   margin: 0 0 var(--esp-2);
   font-size: var(--fs-sm);
-  color: #E6D3C2; /* 8,3:1 no quadro */
+  color: var(--areia-no-escuro); /* 8,3:1 no quadro */
   font-variant-numeric: tabular-nums;
 }
 
@@ -2123,7 +2217,7 @@ body {
 }
 
 .fin-canal strong {
-  color: #9ED3A8; /* 7,1:1 no quadro */
+  color: var(--verde-claro); /* 7,1:1 no quadro */
 }
 
 /* Dúvidas e lista de espera no computador: título à esquerda (parado enquanto rola), conteúdo à direita */
@@ -2274,7 +2368,7 @@ body {
   font-variant-numeric: tabular-nums;
   color: var(--chocolate);
   background: var(--creme);
-  border: 2px solid #9C8170; /* 3,4:1 no creme: a borda do campo aparece bem */
+  border: 2px solid var(--borda-campo); /* 3,4:1 no creme: a borda do campo aparece bem */
   border-radius: var(--raio-p);
 }
 
@@ -2284,7 +2378,7 @@ body {
 }
 
 .calc-campo input[aria-invalid="true"] {
-  border-color: #9C3F2A;
+  border-color: var(--erro);
 }
 
 .calc-ajuda,
@@ -2309,7 +2403,7 @@ body {
 
 .calc-rotulo {
   margin: 0;
-  color: #E6D3C2; /* 10:1 no chocolate */
+  color: var(--areia-no-escuro); /* 10:1 no chocolate */
 }
 
 .calc-preco {
@@ -2346,7 +2440,7 @@ body {
 }
 
 .calc-sobra dd {
-  color: #9ED3A8; /* 8,5:1 no chocolate */
+  color: var(--verde-claro); /* 8,5:1 no chocolate */
 }
 
 .calc-aviso {
@@ -2357,7 +2451,7 @@ body {
 .calc-formula {
   margin: var(--esp-4) 0 0;
   font-size: var(--fs-xs);
-  color: #E6D3C2;
+  color: var(--areia-no-escuro);
 }
 
 .calc-convite {
@@ -2372,14 +2466,14 @@ body {
 /* Mesmo botão do convite final: caramelo claro com letra chocolate (6,1:1) */
 .calc-convite .botao {
   justify-self: start;
-  background: #E8963F;
-  border-color: #E8963F;
+  background: var(--caramelo-vivo);
+  border-color: var(--caramelo-vivo);
   color: var(--chocolate);
 }
 
 .calc-convite .botao:hover {
-  background: #F2AA5C;
-  border-color: #F2AA5C;
+  background: var(--caramelo-vivo-hover);
+  border-color: var(--caramelo-vivo-hover);
 }
 
 /* ---------- Avisos para o dono ---------- */
@@ -2423,8 +2517,8 @@ body {
   border-radius: var(--raio-p);
 }
 
-.aviso-tela:has(.aviso-ruim) { border-left-color: #9C3F2A; }
-.aviso-tela:has(.aviso-bom) { border-left-color: #2E6B3A; }
+.aviso-tela:has(.aviso-ruim) { border-left-color: var(--erro); }
+.aviso-tela:has(.aviso-bom) { border-left-color: var(--verde-pago); }
 
 .aviso-topo {
   display: flex;
@@ -2442,9 +2536,9 @@ body {
   border-radius: var(--raio-pilula);
 }
 
-.aviso-ruim { background: #F8DED6; color: #8A3424; }               /* 6,3:1 */
+.aviso-ruim { background: var(--aviso-ruim-fundo); color: var(--aviso-ruim-texto); }               /* 6,3:1 */
 .aviso-atencao { background: var(--pessego); color: var(--pessego-texto); } /* 6,5:1 */
-.aviso-bom { background: #DCEFDF; color: #2E6B3A; }                 /* 5,3:1 */
+.aviso-bom { background: var(--verde-fundo); color: var(--verde-pago); }                 /* 5,3:1 */
 
 .aviso-linhas {
   display: grid;
